@@ -2272,6 +2272,12 @@ body:not(.locked) .lock{display:none}
     if(!state.timer) state.timer = setInterval(function(){ if(!state.live) pull(false); }, 10000);
   }
 
+  /* 아이폰이 백그라운드에서 스트림을 끊은 채 돌아오는 경우 — 화면 복귀 시 1회 확인 */
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden || !state.unlocked) return;
+    if(!state.es || state.es.readyState !== 1) pull(false);
+  });
+
   /* ---------- 시작 ---------- */
   $("pad").addEventListener("click", function(e){
     var b = e.target.closest(".key");

@@ -702,7 +702,7 @@ body:not(.locked) .lock{display:none}
   var FB_ROOT = "https://seonongs-hq-default-rtdb.firebaseio.com/eunu_vault/";
   var VAULT_SALT = "eunu-seonongs-v1:";
   var FB_URL = "", PHOTO_BASE = "", ACT_BASE = "";
-  var PIN_HASH = "b278d52bfa3225e70001ea4bd9a9070f933b42a5f8153c17890320372210d4aa";  /* SHA-256("0919") */
+  var PIN_HASH = "b278d52bfa3225e70001ea4bd9a9070f933b42a5f8153c17890320372210d4aa";  /* 잠금 PIN 검증값 — 평문 표기 금지 */
   var AUTH_KEY = "eunu_auth_v1";
   var KEY_STORE = "eunu_key_v1";   /* 세션 유지용 — PIN 유도 경로 키만 보관 */
   var BIRTH = new Date(2025, 8, 19);        /* 2025-09-19 */

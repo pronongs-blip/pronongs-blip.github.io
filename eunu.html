@@ -1963,18 +1963,72 @@ body:not(.locked) .lock{display:none}
       .then(function(ok){ if(manual) setTimeout(function(){ btn.classList.remove("spin"); }, 400); return ok; });
   }
 
+  /* ---------- Firebase SSE 병합 (put·patch) ---------- */
+  function isObj(v){ return !!v && typeof v === "object" && !Array.isArray(v); }
+
+  function mergeDeep(base, patch){
+    if(Array.isArray(patch)) return patch.slice();
+    if(!isObj(patch)) return patch;
+    var out = {}, k;
+    if(isObj(base)) for(k in base) if(Object.prototype.hasOwnProperty.call(base, k)) out[k] = base[k];
+    for(k in patch) if(Object.prototype.hasOwnProperty.call(patch, k)){
+      var pv = patch[k], bv = out[k];
+      out[k] = (isObj(pv) && isObj(bv)) ? mergeDeep(bv, pv) : (Array.isArray(pv) ? pv.slice() : pv);
+    }
+    return out;
+  }
+
+  function cloneData(v){
+    if(Array.isArray(v)) return v.map(cloneData);
+    if(isObj(v)){
+      var o = {}, k;
+      for(k in v) if(Object.prototype.hasOwnProperty.call(v, k)) o[k] = cloneData(v[k]);
+      return o;
+    }
+    return v;
+  }
+
+  function setPath(obj, path, val, merge){
+    var parts = String(path == null ? "" : path).split("/").filter(function(s){ return s !== ""; });
+    if(!parts.length) return (merge && isObj(obj) && isObj(val)) ? mergeDeep(obj, val) : val;
+    var root = isObj(obj) ? obj : {};
+    var cur = root, i;
+    for(i = 0; i < parts.length - 1; i++){
+      var k = parts[i];
+      if(!isObj(cur[k]) && !Array.isArray(cur[k])) cur[k] = {};
+      cur = cur[k];
+    }
+    var last = parts[parts.length - 1];
+    cur[last] = (merge && isObj(cur[last]) && isObj(val)) ? mergeDeep(cur[last], val) : val;
+    return root;
+  }
+
+  /* Firebase RTDB 스트리밍은 event: put / patch 로 보낸다 (onmessage 로는 잡히지 않음) */
+  function onStream(kind, ev){
+    var msg;
+    try{ msg = JSON.parse(ev.data); }catch(e){ return; }
+    if(!isObj(msg)) return;
+    var path = msg.path || "/", data = msg.data;
+    var next;
+    if(path === "/" || path === ""){
+      if(kind === "put") next = data;
+      else next = mergeDeep(state.data || {}, data);
+    }else{
+      next = setPath(cloneData(state.data || {}), path, data, kind === "patch");
+    }
+    if(!isObj(next) || !next.days || !next.days.length) return;
+    applyData(next, "firebase");
+    stamp();
+  }
+
   function subscribe(){
     if(!window.EventSource || state.es) return;
     try{
       var es = new EventSource(FB_URL);
       state.es = es;
-      es.onmessage = function(ev){
-        try{
-          var p = JSON.parse(ev.data);
-          var d = (p && p.data) ? p.data : null;
-          if(d && d.days) applyData(d, "firebase");
-        }catch(e){}
-      };
+      es.addEventListener("open", function(){ setLive(true, "LIVE"); });
+      es.addEventListener("put", function(ev){ onStream("put", ev); });
+      es.addEventListener("patch", function(ev){ onStream("patch", ev); });
       es.onerror = function(){ setLive(false, "내장"); };
     }catch(e){}
   }

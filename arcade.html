@@ -83,6 +83,25 @@ body::before{
 .rbtn.spin{animation:spin .7s linear}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+/* ---------- DB 공지 (없으면 완전히 숨김) ---------- */
+.notice{
+  flex:0 0 auto;display:flex;align-items:flex-start;gap:7px;margin:10px 0 0;
+  padding:8px 11px;border-radius:12px;
+  background:linear-gradient(180deg, rgba(255,194,71,.13), rgba(255,194,71,.05));
+  border:1px solid rgba(255,194,71,.34);
+  font-size:11px;font-weight:800;line-height:1.35;color:#ffe3ac;
+}
+.notice.hide{display:none}
+.notice i{flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--acc);margin-top:5px;font-style:normal}
+.notice span{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.notice b{color:#fff;font-weight:900}
+.notice.warn{background:linear-gradient(180deg, rgba(255,159,67,.16), rgba(255,159,67,.05));border-color:rgba(255,159,67,.42);color:#ffd9b0}
+.notice.warn i{background:#ff9f43}
+.notice.alert{background:linear-gradient(180deg, rgba(255,94,94,.16), rgba(255,94,94,.05));border-color:rgba(255,94,94,.42);color:#ffc3c3}
+.notice.alert i{background:#ff5e5e}
+.notice.ok{background:linear-gradient(180deg, rgba(52,211,153,.15), rgba(52,211,153,.05));border-color:rgba(52,211,153,.38);color:#b6f3d8}
+.notice.ok i{background:#34d399}
+
 /* ---------- 게임 목록 ---------- */
 .stage{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:10px 0 4px;min-height:0}
 .stage>section{flex:0 0 auto;display:flex;flex-direction:column;min-height:0}
@@ -122,8 +141,11 @@ body::before{
 .bdg.cnt{color:#c9d5e8;background:rgba(255,255,255,.09)}
 .bdg[hidden]{display:none}
 .ds{font-size:12px;line-height:1.35;font-weight:600;color:var(--dim)}
-.mt{font-size:10.5px;font-weight:700;color:var(--dim2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--dim2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mt .when[hidden]{display:none}
+.mt .when{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.mt .tg{flex:0 0 auto;font-size:9px;font-weight:900;letter-spacing:.02em;color:#a6b7d2;
+  background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:5px;padding:2px 5px}
 .go{flex:0 0 auto;font-size:19px;font-weight:700;color:var(--dim2);line-height:1}
 
 /* ---------- 하단 ---------- */
@@ -269,6 +291,15 @@ body::before{
   .cards{gap:7px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
+
+/* 공지가 떠도 게임 6종과 하단 버튼이 한 화면에 남도록 카드만 살짝 압축 */
+@media (max-width:759px){
+  .portal.has-notice .card{min-height:86px;padding:8px 11px}
+  .portal.has-notice .cards{gap:7px}
+  .portal.has-notice .stage{padding:8px 0 2px}
+  .portal.has-notice .ic{width:40px;height:40px;border-radius:12px}
+  .portal.has-notice .ic svg{width:22px;height:22px}
+}
 </style>
 </head>
 <body>
@@ -283,116 +314,20 @@ body::before{
       </svg>
     </div>
     <div class="brand">
-      <h1>오락실</h1>
-      <p><b>DEVIL'S ARCADE</b> · 두뇌 서바이벌</p>
+      <h1 id="aTitle">오락실</h1>
+      <p><b id="aKicker">DEVIL'S ARCADE</b><span id="aSubWrap"> · <span id="aSubTxt">두뇌 서바이벌</span></span></p>
     </div>
     <div class="tools">
       <button class="rbtn" id="refreshBtn" type="button" aria-label="새로고침" title="새로고침">↻</button>
     </div>
   </header>
 
+  <div class="notice hide" id="aNotice" role="status"><i aria-hidden="true"></i><span></span></div>
+
   <div class="stage">
     <section aria-label="게임">
-      <div class="shead"><span class="lb">GAMES</span><span class="cnt">6 TITLES · <span id="statPillTxt">READY</span></span></div>
-      <div class="cards">
-
-        <a class="card c-cool" href="./wall-baduk2.html" data-app-id="wall-baduk2" data-released="2026-11-21">
-          <span class="ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="3"/>
-              <path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>
-              <path d="M9.9 9.9h4.2v4.2H9.9z" fill="currentColor" stroke="none"/>
-            </svg>
-          </span>
-          <span class="body">
-            <span class="line1"><span class="nm">벽바둑 2</span><span class="bdg" data-slot="badge" hidden></span></span>
-            <span class="ds">벽으로 영역을 나누는 1:1 보드게임</span>
-            <span class="mt"><span class="when" data-slot="when" hidden></span></span>
-          </span>
-          <span class="go" aria-hidden="true">›</span>
-        </a>
-
-        <a class="card c-warm" href="./black-white.html" data-app-id="black-white" data-released="2026-11-21">
-          <span class="ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7">
-              <circle cx="12" cy="12" r="8.5" stroke="#dbe6f9"/>
-              <path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="#6ea0ff"/>
-            </svg>
-          </span>
-          <span class="body">
-            <span class="line1"><span class="nm">흑과 백</span><span class="bdg" data-slot="badge" hidden></span></span>
-            <span class="ds">색만 보고 겨루는 9라운드 심리전</span>
-            <span class="mt"><span class="when" data-slot="when" hidden></span></span>
-          </span>
-          <span class="go" aria-hidden="true">›</span>
-        </a>
-
-        <a class="card c-mint" href="./memory-poker.html" data-app-id="memory-poker" data-released="2026-11-22">
-          <span class="ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
-              <rect x="3.2" y="6" width="10" height="14" rx="2.2" transform="rotate(-9 8.2 13)"/>
-              <rect x="10.6" y="4" width="10" height="14" rx="2.2" transform="rotate(9 15.6 11)"/>
-            </svg>
-          </span>
-          <span class="body">
-            <span class="line1"><span class="nm">기억포커</span><span class="bdg" data-slot="badge" hidden></span></span>
-            <span class="ds">20초 암기 뒤 5장 포커 대결</span>
-            <span class="mt"><span class="when" data-slot="when" hidden></span></span>
-          </span>
-          <span class="go" aria-hidden="true">›</span>
-        </a>
-
-        <a class="card c-cool" href="./world-flags.html" data-app-id="world-flags" data-released="2026-11-25">
-          <span class="ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-              <circle cx="12" cy="12" r="8.8"/>
-              <path d="M3.2 12h17.6"/>
-              <path d="M12 3.2c2.4 2.5 3.7 5.6 3.7 8.8s-1.3 6.3-3.7 8.8c-2.4-2.5-3.7-5.6-3.7-8.8S9.6 5.7 12 3.2z"/>
-            </svg>
-          </span>
-          <span class="body">
-            <span class="line1"><span class="nm">유배지 만국기</span><span class="bdg" data-slot="badge" hidden></span></span>
-            <span class="ds">30초 암기, 25개 중 5개 찾기</span>
-            <span class="mt"><span class="when" data-slot="when" hidden></span></span>
-          </span>
-          <span class="go" aria-hidden="true">›</span>
-        </a>
-
-        <a class="card c-warm" href="./indian-poker.html" data-app-id="indian-poker" data-released="2026-11-26">
-          <span class="ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
-              <rect x="2.9" y="5.6" width="11.6" height="15.2" rx="2.2" transform="rotate(-13 8.7 13.2)"/>
-              <rect x="10.3" y="3.4" width="10.8" height="15.2" rx="2.2" transform="rotate(9 15.7 11)" fill="#0a0d14"/>
-              <path d="M13.6 9.9a1.9 1.9 0 1 1 2.2 2.1c-.6.1-.9.5-.9 1.1" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="14.9" cy="15.4" r=".95" fill="currentColor" stroke="none"/>
-            </svg>
-          </span>
-          <span class="body">
-            <span class="line1"><span class="nm">인디언 포커</span><span class="bdg" data-slot="badge" hidden></span></span>
-            <span class="ds">상대 카드만 보이는 칩 베팅 심리전</span>
-            <span class="mt"><span class="when" data-slot="when" hidden></span></span>
-          </span>
-          <span class="go" aria-hidden="true">›</span>
-        </a>
-
-        <a class="card c-cool" href="./spot-diff.html" data-app-id="spot-diff" data-released="2026-11-27">
-          <span class="ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="10.4" cy="9.9" r="6.3"/>
-              <path d="M15 14.5l5.2 5.2"/>
-              <circle cx="8.1" cy="8.4" r="1.15" fill="currentColor" stroke="none"/>
-              <circle cx="12.2" cy="11.2" r="1.15" fill="currentColor" stroke="none" opacity=".55"/>
-            </svg>
-          </span>
-          <span class="body">
-            <span class="line1"><span class="nm">틀린 그림 찾기</span><span class="bdg" data-slot="badge" hidden></span></span>
-            <span class="ds">그림 12가지에서 다른 곳 5곳 찾기</span>
-            <span class="mt"><span class="when" data-slot="when" hidden></span></span>
-          </span>
-          <span class="go" aria-hidden="true">›</span>
-        </a>
-
-      </div>
+      <div class="shead"><span class="lb">GAMES</span><span class="cnt"><span id="gamesCount">6 TITLES</span> · <span id="statPillTxt">READY</span></span></div>
+      <div class="cards" id="aCards"></div>
     </section>
   </div>
 
@@ -402,6 +337,333 @@ body::before{
   </footer>
 
 </main>
+
+<script>
+/* ============================================================
+   오락실 포털 — Firebase DB(/arcade_config) 주도 렌더링
+   뼈대(디자인·PWA·↻·기록 모달·전적 배지)는 HTML,
+   게임 목록·문구·순서·노출·공지는 DB. DB가 없으면 아래 FALLBACK으로 동작.
+   ============================================================ */
+window.ARCADE_FALLBACK = {
+  "title": "오락실",
+  "kicker": "DEVIL'S ARCADE",
+  "subtitle": "두뇌 서바이벌",
+  "pageTitle": "오락실 · DEVIL'S ARCADE",
+  "sectionLabel": "GAMES",
+  "countLabel": "TITLES",
+  "notice": "",
+  "games": [
+    {
+      "id": "wall-baduk2",
+      "order": 1,
+      "title": "벽바둑 2",
+      "desc": "벽으로 영역을 나누는 1:1 보드게임",
+      "href": "./wall-baduk2.html",
+      "icon": "board",
+      "tone": "cool",
+      "tag": "",
+      "players": "",
+      "released": "2026-11-21",
+      "hidden": false
+    },
+    {
+      "id": "black-white",
+      "order": 2,
+      "title": "흑과 백",
+      "desc": "색만 보고 겨루는 9라운드 심리전",
+      "href": "./black-white.html",
+      "icon": "disc",
+      "tone": "warm",
+      "tag": "",
+      "players": "",
+      "released": "2026-11-21",
+      "hidden": false
+    },
+    {
+      "id": "memory-poker",
+      "order": 3,
+      "title": "기억포커",
+      "desc": "20초 암기 뒤 5장 포커 대결",
+      "href": "./memory-poker.html",
+      "icon": "cards",
+      "tone": "mint",
+      "tag": "",
+      "players": "",
+      "released": "2026-11-22",
+      "hidden": false
+    },
+    {
+      "id": "world-flags",
+      "order": 4,
+      "title": "유배지 만국기",
+      "desc": "30초 암기, 25개 중 5개 찾기",
+      "href": "./world-flags.html",
+      "icon": "globe",
+      "tone": "cool",
+      "tag": "",
+      "players": "",
+      "released": "2026-11-25",
+      "hidden": false
+    },
+    {
+      "id": "indian-poker",
+      "order": 5,
+      "title": "인디언 포커",
+      "desc": "상대 카드만 보이는 칩 베팅 심리전",
+      "href": "./indian-poker.html",
+      "icon": "poker",
+      "tone": "warm",
+      "tag": "",
+      "players": "",
+      "released": "2026-11-26",
+      "hidden": false
+    },
+    {
+      "id": "spot-diff",
+      "order": 6,
+      "title": "틀린 그림 찾기",
+      "desc": "그림 12가지에서 다른 곳 5곳 찾기",
+      "href": "./spot-diff.html",
+      "icon": "search",
+      "tone": "cool",
+      "tag": "",
+      "players": "",
+      "released": "2026-11-27",
+      "hidden": false
+    }
+  ]
+};
+window.ARCADE_ICONS = {
+  board: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"> <rect x="3" y="3" width="18" height="18" rx="3"/> <path d="M9 3v18M15 3v18M3 9h18M3 15h18"/> <path d="M9.9 9.9h4.2v4.2H9.9z" fill="currentColor" stroke="none"/> </svg>',
+  disc: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"> <circle cx="12" cy="12" r="8.5" stroke="#dbe6f9"/> <path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="#6ea0ff"/> </svg>',
+  cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"> <rect x="3.2" y="6" width="10" height="14" rx="2.2" transform="rotate(-9 8.2 13)"/> <rect x="10.6" y="4" width="10" height="14" rx="2.2" transform="rotate(9 15.6 11)"/> </svg>',
+  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"> <circle cx="12" cy="12" r="8.8"/> <path d="M3.2 12h17.6"/> <path d="M12 3.2c2.4 2.5 3.7 5.6 3.7 8.8s-1.3 6.3-3.7 8.8c-2.4-2.5-3.7-5.6-3.7-8.8S9.6 5.7 12 3.2z"/> </svg>',
+  poker: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"> <rect x="2.9" y="5.6" width="11.6" height="15.2" rx="2.2" transform="rotate(-13 8.7 13.2)"/> <rect x="10.3" y="3.4" width="10.8" height="15.2" rx="2.2" transform="rotate(9 15.7 11)" fill="#0a0d14"/> <path d="M13.6 9.9a1.9 1.9 0 1 1 2.2 2.1c-.6.1-.9.5-.9 1.1" stroke-width="1.5" stroke-linecap="round"/> <circle cx="14.9" cy="15.4" r=".95" fill="currentColor" stroke="none"/> </svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"> <circle cx="10.4" cy="9.9" r="6.3"/> <path d="M15 14.5l5.2 5.2"/> <circle cx="8.1" cy="8.4" r="1.15" fill="currentColor" stroke="none"/> <circle cx="12.2" cy="11.2" r="1.15" fill="currentColor" stroke="none" opacity=".55"/> </svg>',
+  gamepad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="7.2" width="19.2" height="9.6" rx="4.8"/><path d="M7 10.4v2.8M5.6 11.8h2.8"/><path d="M15.6 11.2h.01M17.6 12.8h.01"/></svg>'
+};
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var FB_URL = "https://seonongs-hq-default-rtdb.firebaseio.com/arcade_config.json";
+  var ICONS = window.ARCADE_ICONS;
+  var FALLBACK = window.ARCADE_FALLBACK;
+  var es = null, streamOk = false;
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function isObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
+  function txt(v, d) { return (v === undefined || v === null || v === "") ? (d || "") : String(v); }
+  function num(v, d) { var n = Number(v); return isFinite(n) ? n : d; }
+  function truthy(v) { return v === true || v === "true" || v === 1 || v === "1"; }
+
+  /* RTDB는 배열을 숫자 키 객체로 돌려줄 수 있다 — 배열·id키 객체 모두 목록으로 */
+  function asList(v) {
+    if (Array.isArray(v)) return v.filter(isObj);
+    if (!isObj(v)) return [];
+    return Object.keys(v).map(function (k) { return isObj(v[k]) ? v[k] : null; }).filter(Boolean);
+  }
+
+  function normalize(src) {
+    var s = isObj(src) ? src : {};
+    var games = asList(s.games);
+    if (!games.length) games = asList(FALLBACK.games);
+    games = games.map(function (g, i) {
+      return {
+        id: txt(g.id, "game" + i),
+        order: num(g.order, 999),
+        idx: i,
+        title: txt(g.title, ""),
+        desc: txt(g.desc, ""),
+        href: txt(g.href, "#"),
+        icon: txt(g.icon, "gamepad"),
+        tone: txt(g.tone, "cool").toLowerCase().replace(/^c-/, ""),
+        tag: txt(g.tag, ""),
+        players: txt(g.players, ""),
+        released: txt(g.released, ""),
+        hidden: truthy(g.hidden)
+      };
+    }).filter(function (g) { return !g.hidden && g.title; });
+    games.sort(function (a, b) { return a.order !== b.order ? a.order - b.order : a.idx - b.idx; });
+
+    return {
+      title: txt(s.title, FALLBACK.title),
+      kicker: txt(s.kicker, FALLBACK.kicker),
+      subtitle: txt(s.subtitle, FALLBACK.subtitle),
+      pageTitle: txt(s.pageTitle, FALLBACK.pageTitle),
+      sectionLabel: txt(s.sectionLabel, FALLBACK.sectionLabel),
+      countLabel: txt(s.countLabel, FALLBACK.countLabel),
+      notice: s.notice === undefined ? FALLBACK.notice : s.notice,
+      games: games
+    };
+  }
+
+  var cfg = normalize(FALLBACK);
+  var raw = null;   /* 마지막으로 받은 DB 원본 — 하위 경로 변경(SSE)을 여기에 이어 붙인다 */
+
+  /* ---------- DB 하위 경로 변경 반영 ---------- */
+  function cloneData(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }
+  function isContainer(v) { return isObj(v) || Array.isArray(v); }
+  function setPath(root, path, val, merge) {
+    var parts = String(path || "/").split("/").filter(Boolean);
+    if (!parts.length) return merge && isObj(val) ? mergeDeep(root, val) : cloneData(val);
+    var cur = root;
+    for (var i = 0; i < parts.length - 1; i++) {
+      var k = parts[i];
+      if (!isContainer(cur[k])) cur[k] = {};
+      cur = cur[k];
+    }
+    var last = parts[parts.length - 1];
+    cur[last] = (merge && isObj(val)) ? mergeDeep(cur[last], val) : cloneData(val);
+    return root;
+  }
+  function mergeDeep(a, b) {
+    if (!isObj(a) || !isObj(b)) return cloneData(b);
+    var out = cloneData(a);
+    Object.keys(b).forEach(function (k) {
+      out[k] = (isObj(b[k]) && isObj(out[k])) ? mergeDeep(out[k], b[k]) : cloneData(b[k]);
+    });
+    return out;
+  }
+
+  /* ---------- 공지 ---------- */
+  function noticeOf(n) {
+    var out = { text: "", title: "", level: "" };
+    if (!n) return out;
+    if (typeof n === "string") { out.text = n; return out; }
+    if (Array.isArray(n)) { out.text = n.filter(Boolean).join(" · "); return out; }
+    if (!isObj(n)) return out;
+    out.text = txt(n.text, "");
+    out.title = txt(n.title, "");
+    out.level = txt(n.level, "").toLowerCase();
+    if (!out.text && Array.isArray(n.items)) {
+      out.text = n.items.map(function (it) { return typeof it === "string" ? it : txt(it && it.text, ""); }).filter(Boolean).join(" · ");
+    }
+    return out;
+  }
+  function paintNotice(n) {
+    var el = $("aNotice");
+    if (!el) return;
+    var o = noticeOf(n);
+    if (!o.text && !o.title) { el.className = "notice hide"; el.querySelector("span").textContent = ""; return; }
+    el.querySelector("span").innerHTML = (o.title ? "<b>" + esc(o.title) + "</b> " : "") + esc(o.text);
+    el.className = "notice" + (o.level && /^(warn|alert|ok)$/.test(o.level) ? " " + o.level : "");
+  }
+
+  /* ---------- 카드 ---------- */
+  function cardHTML(g) {
+    var tone = /^(cool|warm|mint)$/.test(g.tone) ? "c-" + g.tone : "c-cool";
+    var bad = g.badge || "";
+    return '<a class="card ' + tone + '" href="' + esc(g.href) + '" data-app-id="' + esc(g.id) + '"'
+      + ' data-released="' + esc(g.released) + '" data-players="' + esc(g.players) + '">'
+      + '<span class="ic" aria-hidden="true">' + (ICONS[g.icon] || ICONS.gamepad) + '</span>'
+      + '<span class="body">'
+      + '<span class="line1"><span class="nm">' + esc(g.title) + '</span>'
+      + '<span class="bdg" data-slot="badge" hidden></span>'
+      + (bad ? '<span class="bdg new">' + esc(bad) + '</span>' : "")
+      + '</span>'
+      + '<span class="ds">' + esc(g.desc) + '</span>'
+      + '<span class="mt">' + (g.tag ? '<span class="tg">' + esc(g.tag) + '</span>' : "")
+      + '<span class="when" data-slot="when" hidden></span></span>'
+      + '</span>'
+      + '<span class="go" aria-hidden="true">›</span>'
+      + '</a>';
+  }
+
+  function paint() {
+    if (cfg.pageTitle) document.title = cfg.pageTitle;
+    var t = $("aTitle"); if (t) t.textContent = cfg.title;
+    var k = $("aKicker");
+    if (k) {
+      k.textContent = cfg.kicker;
+      k.style.display = cfg.kicker ? "" : "none";
+      var wrap = $("aSubWrap");
+      if (wrap) wrap.style.display = cfg.subtitle ? "" : "none";
+      var sub = $("aSubTxt"); if (sub) sub.textContent = cfg.subtitle;
+    }
+
+    var box = $("aCards");
+    if (box) box.innerHTML = cfg.games.map(cardHTML).join("");
+
+    var gc = $("gamesCount");
+    if (gc) gc.textContent = cfg.games.length + " " + cfg.countLabel;
+    var sec = document.querySelector(".stage section");
+    if (sec) sec.setAttribute("aria-label", cfg.sectionLabel || "게임");
+
+    paintNotice(cfg.notice);
+    var portal = document.querySelector(".portal");
+    var nv = $("aNotice");
+    if (portal) portal.classList.toggle("has-notice", !!(nv && nv.className.indexOf("hide") < 0));
+
+    /* 새로 그린 카드를 전적 배지·클릭 집계에 다시 연결 */
+    if (typeof window.ARC_PORTAL_RESCAN === "function") window.ARC_PORTAL_RESCAN();
+  }
+
+  /* ---------- Firebase 조회 ---------- */
+  function getJSON(url) {
+    var u = url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now();
+    return fetch(u, { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+  function apply(d) { raw = cloneData(d); cfg = normalize(d); paint(); }
+  function load() {
+    return getJSON(FB_URL).then(function (d) {
+      if (isObj(d)) apply(d);
+    }).catch(function () { /* DB 없음·오프라인 → 폴백 유지 */ });
+  }
+
+  /* ---------- Firebase 실시간(SSE) ---------- */
+  function stream() {
+    if (!window.EventSource) return;
+    try { es = new EventSource(FB_URL); } catch (e) { es = null; return; }
+    es.onopen = function () { streamOk = true; };
+    es.onerror = function () { streamOk = false; };
+    /* Firebase는 event: put / patch 로 보낸다 (onmessage로는 오지 않는다) */
+    function onStream(kind, ev) {
+      var msg;
+      try { msg = JSON.parse(ev.data); } catch (e) { return; }
+      if (!isObj(msg)) return;
+      var path = msg.path == null ? "/" : msg.path;
+      if (path === "/" || path === "") {
+        if (kind === "patch" && isObj(msg.data)) {
+          raw = mergeDeep(isContainer(raw) ? raw : cloneData(FALLBACK), msg.data);
+          cfg = normalize(raw);
+          paint();
+        } else {
+          apply(isObj(msg.data) ? msg.data : FALLBACK);   /* DB 노드가 지워지면 현재 값으로 복귀 */
+        }
+      } else {
+        /* 게임명·순서·숨김 등 하위 경로만 바뀔 때 */
+        raw = setPath(isContainer(raw) ? raw : cloneData(FALLBACK), path, msg.data, kind === "patch");
+        cfg = normalize(raw);
+        paint();
+      }
+    }
+    es.addEventListener("put", function (ev) { onStream("put", ev); });
+    es.addEventListener("patch", function (ev) { onStream("patch", ev); });
+    es.onmessage = function (ev) { onStream("put", ev); };
+  }
+
+  paint();          /* 첫 페인트 — 폴백 값으로 즉시 (깜빡임 없음) */
+  stream();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { load(); });
+  } else {
+    load();
+  }
+  window.addEventListener("pageshow", function () { if (!streamOk) load(); });
+  setInterval(function () { if (!streamOk) load(); }, 30000);
+})();
+</script>
+
 
 <!-- ================= 경기 기록 ================= -->
 <div class="hmodal hide" id="histModal" role="dialog" aria-modal="true" aria-labelledby="histTitle">
@@ -831,16 +1093,27 @@ window.ARC = window.ARC || {
 (function () {
   "use strict";
   var KEY = "yg_arcade_stats_v2";
-  var cards = Array.prototype.slice.call(document.querySelectorAll(".card[data-app-id]"));
-  if (!cards.length) return;
-
+  var cards = [];
   var ids = [];
   var byId = {};
-  cards.forEach(function (card) {
-    var id = card.getAttribute("data-app-id");
-    ids.push(id);
-    byId[id] = card;
-  });
+
+  /* DB(/arcade_config)로 카드가 다시 그려질 때마다 목록·클릭 집계를 다시 연결한다 */
+  function scan() {
+    cards = Array.prototype.slice.call(document.querySelectorAll(".card[data-app-id]"));
+    ids = [];
+    byId = {};
+    cards.forEach(function (card) {
+      var id = card.getAttribute("data-app-id");
+      ids.push(id);
+      byId[id] = card;
+      if (card.getAttribute("data-arc-bound") === "1") return;
+      card.setAttribute("data-arc-bound", "1");
+      card.addEventListener("click", function () { bump(id); }, true);
+      card.addEventListener("auxclick", function (ev) { if (ev.button === 1) bump(id); });
+    });
+    render();
+  }
+  window.ARC_PORTAL_RESCAN = scan;
 
   var pillTxt = document.getElementById("statPillTxt");
   var resetBtn = document.getElementById("resetStats");
@@ -1030,11 +1303,7 @@ window.ARC = window.ARC || {
     render();
   }
 
-  cards.forEach(function (card) {
-    var id = card.getAttribute("data-app-id");
-    card.addEventListener("click", function () { bump(id); }, true);
-    card.addEventListener("auxclick", function (ev) { if (ev.button === 1) bump(id); });
-  });
+  scan();   /* 첫 카드 연결 (이후 DB 변경 시 ARC_PORTAL_RESCAN이 다시 부른다) */
 
   window.addEventListener("pageshow", render);
   window.addEventListener("focus", render);

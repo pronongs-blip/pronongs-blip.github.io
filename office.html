@@ -1190,8 +1190,9 @@ body::before{
         var t = x.measured_at || "";
         return (t && (!m || t > m)) ? t : m;
       }, "");
+      var ftNote = (g && g.note) || data.note || "가격을 누르면 구매처로 이동";
       html += '<div class="mkt-ft">마지막 실측 ' + esc(fmtAt(last || data.updated_at) || "-") +
-        ' · 단가 탭 시 구매처</div></div>';
+        ' · ' + esc(ftNote) + '</div></div>';
     });
     var deals = (data.eomisae_deals || []).map(function(d){ return d || {}; })
       .filter(function(d){ return d.title && (+d.price > 0); });

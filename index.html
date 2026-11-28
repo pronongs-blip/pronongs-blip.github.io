@@ -82,6 +82,25 @@ body::before{
 .rbtn.spin{animation:spin .7s linear}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+/* ---------- DB 공지 (없으면 완전히 숨김) ---------- */
+.notice{
+  flex:0 0 auto;display:flex;align-items:flex-start;gap:7px;
+  padding:8px 11px;border-radius:12px;
+  background:linear-gradient(180deg, rgba(255,194,71,.13), rgba(255,194,71,.05));
+  border:1px solid rgba(255,194,71,.34);
+  font-size:11.5px;font-weight:800;line-height:1.35;color:#ffe3ac;
+}
+.notice.hide{display:none}
+.notice i{flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:5px;font-style:normal}
+.notice span{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.notice b{color:#fff;font-weight:900}
+.notice.warn{background:linear-gradient(180deg, rgba(255,159,67,.16), rgba(255,159,67,.05));border-color:rgba(255,159,67,.42);color:#ffd9b0}
+.notice.warn i{background:#ff9f43}
+.notice.alert{background:linear-gradient(180deg, rgba(255,94,94,.16), rgba(255,94,94,.05));border-color:rgba(255,94,94,.42);color:#ffc3c3}
+.notice.alert i{background:#ff5e5e}
+.notice.ok{background:linear-gradient(180deg, rgba(52,211,153,.15), rgba(52,211,153,.05));border-color:rgba(52,211,153,.38);color:#b6f3d8}
+.notice.ok i{background:#34d399}
+
 /* ---------- 3대 앱 카드 ---------- */
 .apps{
   flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px;
@@ -111,6 +130,9 @@ body::before{
 .a-office{--c:255,194,71}
 .a-arcade{--c:111,157,255}
 .a-eunu{--c:126,224,184}
+.a-warm{--c:255,194,71}
+.a-cool{--c:111,157,255}
+.a-mint{--c:126,224,184}
 
 .ico{
   flex:0 0 auto;width:64px;height:64px;border-radius:17px;overflow:hidden;display:flex;
@@ -171,66 +193,294 @@ body::before{
   <header class="top" aria-label="미래전략실">
     <div class="mark" aria-hidden="true"><img src="./home-icon.png" alt=""></div>
     <div class="brand">
-      <h1>미래전략실</h1>
-      <p><b>FUTURE STRATEGY OFFICE</b> · 비서실 · 오락실 · 은우방</p>
+      <h1 id="pTitle">미래전략실</h1>
+      <p><b id="pKicker">FUTURE STRATEGY OFFICE</b><span id="pSubWrap"> · <span id="pSub">비서실 · 오락실 · 은우방</span></span></p>
     </div>
     <div class="tools">
       <button class="rbtn" id="refreshBtn" type="button" aria-label="새로고침" title="새로고침">↻</button>
     </div>
   </header>
 
-  <nav class="apps" aria-label="3대 앱">
+  <div class="notice hide" id="pNotice" role="status"><i aria-hidden="true"></i><span></span></div>
 
-    <a class="app a-office" href="./office.html">
-      <img class="wm" src="./office-icon.png" alt="" aria-hidden="true">
-      <span class="row">
-        <span class="ico" aria-hidden="true"><img src="./office-icon.png" alt=""></span>
-        <span class="tx">
-          <span class="h"><b>비서실</b><em>01</em></span>
-          <span class="en">SECRETARIAT · 행동대장 HQ</span>
-        </span>
-        <span class="go" aria-hidden="true">›</span>
-      </span>
-      <span class="ds">실시간 현황 · 최저가 시세판 · 어미새 핫딜</span>
-      <span class="mt"><i></i>브리핑 08:45 · 시세 08:00 · 적립 03:00</span>
-    </a>
+  <nav class="apps" id="pApps" aria-label="3대 앱"></nav>
 
-    <a class="app a-arcade" href="./arcade.html">
-      <img class="wm" src="./apple-touch-icon.png" alt="" aria-hidden="true">
-      <span class="row">
-        <span class="ico" aria-hidden="true"><img src="./apple-touch-icon.png" alt=""></span>
-        <span class="tx">
-          <span class="h"><b>오락실</b><em>02</em></span>
-          <span class="en">DEVIL'S ARCADE · 두뇌 서바이벌</span>
-        </span>
-        <span class="go" aria-hidden="true">›</span>
-      </span>
-      <span class="ds">둘만의 1:1 승부 · 게임 6종</span>
-      <span class="mt"><i></i>6종 게임 · 부부 통합 전적 · 자체 BGM</span>
-    </a>
-
-    <a class="app a-eunu" href="./eunu.html">
-      <img class="wm" src="./eunu-icon.png" alt="" aria-hidden="true">
-      <span class="row">
-        <span class="ico" aria-hidden="true"><img src="./eunu-icon.png" alt=""></span>
-        <span class="tx">
-          <span class="h"><b>은우방</b><em>03</em></span>
-          <span class="en">EUNU ROOM · 소화어린이집 꽃들3반</span>
-        </span>
-        <span class="go" aria-hidden="true">›</span>
-      </span>
-      <span class="ds">알림장 · 급식 식판 · 활동 사진</span>
-      <span class="mt"><i></i>소화어린이집 꽃들3반 · 2025-09-19생</span>
-    </a>
-
-  </nav>
-
-  <footer class="foot">
-    <span><b>3대 앱</b> · 홈 화면에 추가하면 앱처럼 열립니다</span>
-  </footer>
+  <footer class="foot" id="pFoot"><span><b>3대 앱</b> · 홈 화면에 추가하면 앱처럼 열립니다</span></footer>
 
 </main>
 
+<script>
+/* ============================================================
+   미래전략실 대문 — Firebase DB(/portal_config) 주도 렌더링
+   뼈대(디자인·PWA·↻·이동 가드)는 HTML, 내용·구성은 DB.
+   DB가 없거나 끊기면 아래 FALLBACK(현재 값)으로 그대로 동작한다.
+   ============================================================ */
+window.PORTAL_FALLBACK = {
+  "title": "미래전략실",
+  "kicker": "FUTURE STRATEGY OFFICE",
+  "subtitle": "비서실 · 오락실 · 은우방",
+  "navLabel": "3대 앱",
+  "pageTitle": "미래전략실 · 대문",
+  "footerLabel": "3대 앱",
+  "footerText": "홈 화면에 추가하면 앱처럼 열립니다",
+  "notice": "",
+  "apps": [
+    {
+      "id": "office", "order": 1, "no": "01", "name": "비서실",
+      "sub": "SECRETARIAT · 행동대장 HQ",
+      "desc": "실시간 현황 · 최저가 시세판 · 어미새 핫딜",
+      "foot": "브리핑 08:45 · 시세 08:00 · 적립 03:00",
+      "href": "./office.html", "icon": "./office-icon.png",
+      "tone": "gold", "badge": "", "badgeColor": "", "hidden": false
+    },
+    {
+      "id": "arcade", "order": 2, "no": "02", "name": "오락실",
+      "sub": "DEVIL'S ARCADE · 두뇌 서바이벌",
+      "desc": "둘만의 1:1 승부 · 게임 6종",
+      "foot": "6종 게임 · 부부 통합 전적 · 자체 BGM",
+      "href": "./arcade.html", "icon": "./apple-touch-icon.png",
+      "tone": "blue", "badge": "", "badgeColor": "", "hidden": false
+    },
+    {
+      "id": "eunu", "order": 3, "no": "03", "name": "은우방",
+      "sub": "EUNU ROOM · 소화어린이집 꽃들3반",
+      "desc": "알림장 · 급식 식판 · 활동 사진",
+      "foot": "소화어린이집 꽃들3반 · 2025-09-19생",
+      "href": "./eunu.html", "icon": "./eunu-icon.png",
+      "tone": "mint", "badge": "", "badgeColor": "", "hidden": false
+    }
+  ]
+};
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var FB_URL = "https://seonongs-hq-default-rtdb.firebaseio.com/portal_config.json";
+  var TONE = { gold: "a-office", blue: "a-arcade", mint: "a-eunu", warm: "a-warm", cool: "a-cool" };
+  var FALLBACK = window.PORTAL_FALLBACK;
+  var es = null, streamOk = false;
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function isObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
+  function txt(v, d) { return (v === undefined || v === null || v === "") ? (d || "") : String(v); }
+  function num(v, d) { var n = Number(v); return isFinite(n) ? n : d; }
+  function truthy(v) { return v === true || v === "true" || v === 1 || v === "1"; }
+
+  /* DB(RTDB)는 배열을 숫자 키 객체로 돌려줄 수 있다 — 배열·id키 객체 모두 목록으로 */
+  function asList(v) {
+    if (Array.isArray(v)) return v.filter(isObj);
+    if (!isObj(v)) return [];
+    return Object.keys(v).map(function (k) { return isObj(v[k]) ? v[k] : null; }).filter(Boolean);
+  }
+
+  function normalize(src) {
+    var s = isObj(src) ? src : {};
+    var apps = asList(s.apps);
+    if (!apps.length) apps = asList(FALLBACK.apps);
+    apps = apps.map(function (a, i) {
+      return {
+        id: txt(a.id, "app" + i),
+        order: num(a.order, 999),
+        idx: i,
+        no: txt(a.no, ""),
+        name: txt(a.name, ""),
+        sub: txt(a.sub, ""),
+        desc: txt(a.desc, ""),
+        foot: txt(a.foot, a.footText),
+        href: txt(a.href, "#"),
+        icon: txt(a.icon, "./home-icon.png"),
+        tone: txt(a.tone, "gold").toLowerCase(),
+        badge: txt(a.badge, ""),
+        badgeColor: txt(a.badgeColor, ""),
+        hidden: truthy(a.hidden)
+      };
+    }).filter(function (a) { return !a.hidden && a.name; });
+    apps.sort(function (a, b) { return a.order !== b.order ? a.order - b.order : a.idx - b.idx; });
+
+    return {
+      title: txt(s.title, FALLBACK.title),
+      kicker: txt(s.kicker, FALLBACK.kicker),
+      subtitle: txt(s.subtitle, FALLBACK.subtitle),
+      navLabel: txt(s.navLabel, FALLBACK.navLabel),
+      pageTitle: txt(s.pageTitle, FALLBACK.pageTitle),
+      footerLabel: txt(s.footerLabel, FALLBACK.footerLabel),
+      footerText: txt(s.footerText, FALLBACK.footerText),
+      notice: s.notice === undefined ? FALLBACK.notice : s.notice,
+      apps: apps
+    };
+  }
+
+  var cfg = normalize(FALLBACK);
+  var raw = null;   /* 마지막으로 받은 DB 원본 — 하위 경로 변경(SSE)을 여기에 이어 붙인다 */
+
+  /* ---------- DB 하위 경로 변경 반영 ---------- */
+  function cloneData(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }
+  function isContainer(v) { return isObj(v) || Array.isArray(v); }
+  function setPath(root, path, val, merge) {
+    var parts = String(path || "/").split("/").filter(Boolean);
+    if (!parts.length) return merge && isObj(val) ? mergeDeep(root, val) : cloneData(val);
+    var cur = root;
+    for (var i = 0; i < parts.length - 1; i++) {
+      var k = parts[i];
+      if (!isContainer(cur[k])) cur[k] = {};
+      cur = cur[k];
+    }
+    var last = parts[parts.length - 1];
+    cur[last] = (merge && isObj(val)) ? mergeDeep(cur[last], val) : cloneData(val);
+    return root;
+  }
+  function mergeDeep(a, b) {
+    if (!isObj(a) || !isObj(b)) return cloneData(b);
+    var out = cloneData(a);
+    Object.keys(b).forEach(function (k) {
+      out[k] = (isObj(b[k]) && isObj(out[k])) ? mergeDeep(out[k], b[k]) : cloneData(b[k]);
+    });
+    return out;
+  }
+
+  /* ---------- 공지 ---------- */
+  function noticeOf(n) {
+    var out = { text: "", title: "", level: "" };
+    if (!n) return out;
+    if (typeof n === "string") { out.text = n; return out; }
+    if (Array.isArray(n)) { out.text = n.filter(Boolean).join(" · "); return out; }
+    if (!isObj(n)) return out;
+    out.text = txt(n.text, "");
+    out.title = txt(n.title, "");
+    out.level = txt(n.level, "").toLowerCase();
+    if (!out.text && Array.isArray(n.items)) {
+      out.text = n.items.map(function (it) { return typeof it === "string" ? it : txt(it && it.text, ""); }).filter(Boolean).join(" · ");
+    }
+    return out;
+  }
+  function paintNotice(n) {
+    var el = $("pNotice");
+    if (!el) return;
+    var o = noticeOf(n);
+    if (!o.text && !o.title) { el.className = "notice hide"; el.querySelector("span").textContent = ""; return; }
+    var span = el.querySelector("span");
+    span.innerHTML = (o.title ? "<b>" + esc(o.title) + "</b> " : "") + esc(o.text);
+    el.className = "notice" + (o.level && /^(warn|alert|ok)$/.test(o.level) ? " " + o.level : "");
+  }
+
+  /* ---------- 카드 ---------- */
+  function cardHTML(a) {
+    var tone = TONE[a.tone] || "a-office";
+    var pill = a.badge || a.no;
+    var pillStyle = a.badgeColor ? ' style="color:' + esc(a.badgeColor) + '"' : "";
+    return '<a class="app ' + tone + '" href="' + esc(a.href) + '" data-app-id="' + esc(a.id) + '">'
+      + '<img class="wm" src="' + esc(a.icon) + '" alt="" aria-hidden="true">'
+      + '<span class="row">'
+      + '<span class="ico" aria-hidden="true"><img src="' + esc(a.icon) + '" alt=""></span>'
+      + '<span class="tx">'
+      + '<span class="h"><b>' + esc(a.name) + '</b>' + (pill ? "<em" + pillStyle + ">" + esc(pill) + "</em>" : "") + '</span>'
+      + '<span class="en">' + esc(a.sub) + '</span>'
+      + '</span>'
+      + '<span class="go" aria-hidden="true">›</span>'
+      + '</span>'
+      + '<span class="ds">' + esc(a.desc) + '</span>'
+      + (a.foot ? '<span class="mt"><i></i>' + esc(a.foot) + '</span>' : "")
+      + '</a>';
+  }
+
+  function paint() {
+    document.title = cfg.pageTitle || cfg.title;
+
+    var t = $("pTitle"); if (t) t.textContent = cfg.title;
+    var k = $("pKicker");
+    if (k) {
+      k.textContent = cfg.kicker;
+      var wrap = $("pSubWrap");
+      if (wrap) {
+        wrap.style.display = cfg.subtitle ? "" : "none";
+        wrap.style.visibility = cfg.subtitle ? "" : "hidden";
+      }
+      var sub = $("pSub"); if (sub) sub.textContent = cfg.subtitle;
+      if (!cfg.kicker) k.style.display = "none";
+      else k.style.display = "";
+    }
+
+    var nav = $("pApps");
+    if (nav) {
+      nav.setAttribute("aria-label", cfg.navLabel || cfg.title);
+      nav.innerHTML = cfg.apps.map(cardHTML).join("");
+    }
+
+    var foot = $("pFoot");
+    if (foot) {
+      foot.innerHTML = "<span>" + (cfg.footerLabel ? "<b>" + esc(cfg.footerLabel) + "</b> · " : "") + esc(cfg.footerText) + "</span>";
+    }
+
+    paintNotice(cfg.notice);
+
+    /* 새로 그린 카드에도 iOS 홈화면 이동 가드를 다시 건다 */
+    if (typeof window.__INAPP_BIND__ === "function") window.__INAPP_BIND__();
+  }
+
+  /* ---------- Firebase 조회 ---------- */
+  function getJSON(url) {
+    var u = url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now();
+    return fetch(u, { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+  function apply(d) { raw = cloneData(d); cfg = normalize(d); paint(); }
+  function load() {
+    return getJSON(FB_URL).then(function (d) {
+      if (isObj(d)) apply(d);
+    }).catch(function () { /* DB 없음·오프라인 → 폴백 유지 */ });
+  }
+
+  /* ---------- Firebase 실시간(SSE) ---------- */
+  function stream() {
+    if (!window.EventSource) return;
+    try { es = new EventSource(FB_URL); } catch (e) { es = null; return; }
+    es.onopen = function () { streamOk = true; };
+    es.onerror = function () { streamOk = false; };
+    /* Firebase는 event: put / patch 로 보낸다 (onmessage로는 오지 않는다) */
+    function onStream(kind, ev) {
+      var msg;
+      try { msg = JSON.parse(ev.data); } catch (e) { return; }
+      if (!isObj(msg)) return;
+      var path = msg.path == null ? "/" : msg.path;
+      if (path === "/" || path === "") {
+        if (kind === "patch" && isObj(msg.data)) {
+          raw = mergeDeep(isContainer(raw) ? raw : cloneData(FALLBACK), msg.data);
+          cfg = normalize(raw);
+          paint();
+        } else {
+          apply(isObj(msg.data) ? msg.data : FALLBACK);   /* DB 노드가 지워지면 현재 값으로 복귀 */
+        }
+      } else {
+        /* 공지·카드 문구·순서 등 하위 경로만 바뀔 때 */
+        raw = setPath(isContainer(raw) ? raw : cloneData(FALLBACK), path, msg.data, kind === "patch");
+        cfg = normalize(raw);
+        paint();
+      }
+    }
+    es.addEventListener("put", function (ev) { onStream("put", ev); });
+    es.addEventListener("patch", function (ev) { onStream("patch", ev); });
+    es.onmessage = function (ev) { onStream("put", ev); };
+  }
+
+  paint();          /* 첫 페인트 — 폴백 값으로 즉시 (깜빡임 없음) */
+  stream();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { load(); });
+  } else {
+    load();
+  }
+  window.addEventListener("pageshow", function () { if (!streamOk) load(); });
+  setInterval(function () { if (!streamOk) load(); }, 30000);
+})();
+</script>
 <script>
 /* ============================================================
    새로고침 (iOS 홈화면 웹앱 · 캐시 우회 리로드)
@@ -292,6 +542,7 @@ body::before{
       });
     }
   }
+  window.__INAPP_BIND__ = bind;   /* DB 재렌더 후 다시 호출 */
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", bind);
   } else {

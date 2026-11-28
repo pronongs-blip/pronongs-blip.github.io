@@ -698,11 +698,13 @@ body:not(.locked) .lock{display:none}
 <script>
 (function(){
   "use strict";
-  var FB_URL = "https://seonongs-hq-default-rtdb.firebaseio.com/eunu_vault/eunu_0919_sec/notes.json";
-  var PHOTO_BASE = "https://seonongs-hq-default-rtdb.firebaseio.com/eunu_vault/eunu_0919_sec/photos/";
-  var ACT_BASE = "https://seonongs-hq-default-rtdb.firebaseio.com/eunu_vault/eunu_0919_sec/activity_photos/";
+  /* DB 경로는 소스에 남기지 않는다 — 입력한 PIN에서 런타임에 유도한 키로 조립한다. */
+  var FB_ROOT = "https://seonongs-hq-default-rtdb.firebaseio.com/eunu_vault/";
+  var VAULT_SALT = "eunu-seonongs-v1:";
+  var FB_URL = "", PHOTO_BASE = "", ACT_BASE = "";
   var PIN_HASH = "b278d52bfa3225e70001ea4bd9a9070f933b42a5f8153c17890320372210d4aa";  /* SHA-256("0919") */
   var AUTH_KEY = "eunu_auth_v1";
+  var KEY_STORE = "eunu_key_v1";   /* 세션 유지용 — PIN 유도 경로 키만 보관 */
   var BIRTH = new Date(2025, 8, 19);        /* 2025-09-19 */
 
   var state = { data: { days: [], notices: [], meta: {} }, range: "all", month: "", sortDesc: true, live: false, openIdx: -1, sheetOrder: [], unlocked: false, es: null, timer: null,
@@ -2169,12 +2171,23 @@ body:not(.locked) .lock{display:none}
     }
   }
 
-  function unlock(remember){
+  function setVault(key){
+    FB_URL = FB_ROOT + key + "/notes.json";
+    PHOTO_BASE = FB_ROOT + key + "/photos/";
+    ACT_BASE = FB_ROOT + key + "/activity_photos/";
+  }
+
+  function deriveVaultKey(p){
+    return sha256(VAULT_SALT + p).then(function(h){ return "v_" + h.slice(0, 24); });
+  }
+
+  function unlock(remember, key){
     state.unlocked = true;
     document.body.classList.remove("locked");
     pin = ""; paintDots(); lockErr("");
+    setVault(key);
     if(remember){
-      try{ localStorage.setItem(AUTH_KEY, PIN_HASH); }catch(e){}
+      try{ localStorage.setItem(AUTH_KEY, PIN_HASH); localStorage.setItem(KEY_STORE, key); }catch(e){}
     }
     startApp();
   }
@@ -2185,10 +2198,14 @@ body:not(.locked) .lock{display:none}
     if(!/^[0-9]$/.test(k) || pin.length >= 4) return;
     pin += k; paintDots(); lockErr("");
     if(pin.length === 4){
-      sha256(pin).then(function(hex){
-        if(hex === PIN_HASH){ unlock(true); }
+      var entered = pin;
+      sha256(entered).then(function(hex){
+        if(hex !== PIN_HASH) return null;
+        return deriveVaultKey(entered);
+      }).then(function(key){
+        if(key) unlock(true, key);
         else { pin = ""; paintDots(); lockErr("PIN이 맞지 않습니다"); }
-      }).catch(function(){ lockErr("이 환경에서는 인증을 쓸 수 없습니다"); });
+      }).catch(function(){ pin = ""; paintDots(); lockErr("이 환경에서는 인증을 쓸 수 없습니다"); });
     }
   }
 
@@ -2215,9 +2232,9 @@ body:not(.locked) .lock{display:none}
   });
 
   document.body.classList.add("locked");
-  var saved = null;
-  try{ saved = localStorage.getItem(AUTH_KEY); }catch(e){}
-  if(saved && saved === PIN_HASH){ unlock(false); }
+  var saved = null, savedKey = null;
+  try{ saved = localStorage.getItem(AUTH_KEY); savedKey = localStorage.getItem(KEY_STORE); }catch(e){}
+  if(saved === PIN_HASH && savedKey && /^v_[0-9a-f]{24}$/.test(savedKey)){ unlock(false, savedKey); }
 })();
 </script>
 </body>

@@ -856,7 +856,17 @@ a.lrow .chev{color:#64748b}
   }
   function setTab(name, remember){
     if (TABS.indexOf(name) < 0) name = "sched";
-    if (remember !== false){ try { localStorage.setItem("hq_tab", name); } catch (e){} }
+    if (remember !== false){
+      try { localStorage.setItem("hq_tab", name); } catch (e){}
+      /* 주소의 tab 값을 같이 맞춰 새로고침(?v=) 후 엉뚱한 탭으로 돌아가지 않게 한다 */
+      try {
+        var u = new URL(location.href);
+        if (name === "sched") u.searchParams.delete("tab");
+        else u.searchParams.set("tab", name);
+        u.hash = "";
+        history.replaceState(null, "", u.pathname + u.search);
+      } catch (e2){}
+    }
     Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(b){
       var on = b.getAttribute("data-tab") === name;
       b.classList.toggle("on", on);

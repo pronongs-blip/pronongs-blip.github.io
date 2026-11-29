@@ -648,7 +648,8 @@ table.dt select{height:30px;padding:0 26px 0 8px;font-size:12px;border-radius:7p
     var sp = c.dow.special;
     if(sp){
       var nm = DOW_KO[qDowToJs(sp.dow, c.isQ)];
-      return sp.t === "lastDow" ? "마지막 " + nm + "요일" : nm + "요일 " + sp.n + "번째";
+      var ord = ["", "첫째", "둘째", "셋째", "넷째", "다섯째"][sp.n] || (sp.n + "번째");
+      return sp.t === "lastDow" ? "마지막 " + nm + "요일" : ord + " " + nm + "요일";
     }
     var js = c.dow.list.map(function(v){ return qDowToJs(v, c.isQ); }).sort();
     if(js.length === 7) return "모든 요일";
@@ -689,7 +690,7 @@ table.dt select{height:30px;padding:0 26px 0 8px;font-size:12px;border-radius:7p
 
     var dayBits = [];
     if(!c.dow.any){
-      dayBits.push("매주 " + dowText(c));
+      dayBits.push((c.dow.special ? "매월 " : "매주 ") + dowText(c));
     } else if(!c.dom.any){
       dayBits.push((c.month.any ? "매월 " : "") + domText(c));
     } else if(c.month.any && (!c.year || c.year.any)){
@@ -717,6 +718,8 @@ table.dt select{height:30px;padding:0 26px 0 8px;font-size:12px;border-radius:7p
       if(mAny){
         time = shortList(c.hour.list, 6) + "시 매분";
         if(!secFixedZero) time += " " + shortList(c.sec.list, 3) + "초";
+      } else if(c.min.step && c.min.list.length > 1){
+        time = shortList(c.hour.list, 4).replace(/, /g, "·") + "시에 " + c.min.step + "분마다";
       } else {
         var tp = timePointText(c);
         if(tp.pts.length){

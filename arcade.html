@@ -1473,7 +1473,7 @@ window.ARC = window.ARC || {
   function renderSum(all) {
     var sub = document.getElementById("histSub");
     var cloud = !!(window.ARC && window.ARC._cloud);
-    if (sub) sub.textContent = (cloud ? "기기별 통합 전적 · Firebase 동기화" : "이 기기에만 저장") + " · " + all.length + "경기";
+    if (sub) sub.textContent = (cloud ? "부부 통합 전적 · Firebase 동기화" : "이 기기에만 저장") + " · " + all.length + "경기";
     var sum = document.getElementById("histSum");
     if (!sum) return;
     var pv = { w: 0, l: 0, d: 0 };
@@ -1484,7 +1484,7 @@ window.ARC = window.ARC || {
     });
     var html = "";
     if (pv.w + pv.l + pv.d) html += '<span class="sm"><b>' + pv.w + "승 " + pv.l + "패</b>" + (pv.d ? " " + pv.d + "무" : "") + '</span>';
-    /* 전적은 닉네임이 아니라 기기 단위 — 기기 ID 끝자리 + 최근 닉네임으로 구분한다 */
+    /* 닉네임은 쓰지 않는다 — 기기 단위를 '이 기기 / 상대 기기'로만 구분한다 */
     var players = (window.ARC && window.ARC._agg && window.ARC._agg.players) || null;
     if (!players && all.length) {
       /* 클라우드 집계가 없어도 이 기기에 쌓인 기록으로 기기별 전적을 보여준다 */
@@ -1498,16 +1498,25 @@ window.ARC = window.ARC || {
       });
     }
     if (players) {
+      var me = (window.ARC && window.ARC.dev) ? window.ARC.dev() : "";
       var devs = Object.keys(players).sort(function (a, b) { return (players[b].plays || 0) - (players[a].plays || 0); }).slice(0, 3);
-      devs.forEach(function (dv) {
-        var p = players[dv] || {};
-        var st = p.streak || null;
-        var hot = !!(st && st.result === "win" && st.n >= 2);
-        var stx = (st && st.n >= 2)
-          ? '<em>' + (st.result === "win" ? "🔥" : "") + st.n + (st.result === "win" ? "연승" : (st.result === "loss" ? "연패" : "연무")) + '</em>'
-          : "";
-        html += '<span class="sm' + (hot ? " hot" : "") + '"><b>' + esc(devLabel(dv, p.name)) + '</b> ' + (p.wins || 0) + "승 " + (p.losses || 0) + "패 " + stx + '</span>';
-      });
+      /* 이 기기 기록이 없으면 기기별 칸을 만들지 않는다 — 합산만 (이상한 라벨 방지) */
+      if (devs.indexOf(me) >= 0) {
+        /* 이 기기를 맨 앞에 둔다 */
+        devs = [me].concat(devs.filter(function (dv) { return dv !== me; }));
+        var others = 0;
+        devs.forEach(function (dv) {
+          var p = players[dv] || {};
+          var st = p.streak || null;
+          var hot = !!(st && st.result === "win" && st.n >= 2);
+          var stx = (st && st.n >= 2)
+            ? '<em>' + (st.result === "win" ? "🔥" : "") + st.n + (st.result === "win" ? "연승" : (st.result === "loss" ? "연패" : "연무")) + '</em>'
+            : "";
+          var who = "이 기기";
+          if (dv !== me) { others += 1; who = others > 1 ? "상대 기기 " + others : "상대 기기"; }
+          html += '<span class="sm' + (hot ? " hot" : "") + '"><b>' + who + '</b> ' + (p.wins || 0) + "승 " + (p.losses || 0) + "패" + (stx ? " " + stx : "") + '</span>';
+        });
+      }
     }
     sum.innerHTML = html;
   }

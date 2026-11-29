@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="기억포커">
-<meta name="description" content="20초 암기 → 60초 선택, 2장+공용 3장 5장 포커 대결. 기억력만으로 겨루는 1:1 기억포커.">
+<meta name="description" content="20초 암기 → 20·30·60초 선택, 2장+공용 3장 5장 포커 대결. 동점은 먼저 고른 쪽 승, 최강 조합 승리는 +2점.">
 <title>기억포커 · Memory Poker</title>
 <link rel="manifest" href="./manifest-arcade.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
@@ -182,6 +182,13 @@
   .status .tbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.07)}
   .status .tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--rose),var(--gold));
     transition:width .16s linear}
+  /* 상대 선택 완료 표시 */
+  .status .opptag{display:none;flex:0 0 auto;align-items:center;height:19px;padding:0 7px;border-radius:999px;
+    font-size:9px;font-weight:900;letter-spacing:-.01em;line-height:1;white-space:nowrap;
+    color:#04241a;background:linear-gradient(160deg,#b6f7d6,#5ad496);
+    box-shadow:0 0 10px rgba(90,212,150,.40);animation:oppin .22s ease both}
+  .status .opptag.show{display:inline-flex}
+  @keyframes oppin{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 
   .gmain{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px;justify-content:center}
   .board{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;flex:0 0 auto}
@@ -320,12 +327,17 @@
   .banner .bp1{font-size:12.5px;font-weight:900;line-height:1.24;letter-spacing:-.01em;word-break:keep-all}
   .banner .bp1 b{color:#ffe6a8}
   .banner .bp2{font-size:10px;font-weight:800;line-height:1.3;color:#f2cf95;letter-spacing:0;word-break:keep-all}
+  .banner .bp2 .t2{color:#9ef0c4;font-weight:900;white-space:nowrap}
+  .banner .bp2 .g1{color:#c2b6a6;font-weight:800;white-space:nowrap}
+  .banner .oppok{color:#9ef0c4;font-weight:900}
+  .banner.show.top{background:linear-gradient(100deg,rgba(90,212,150,.16),rgba(251,191,36,.13));
+    border-color:rgba(90,212,150,.50)}
 
   /* ---------- 종료 모달: 최종 라운드 상세 ---------- */
   #endModal .modal.endm{max-width:344px;max-height:calc(100dvh - 22px);overflow-y:auto;
     padding:15px 14px 13px;text-align:center;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   #endModal .modal.endm::-webkit-scrollbar{display:none}
-  .lastround{margin-top:11px;padding:9px 9px 10px;border-radius:14px;
+  .lastround{margin-top:9px;padding:8px 8px 9px;border-radius:14px;
     border:1px solid var(--line);background:linear-gradient(160deg,rgba(251,191,36,.075),rgba(122,164,255,.04))}
   .lrcap{display:flex;align-items:center;justify-content:space-between;font-size:9px;font-weight:900;
     letter-spacing:.10em;color:#e6c88a}
@@ -350,10 +362,30 @@
   .lrreason{margin-top:9px;padding:7px 9px;border-radius:10px;font-size:11px;font-weight:900;line-height:1.35;
     color:#fff2d8;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.38);word-break:keep-all}
   .lrreason.draw{color:#ffd9ea;background:rgba(122,164,255,.1);border-color:rgba(122,164,255,.38)}
-  #endModal .again{width:100%;height:46px;margin-top:12px}
-  .mrow2{display:flex;gap:8px;margin-top:8px}
-  .mrow2 .ghost{flex:1;height:38px}
-  .rank-open{margin-top:8px;width:100%;height:32px;border-radius:10px;font-size:11.5px;font-weight:800;
+  .lrpts{margin-top:5px;padding:5px 8px;border-radius:9px;font-size:10.5px;font-weight:800;line-height:1.3;
+    color:#cbbfae;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10)}
+  .lrpts b{color:#ffe6a8;font-weight:900}
+  .lrpts.top{color:#c9f7e6;background:rgba(90,212,150,.10);border-color:rgba(90,212,150,.40)}
+  .lrpts.top b{color:#9ef0c4}
+  .mh .mcat .t2{color:#9ef0c4;font-weight:900}
+  /* 최종 분석표 — 라운드별 */
+  .rlog{margin-top:8px;border-radius:13px;border:1px solid var(--line2);background:rgba(255,255,255,.02);padding:7px 8px 8px}
+  .rlog .rlcap{display:flex;align-items:center;justify-content:space-between;font-size:9px;font-weight:900;
+    letter-spacing:.10em;color:#e6c88a;margin-bottom:6px}
+  .rlog .rlcap b{font-size:10px;color:#ffe6a8;letter-spacing:.02em}
+  .rlrows{display:flex;flex-direction:column;gap:2px}
+  .rrow{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;align-items:center;gap:6px;
+    padding:3px 7px;border-radius:8px;background:rgba(255,255,255,.025);font-size:9.5px;font-weight:800}
+  .rrow .rn{color:var(--dim2);font-size:9.5px;font-weight:900}
+  .rrow .rw{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f2e7d6}
+  .rrow .rc{font-size:9px;font-weight:800;color:#bda98f;white-space:nowrap;max-width:104px;overflow:hidden;text-overflow:ellipsis}
+  .rrow .rg{font-size:9px;font-weight:900;color:#cbbfae;white-space:nowrap}
+  .rrow.top{background:linear-gradient(90deg,rgba(90,212,150,.14),rgba(251,191,36,.06));border:1px solid rgba(90,212,150,.30)}
+  .rrow.top .rg{color:#9ef0c4}
+  #endModal .again{width:100%;height:44px;margin-top:10px}
+  .mrow2{display:flex;gap:8px;margin-top:6px}
+  .mrow2 .ghost{flex:1;height:36px}
+  .rank-open{margin-top:6px;width:100%;height:30px;border-radius:10px;font-size:11.5px;font-weight:800;
     color:#f3dfbb;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12)}
   .rank-open:active{background:rgba(251,191,36,.14)}
   /* 접힌 상태(판 보기) — 모달을 접고 뒤의 4×4 판을 그대로 노출 */
@@ -637,12 +669,12 @@ details.more[open] summary::after{transform:rotate(-90deg)}
 #endModal .modal,#overModal .card{
   width:100%!important;max-width:none!important;max-height:none!important;height:100%!important;
   border:0!important;border-radius:0!important;background:#0a0d14!important;
-  padding:calc(env(safe-area-inset-top,0px) + 26px) 18px calc(env(safe-area-inset-bottom,0px) + 18px)!important;
+  padding:calc(env(safe-area-inset-top,0px) + 20px) 16px calc(env(safe-area-inset-bottom,0px) + 14px)!important;
   overflow-y:auto!important;-webkit-overflow-scrolling:touch;
   display:flex!important;flex-direction:column;gap:10px;text-align:left;
 }
 #endModal .modal>*,#overModal .card>*{flex:0 0 auto}
-#endModal .mcrown,#overModal .mcrown{font-size:30px;line-height:1;margin:6px 0 0;text-align:center}
+#endModal .mcrown,#overModal .mcrown{font-size:30px;line-height:1;margin:4px 0 0;text-align:center}
 #endModal h2,#overModal h2{margin:6px 0 0;font-size:27px;line-height:1.2;font-weight:900;letter-spacing:-.02em;text-align:center;color:#fff}
 #endModal .mscore,#overModal .mscore{margin:6px 0 2px;font-size:14.5px;font-weight:800;color:#93a3bd;text-align:center}
 #endModal .mrow,#overModal .mrow,#endModal .endact,#overModal .endact{
@@ -740,6 +772,13 @@ details.more[open] summary::after{transform:rotate(-90deg)}
             <button data-val="0">무제한</button>
           </div>
         </div>
+        <div class="fld"><span>패 선택</span>
+          <div class="seg" id="pickSeg">
+            <button data-val="20">20초</button>
+            <button class="on" data-val="30">30초</button>
+            <button data-val="60">60초</button>
+          </div>
+        </div>
         <div class="fld"><span>경기 방식</span>
           <div class="seg" id="fmtSeg">
             <button class="on" data-val="single">단판</button>
@@ -775,6 +814,7 @@ details.more[open] summary::after{transform:rotate(-90deg)}
     <div class="status">
       <span class="ph" id="stPhase">① 암기</span>
       <span class="sub" id="stSub">20초 동안 카드를 외우세요</span>
+      <span class="opptag" id="oppTag">상대 선택 완료 ✓</span>
       <span class="clock" id="stClock">20</span>
       <div class="tbar"><i id="stBar"></i></div>
     </div>
@@ -832,8 +872,10 @@ details.more[open] summary::after{transform:rotate(-90deg)}
       <p class="rls-sub">16장 암기 → 2칸 선택 → 5장 포커 승부</p>
       <ol class="rls-list">
         <li><span class="n">1</span><span>52장 덱에서 <b>16장</b>을 4×4로 깔고 <b>20초</b> 동안 외웁니다.</span></li>
-        <li><span class="n">2</span><span>카드가 뒤집히면 <b>공용 3장</b>이 공개됩니다. <b>60초</b> 안에 보드에서 <b>2칸</b>을 골라 확정합니다.</span></li>
+        <li><span class="n">2</span><span>카드가 뒤집히면 <b>공용 3장</b>이 공개됩니다. 설정한 시간(<b>20·30·60초</b>, 기본 30초) 안에 <b>2칸</b>을 확정합니다.</span></li>
         <li><span class="n">3</span><span>내 2장 + 공용 3장 = <b>5장 포커 패</b>로 승부. 상대와 같은 칸을 골라도 됩니다.</span></li>
+        <li><span class="n">4</span><span>양쪽 패가 같으면(같은 족보·같은 구성) <b>먼저 확정한 쪽</b>이 이깁니다.</span></li>
+        <li><span class="n">5</span><span>그 판의 <b>최강 조합</b>으로 이기면 <b>+2점</b>, 일반 승리는 <b>+1점</b>.</span></li>
       </ol>
       <p class="rls-more">족보는 스트레이트 플러시 &gt; 포카드 &gt; 풀하우스 &gt; 플러시 &gt; 스트레이트(A-2-3-4-5 포함) &gt; 트리플 &gt; 투페어 &gt; 원페어 &gt; 하이 카드 순. 무늬 우열은 없고 같은 족보는 <b>구성 카드 → 키커</b>로 비교합니다.</p>
       <button class="ghost" type="button" id="rankBtnRules" style="width:100%;margin-top:12px">족보표 자세히 보기</button>
@@ -853,6 +895,12 @@ details.more[open] summary::after{transform:rotate(-90deg)}
         <div class="lrcomm"><span class="lrl">공용<br>3장</span><span class="lrcc" id="lrComm"></span></div>
         <div id="lrHands"></div>
         <div class="lrreason" id="lrReason">—</div>
+        <div class="lrpts" id="lrPts">—</div>
+      </div>
+
+      <div class="rlog hide" id="roundLog">
+        <div class="rlcap"><span>라운드 분석</span><b id="rlTotal">—</b></div>
+        <div class="rlrows" id="rlRows"></div>
       </div>
 
       <button id="againBtn" class="primary again">🔄 바로 재대결</button>
@@ -880,7 +928,7 @@ details.more[open] summary::after{transform:rotate(-90deg)}
       </div>
       <div class="rk-scroll" id="rankList"></div>
       <div class="rk-foot">
-        <p class="rl"><b>무늬(♠♥♦♣) 우열 없음</b> · 같은 족보는 <b>구성 카드 → 키커</b> 순 비교 · 완전 동점은 <b>무승부</b></p>
+        <p class="rl"><b>무늬(♠♥♦♣) 우열 없음</b> · 같은 족보는 <b>구성 카드 → 키커</b> 순 비교 · 완전 동점은 <b>먼저 선택한 쪽 승리</b></p>
         <button class="ghost rk-ok" id="rankOk" type="button">닫기</button>
       </div>
     </div>
@@ -2147,7 +2195,15 @@ window.ARC = window.ARC || {
   /* =========================================================
      2. 상태
      ========================================================= */
-  var PICK_SEC_CFG = 60;
+  /* 패 선택 제한 시간 — 20 · 30 · 60초 (기본 30초) · 로비에서 변경 */
+  var PICK_SECS = [20, 30, 60];
+  var PICK_SEC_DEF = 30;
+  var PICK_KEY = 'mp_pick_sec';
+  function normPickSec(v) {
+    v = parseInt(v, 10);
+    return PICK_SECS.indexOf(v) >= 0 ? v : PICK_SEC_DEF;
+  }
+  var PICK_SEC_CFG = PICK_SEC_DEF;
   /* 기본 닉네임 — 《데블스 플랜》 출연자 중 무작위 배정 */
   var DEF_A = window.DP ? DP.rnd() : 'P1';
   var DEF_B = window.DP ? DP.rnd(DEF_A) : 'P2';
@@ -2159,10 +2215,14 @@ window.ARC = window.ARC || {
     names: [DEF_A, DEF_B],
     format: 'single',            // single | bo3 | r5
     memSec: 20,                  // 0 = 무제한
+    pickSec: PICK_SEC_DEF,       // 패 선택 제한 시간(초) — 방장 값이 상대에게 동기화
     aiLevel: 'hard',
     round: 0, wins: [0, 0], points: [0, 0], draws: 0, matchOver: false,
     board: [], comm: [],
     picks: [null, null], confirmed: [false, false],
+    pickAt: [null, null],        // 각 좌석의 확정까지 걸린 시간(ms) — 동점 시 먼저 고른 쪽 판정
+    pickStart: 0, pickSeq: [],
+    log: [],                     // 라운드별 결과 — 최종 분석표
     phase: 'idle',               // idle | memorize | pick | reveal
     deadline: 0, total: 0, paused: null,
     best: null, result: null,
@@ -2465,11 +2525,13 @@ window.ARC = window.ARC || {
     var sn = {
       t: 'st',
       phase: S.phase, round: S.round, format: S.format, memSec: S.memSec,
+      pickSec: S.pickSec,
       names: S.names.slice(),
       wins: S.wins.slice(), points: S.points.slice(), draws: S.draws,
       board: cloneCards(S.board), comm: cloneCards(S.comm),
       remain: remainNow(),
       confirmed: S.confirmed.slice(),
+      log: S.log.slice(-8),
       picks: [null, null],
       result: null, best: null,
       matchOver: S.matchOver,
@@ -2494,6 +2556,10 @@ window.ARC = window.ARC || {
     S.round = sn.round;
     S.format = sn.format;
     S.memSec = sn.memSec;
+    if (sn.pickSec) {
+      var ps = normPickSec(sn.pickSec);
+      if (ps !== S.pickSec) { S.pickSec = ps; paintPickSeg(); }
+    }
     S.names = sn.names.slice();
     S.wins = sn.wins.slice();
     S.points = sn.points.slice();
@@ -2503,6 +2569,7 @@ window.ARC = window.ARC || {
     S.comm = cloneCards(sn.comm || []);
     S.phase = sn.phase;
     S.confirmed = sn.confirmed.slice();
+    if (sn.log) S.log = sn.log.slice();
 
     /* 단계 전환 효과음 — 게스트도 호스트와 같은 순간에 울린다 */
     if (prevPhase !== sn.phase) {
@@ -2529,12 +2596,13 @@ window.ARC = window.ARC || {
     if (sn.phase === 'memorize') {
       S.total = sn.memSec > 0 ? sn.memSec * 1000 : 0;
     } else if (sn.phase === 'pick') {
-      S.total = PICK_SEC_CFG * 1000;
+      S.total = S.pickSec * 1000;
     } else {
       S.total = 0;
     }
     S.deadline = (sn.remain > 0 && (sn.phase === 'memorize' || sn.phase === 'pick'))
       ? Date.now() + sn.remain : 0;
+    if (sn.phase === 'pick' && S.deadline) S.pickStart = S.deadline - S.total;
     if (S.deadline) startTimer(); else stopTimer();
 
     if (S.screen !== 'game') showScreen('game');
@@ -2583,8 +2651,9 @@ window.ARC = window.ARC || {
       if (S.deadline) startTimer();
       if (prev !== 'memorize') aaSfx('memStart');
     } else if (p === 'pick') {
-      S.total = PICK_SEC_CFG * 1000;
+      S.total = S.pickSec * 1000;
       S.deadline = Date.now() + S.total;
+      S.pickStart = S.deadline - S.total;
       startTimer();
       if (prev === 'memorize') aaSfx('memEnd');
       if (S.mode === 'ai') scheduleAi();
@@ -2599,6 +2668,7 @@ window.ARC = window.ARC || {
   function newMatch() {
     S.round = 0; S.wins = [0, 0]; S.points = [0, 0]; S.draws = 0;
     S.matchOver = false; S.endShown = false;
+    S.log = [];
     S._sfxEnd = false;
     hideEnd();
     newRound();
@@ -2610,13 +2680,40 @@ window.ARC = window.ARC || {
     S.comm = d.comm;
     S.picks = [null, null];
     S.confirmed = [false, false];
-    S.best = null; S.result = null;
+    S.pickAt = [null, null];
+    S.pickSeq = [];
+    S.pickStart = 0;
+    S.result = null;
+    /* 이 판(보드 16장 + 공용 3장)에서 만들 수 있는 최강 조합을 라운드 시작 시 확정 */
+    S.best = bestCombination(S.board, S.comm);
     S.curtain = null;
     S.round += 1;
     S.turnSeat = (S.mode === 'local') ? 0 : S.mySeat;
     showScreen('game');
     render();
     setPhase('memorize');
+  }
+
+  /* 확정까지 걸린 시간(ms) — 온라인도 같은 기준으로 비교한다 */
+  function pickElapsed() {
+    var cap = (S.pickSec || PICK_SEC_DEF) * 1000;
+    if (!S.pickStart) return cap;
+    return Math.max(0, Math.min(cap, Date.now() - S.pickStart));
+  }
+  /* 동점일 때 먼저 5장을 확정한 좌석 */
+  function firstPicker() {
+    var a = S.pickAt[0], b = S.pickAt[1];
+    if (a != null && b != null && a !== b) return a < b ? 0 : 1;
+    if (S.pickSeq.length) return S.pickSeq[0];
+    return 0;
+  }
+  /* 내가 고르는 중인데 상대가 이미 확정했는가 */
+  function oppReadySeat() {
+    if (S.phase !== 'pick') return null;
+    var me = (S.mode === 'local') ? S.turnSeat : S.mySeat;
+    if (S.confirmed[me]) return null;
+    var opp = 1 - me;
+    return S.confirmed[opp] ? opp : null;
   }
 
   function canFlip() {
@@ -2676,11 +2773,18 @@ window.ARC = window.ARC || {
     if (S.phase !== 'pick' || S.confirmed[seat]) return;
     if (!S.picks[seat] || S.picks[seat].length !== 2) return;
     S.confirmed[seat] = true;
+    /* 한 기기는 번갈아 고르므로 확정 순서(0,1)로 비교한다 */
+    S.pickAt[seat] = (S.mode === 'local') ? S.pickSeq.length : pickElapsed();
+    if (S.pickSeq.indexOf(seat) < 0) S.pickSeq.push(seat);
     aaSfx('confirm');
     if (auto) toast('시간 초과 — 자동 확정');
 
     if (S.mode === 'online') {
-      if (seat === S.mySeat) Net.send({ t: 'pick', idx: S.picks[seat].slice() });
+      if (seat === S.mySeat) {
+        Net.send({ t: 'pick', idx: S.picks[seat].slice(), at: S.pickAt[seat] });
+        /* 방장이 먼저 골랐다면 손님 화면에 "상대 선택 완료"를 띄운다 */
+        if (Net.role === 'host') Net.send({ t: 'ready', seat: 0 });
+      }
       if (Net.role === 'host' && S.confirmed[0] && S.confirmed[1]) { resolve(); return; }
       render();
       return;
@@ -2724,10 +2828,18 @@ window.ARC = window.ARC || {
     if (S.confirmed[other]) return;
     fillRandom(other);
     S.confirmed[other] = true;
+    S.pickAt[other] = pickElapsed();
+    if (S.pickSeq.indexOf(other) < 0) S.pickSeq.push(other);
     render();
     if (S.confirmed[0] && S.confirmed[1]) resolve();
   }
 
+  /*
+    승패 판정
+    - 족보가 다르면 높은 쪽 승
+    - 완전 동점(같은 족보 · 같은 구성)이면 먼저 5장을 확정한 쪽 승 (먼저 선택 승)
+    - 승자의 패가 이 판의 최강 조합과 같으면 +2점, 아니면 +1점
+  */
   function resolve() {
     if (S.phase !== 'pick') return;
     stopTimer();
@@ -2735,12 +2847,37 @@ window.ARC = window.ARC || {
     var h0 = eval5(S.picks[0].map(function (i) { return S.board[i]; }).concat(S.comm));
     var h1 = eval5(S.picks[1].map(function (i) { return S.board[i]; }).concat(S.comm));
     var c = compareHands(h0, h1);
-    var winner = c > 0 ? 0 : (c < 0 ? 1 : -1);
-    var reason = (winner === 1) ? clashReason(h1, h0) : clashReason(h0, h1);
-    S.result = { hands: [h0, h1], winner: winner, reason: reason };
-    if (winner >= 0) { S.wins[winner] += 1; S.points[winner] += 1; }
-    else { S.draws += 1; S.points[0] += 0.5; S.points[1] += 0.5; }
-    S.best = bestCombination(S.board, S.comm);
+    var tie = (c === 0);
+    var first = firstPicker();
+    var winner = tie ? first : (c > 0 ? 0 : 1);
+    var reason;
+    if (tie) {
+      /* 한 기기는 번갈아 골라 시간 비교가 무의미 → 사유만 표시 */
+      var t0 = S.pickAt[0], t1 = S.pickAt[1];
+      var tstr = '';
+      if (S.mode !== 'local' && t0 != null && t1 != null && t0 !== t1) {
+        tstr = ' (' + (Math.min(t0, t1) / 1000).toFixed(1) + '초 vs ' + (Math.max(t0, t1) / 1000).toFixed(1) + '초)';
+      }
+      reason = '먼저 선택한 ' + S.names[winner] + ' 승' + tstr;
+    }
+    else reason = (winner === 1) ? clashReason(h1, h0) : clashReason(h0, h1);
+    /* 라운드 시작 시 확정한 최강 조합과 승자의 패를 비교 */
+    if (!S.best) S.best = bestCombination(S.board, S.comm);
+    var top = !!(S.best && compareHands([h0, h1][winner], S.best.hand) === 0);
+    var gain = top ? 2 : 1;
+    S.result = {
+      hands: [h0, h1], winner: winner, reason: reason,
+      tie: tie, first: first, top: top, gain: gain,
+      ms: [S.pickAt[0], S.pickAt[1]],
+      bestName: S.best ? S.best.hand.name : ''
+    };
+    S.wins[winner] += 1;
+    S.points[winner] += gain;
+    S.log.push({
+      r: S.round, w: winner, g: gain, top: top, tie: tie,
+      cat: handTitle(S.result.hands[winner])
+    });
+    if (S.log.length > 8) S.log = S.log.slice(-8);
     S.phase = 'reveal';
     S.curtain = null;
     aaSfx('reveal');
@@ -2764,7 +2901,8 @@ window.ARC = window.ARC || {
   }
 
   function matchWinner() {
-    if (S.format === 'r5' || S.format === 'bo3') {
+    /* 5R은 포인트(+2/+1) 합산, 단판·3판 2선승은 승수로 결정 */
+    if (S.format === 'r5') {
       if (S.points[0] !== S.points[1]) return S.points[0] > S.points[1] ? 0 : 1;
       return -1;
     }
@@ -2781,6 +2919,8 @@ window.ARC = window.ARC || {
       if (S.phase !== 'pick' || S.confirmed[1]) return;
       S.picks[1] = aiChoose();
       S.confirmed[1] = true;
+      S.pickAt[1] = pickElapsed();
+      if (S.pickSeq.indexOf(1) < 0) S.pickSeq.push(1);
       if (S.confirmed[0]) resolve();
       else render();
     }, 900 + Math.random() * 1300);
@@ -2816,8 +2956,9 @@ window.ARC = window.ARC || {
     S.curtain = null;
     $('#curtain').classList.add('hide');
     if (S.phase === 'pick' && !S.confirmed[S.turnSeat]) {
-      S.total = PICK_SEC_CFG * 1000;
+      S.total = S.pickSec * 1000;
       S.deadline = Date.now() + S.total;
+      S.pickStart = S.deadline - S.total;
       startTimer();
     }
     render();
@@ -2845,20 +2986,48 @@ window.ARC = window.ARC || {
         myName: S.names[S.mySeat], oppName: S.names[1 - S.mySeat],
         result: _res,
         scoreText: (S.format === 'r5' ? fmtPts(S.points[S.mySeat]) + ' : ' + fmtPts(S.points[1 - S.mySeat])
-          : (S.wins[S.mySeat] + ' : ' + S.wins[1 - S.mySeat])) + ' · ' + S.round + (S.format === 'r5' ? 'R' : '판')
+          : (S.wins[S.mySeat] + ' : ' + S.wins[1 - S.mySeat] + ' 승 · 점 ' +
+             fmtPts(S.points[S.mySeat]) + ' : ' + fmtPts(S.points[1 - S.mySeat])))
+          + ' · ' + S.round + (S.format === 'r5' ? 'R' : '판')
       });
       ARC.show('memory-poker', '#endModal');
     }
     $('#endTitle').innerHTML = w >= 0
       ? '<span>' + esc(S.names[w]) + ' 승리</span>'
       : '<span>무승부</span>';
+    var pts = '점 ' + fmtPts(S.points[0]) + ' : ' + fmtPts(S.points[1]);
     var line;
-    if (S.format === 'single') line = (w >= 0 ? '1 : 0' : '0 : 0') + ' · 단판';
-    else if (S.format === 'bo3') line = S.wins[0] + ' : ' + S.wins[1] + ' · ' + S.round + '판';
-    else line = fmtPts(S.points[0]) + ' : ' + fmtPts(S.points[1]) + ' · ' + S.round + 'R';
+    if (S.format === 'single') line = S.wins[0] + ' : ' + S.wins[1] + ' 승 · ' + pts + ' · 단판';
+    else if (S.format === 'bo3') line = S.wins[0] + ' : ' + S.wins[1] + ' 승 · ' + pts + ' · ' + S.round + '판';
+    else line = pts + ' · ' + S.round + 'R';
     $('#endScore').textContent = line;
     renderEndDetail(w);
+    renderRoundLog();
     $('#endModal').classList.remove('hide');
+  }
+
+  /* 최종 분석표 — 라운드별 승자·족보·득점(+2) */
+  function renderRoundLog() {
+    var box = $('#roundLog'), rows = $('#rlRows'), tot = $('#rlTotal');
+    if (!box || !rows) return;
+    var list = S.log || [];
+    if (list.length < 2) {
+      box.classList.add('hide');
+      rows.innerHTML = '';
+      return;
+    }
+    box.classList.remove('hide');
+    if (tot) tot.textContent = '점 ' + fmtPts(S.points[0]) + ' : ' + fmtPts(S.points[1]);
+    var h = '';
+    list.forEach(function (r) {
+      h += '<div class="rrow' + (r.g === 2 ? ' top' : '') + '">' +
+        '<span class="rn">R' + r.r + '</span>' +
+        '<span class="rw">' + esc(S.names[r.w] || '—') + '</span>' +
+        '<span class="rc">' + esc(r.tie ? '동점 · 먼저 선택 승' : (r.cat || '')) + '</span>' +
+        '<span class="rg">+' + r.g + (r.g === 2 ? ' 최강' : '') + '</span>' +
+        '</div>';
+    });
+    rows.innerHTML = h;
   }
 
   /* 종료 모달 — 마지막 라운드의 공용패·양측 패·족보·승패 사유 */
@@ -2883,7 +3052,8 @@ window.ARC = window.ARC || {
       for (var j = 0; j < 3; j++) cards += miniHTML(S.comm[j], '');
       h += '<div class="mh' + (win ? ' win' : '') + '">' +
         '<span class="mwho">' + (win ? '🏆 ' : '') + esc(S.names[seat]) + '</span>' +
-        '<span class="mcat">' + esc(handTitle(S.result.hands[seat])) + '</span>' +
+        '<span class="mcat">' + esc(handTitle(S.result.hands[seat])) +
+          (win && S.result.top ? ' <b class="t2">+2</b>' : '') + '</span>' +
         '<span class="mcards">' + cards + '</span>' +
         '</div>';
     }
@@ -2892,6 +3062,13 @@ window.ARC = window.ARC || {
     var rsn = $('#lrReason');
     rsn.textContent = (S.result.winner < 0 ? '🤝 ' : '🏆 ') + (S.result.reason || '');
     rsn.classList.toggle('draw', S.result.winner < 0);
+
+    var lp = $('#lrPts');
+    if (lp) {
+      if (S.result.top) lp.innerHTML = '이 라운드 <b>+2점</b> · 이 판 최강 조합과 일치';
+      else lp.innerHTML = '이 라운드 <b>+1점</b>';
+      lp.classList.toggle('top', !!S.result.top);
+    }
 
     $('#bbTitle').textContent = (w >= 0 ? '🏆 ' + S.names[w] + ' 승리' : '🤝 무승부');
     $('#bbSub').textContent = S.result.reason || '';
@@ -2950,6 +3127,15 @@ window.ARC = window.ARC || {
     box.classList.toggle('more', box.scrollHeight > box.clientHeight + 2);
   }
   function fmtPts(n) { return (Math.round(n * 10) / 10).toString(); }
+
+  /* 로비의 패 선택 시간 버튼 상태 */
+  function paintPickSeg() {
+    var box = document.getElementById('pickSeg');
+    if (!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll('button'), function (b) {
+      b.classList.toggle('on', parseInt(b.getAttribute('data-val'), 10) === S.pickSec);
+    });
+  }
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -2996,8 +3182,8 @@ window.ARC = window.ARC || {
     }
     if (!S.deadline) {
       if (S.phase === 'pick') {
-        // 가림막 대기 중 — 이번 차례의 60초를 만개로 보여준다
-        el.textContent = fmtClock(S.total || PICK_SEC_CFG * 1000);
+        // 가림막 대기 중 — 이번 차례의 제한 시간을 만개로 보여준다
+        el.textContent = fmtClock(S.total || S.pickSec * 1000);
         el.classList.remove('warn');
         if (bar) bar.style.width = '100%';
         return;
@@ -3030,12 +3216,17 @@ window.ARC = window.ARC || {
     } else if (S.phase === 'pick') {
       ph.textContent = '② 선택';
       if (S.mode === 'local' && S.curtain == null) sub.textContent = S.names[S.turnSeat] + ' 차례 · 2칸 선택';
-      else if (S.mode === 'online') sub.textContent = '공용 3장 + 내 2장 = 5장';
       else sub.textContent = '공용 3장 + 내 2장 = 5장';
-      if (S.mode === 'online' && S.confirmed[1 - S.mySeat]) sub.textContent = '상대 확정 완료 · 내 선택 중';
     } else if (S.phase === 'reveal') {
       ph.textContent = '③ 결과';
       sub.textContent = '16장 공개 · 최고 조합 확인';
+    }
+    /* 상대가 5장(2칸+공용3장) 선택을 마쳤을 때 상단 상태바 표시 */
+    var tag = $('#oppTag');
+    if (tag) {
+      var os = oppReadySeat();
+      tag.classList.toggle('show', os != null);
+      if (os != null) tag.textContent = '상대 선택 완료 ✓';
     }
     paintClock();
   }
@@ -3135,12 +3326,17 @@ window.ARC = window.ARC || {
       var rsn = S.result.reason || (w === 1 ? clashReason(hB, hA) : clashReason(hA, hB));
       var head;
       if (w < 0) head = '🤝 <b>무승부</b>';
+      else if (S.result.tie) head = '<span class="crown">🏆</span><b>' + esc(S.names[w]) + '</b> 승' +
+        ' <span class="vs">·</span> 완전 동점';
       else head = '<span class="crown">🏆</span><b>' + esc(S.names[w]) + '</b> 승' +
         ' <span class="vs">·</span> ' + esc(handTitle(S.result.hands[w])) +
         ' &gt; ' + esc(handTitle(S.result.hands[1 - w]));
+      var gain = (w >= 0) ? (S.result.top
+        ? ' <b class="t2">★ 최강 조합 +2점!</b>'
+        : ' <span class="g1">+1점</span>') : '';
       b.innerHTML = '<span class="bp1">' + head + '</span>' +
-        '<span class="bp2">' + esc(rsn) + '</span>';
-      b.className = 'banner show rv';
+        '<span class="bp2">' + esc(rsn) + gain + '</span>';
+      b.className = 'banner show rv' + (S.result.top ? ' top' : '');
       if (S.best) {
         best.classList.add('show');
         $('#bestName').textContent = S.best.hand.name;
@@ -3159,7 +3355,9 @@ window.ARC = window.ARC || {
         var seat = currentPickSeat();
         if (seat != null && S.picks[seat]) n = S.picks[seat].length;
         if (seat == null) b.textContent = '상대가 고르는 중입니다';
-        else b.textContent = (S.confirmed[seat] ? '확정 완료 · 상대를 기다리는 중' : '보드에서 2칸 선택 (' + n + '/2)');
+        else if (S.confirmed[seat]) b.textContent = '확정 완료 · 상대를 기다리는 중';
+        else if (oppReadySeat() != null) b.innerHTML = '<span class="oppok">상대 선택 완료 ✓</span> · 내 2칸 선택 (' + n + '/2)';
+        else b.textContent = '보드에서 2칸 선택 (' + n + '/2)';
       } else {
         b.textContent = '보드에서 2칸을 고르면 승부가 갈립니다';
       }
@@ -3247,8 +3445,23 @@ window.ARC = window.ARC || {
         if (S.confirmed[1]) return;
         S.picks[1] = [m.idx[0], m.idx[1]];
         S.confirmed[1] = true;
+        /* 손님이 보내온 확정 시간(자기 선택 시작 기준) — 동점 시 먼저 고른 쪽 판정 */
+        S.pickAt[1] = (typeof m.at === 'number' && isFinite(m.at))
+          ? Math.max(0, Math.min(S.pickSec * 1000, m.at)) : pickElapsed();
+        if (S.pickSeq.indexOf(1) < 0) S.pickSeq.push(1);
+        aaSfx('tap');
         render();
         if (S.confirmed[0]) resolve();
+        break;
+      }
+      case 'ready': {
+        /* 방장이 먼저 확정 — 손님 화면에 상대 선택 완료 표시 */
+        if (Net.role !== 'guest' || S.phase !== 'pick') return;
+        var rs = (m.seat === 1) ? 1 : 0;
+        if (S.confirmed[rs]) return;
+        S.confirmed[rs] = true;
+        aaSfx('tap');
+        render();
         break;
       }
       case 'next': {
@@ -3615,6 +3828,17 @@ window.ARC = window.ARC || {
         $$('#memSeg button').forEach(function (x) { x.classList.toggle('on', x === b); });
       });
     });
+    $$('#pickSeg button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        S.pickSec = normPickSec(b.dataset.val);
+        PICK_SEC_CFG = S.pickSec;
+        try { localStorage.setItem(PICK_KEY, String(S.pickSec)); } catch (e) {}
+        paintPickSeg();
+        if (S.phase === 'pick') {
+          toast('패 선택 시간 ' + S.pickSec + '초 · 다음 판부터 적용');
+        }
+      });
+    });
     $$('#fmtSeg button').forEach(function (b) {
       b.addEventListener('click', function () {
         S.format = b.dataset.val;
@@ -3722,6 +3946,12 @@ window.ARC = window.ARC || {
     bind();
     bindRules();
     initNickFields();
+    try {
+      var raw = localStorage.getItem(PICK_KEY);
+      if (raw != null && raw !== '') S.pickSec = normPickSec(raw);
+    } catch (e) {}
+    PICK_SEC_CFG = S.pickSec;
+    paintPickSeg();
     setMode('online');
     roomWatch();
     buildBoard();
@@ -3746,7 +3976,11 @@ window.ARC = window.ARC || {
   window.MP = {
     S: S,
     Net: Net,
-    cfg: { pickSec: function () { return PICK_SEC_CFG; }, setPickSec: function (v) { PICK_SEC_CFG = v; } },
+    cfg: {
+      pickSec: function () { return S.pickSec; },
+      setPickSec: function (v) { S.pickSec = normPickSec(v); PICK_SEC_CFG = S.pickSec; paintPickSeg(); },
+      pickSecs: PICK_SECS
+    },
     engine: {
       newDeck: newDeck, shuffle: shuffle, deal: deal, eval5: eval5, compare: compareHands,
       best: bestCombination, rankLabel: rankLabel, cardLabel: cardLabel, CAT_NAMES: CAT_NAMES,
@@ -3768,6 +4002,9 @@ window.ARC = window.ARC || {
       S.comm = comm.map(norm);
       S.picks = [null, null];
       S.confirmed = [false, false];
+      S.pickAt = [null, null];
+      S.pickSeq = [];
+      S.pickStart = 0;
       S.best = null; S.result = null;
       S.round = Math.max(1, S.round);
       showScreen('game');
@@ -3779,7 +4016,9 @@ window.ARC = window.ARC || {
         picks: S.picks, confirmed: S.confirmed, names: S.names,
         board: S.board, comm: S.comm, winner: S.result ? S.result.winner : null,
         best: S.best, matchOver: S.matchOver, wins: S.wins, points: S.points,
-        curtain: S.curtain, screen: S.screen
+        curtain: S.curtain, screen: S.screen,
+        pickSec: S.pickSec, pickAt: S.pickAt.slice(), pickSeq: S.pickSeq.slice(),
+        result: S.result, log: S.log.slice()
       };
     }
   };

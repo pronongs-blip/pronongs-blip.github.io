@@ -198,14 +198,16 @@ a.lrow .chev{color:#64748b}
 .nrow:first-child{border-top:0}
 .nrow:active{background:rgba(148,163,184,.07)}
 .nrow-tag{
-  flex:0 0 58px;width:58px;min-width:58px;max-width:58px;height:24px;margin-top:-1px;
-  box-sizing:border-box;display:inline-block;
-  padding:2px 4px;text-align:center;line-height:18px;
-  font-size:12px;letter-spacing:-.01em;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  flex:0 0 60px;width:60px;min-width:60px;max-width:60px;height:22px;margin-top:0;
+  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:2px;
+  flex-shrink:0;padding:0 3px;text-align:center;line-height:1;
+  font-size:11px;font-weight:600;letter-spacing:0;
+  overflow:hidden;white-space:nowrap;
 }
-.nrow-tag.num{font-size:10.5px;padding:2px 2px;font-variant-numeric:tabular-nums;letter-spacing:0}
-.nrow-tag-none{flex:0 0 58px;width:58px;max-width:58px;display:block;visibility:hidden}
+.nrow-tag .tag-e{flex:0 0 auto;font-style:normal;font-size:10px;line-height:1;transform:translateY(-.5px)}
+.nrow-tag .tag-t{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nrow-tag.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.nrow-tag-none{flex:0 0 60px;width:60px;min-width:60px;max-width:60px;height:22px;display:block;visibility:hidden}
 .nrow-body{flex:1 1 auto;min-width:0;display:block}
 .nrow-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
   font-size:15px;font-weight:600;line-height:1.45;letter-spacing:-.01em;color:var(--txt)}
@@ -1118,11 +1120,20 @@ a.lrow .chev{color:#64748b}
 
   /* ---------- 뉴스 ---------- */
   /* 기사 행 공통 빌더 — 말머리 고정폭 + 제목·요약 + ↗ (뉴스·스포츠·UFC 이슈·지난 호 공통) */
+  /* 말머리 앞 이모지는 별도 span으로 분리해 모든 말머리를 같은 글자 크기·같은 박스로 그린다 */
+  function tagInner(tag){
+    var s = String(tag || "");
+    var m = s.match(/^([\u2600-\u27BF]|[\uD800-\uDBFF][\uDC00-\uDFFF])\uFE0F?\s*/);
+    var emo = m ? m[1] : "";
+    var rest = m ? s.slice(m[0].length) : s;
+    return (emo ? '<i class="tag-e">' + esc(emo) + '</i>' : '') +
+      '<span class="tag-t">' + esc(rest) + '</span>';
+  }
   function nrow(o){
     o = o || {};
     var u = safeUrl(o.url);
     var tag = o.tag
-      ? '<span class="badge nrow-tag ' + (o.tone || "blue") + '">' + esc(o.tag) + '</span>'
+      ? '<span class="badge nrow-tag ' + (o.tone || "blue") + '">' + tagInner(o.tag) + '</span>'
       : '<span class="nrow-tag-none" aria-hidden="true"></span>';
     var body = '<span class="nrow-body">' +
         '<span class="nrow-title">' + esc(o.text || "") + '</span>' +

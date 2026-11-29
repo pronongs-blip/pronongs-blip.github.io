@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="비서실">
-<meta name="description" content="비서실 · 행동대장 HQ. 뉴스·스케줄, 스포츠(UFC 랭킹), 재고·시세판 3탭.">
+<meta name="description" content="비서실 · 행동대장 HQ. 뉴스·스케줄(뉴스+스포츠 원문 링크), UFC 전용(8체급 랭킹·선수 전적), 재고·시세판 3탭.">
 <title>비서실 · 행동대장 HQ</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./office-icon.png">
 <link rel="icon" type="image/png" sizes="180x180" href="./office-icon.png">
@@ -116,7 +116,7 @@ body::before{
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 
 /* ---------- 섹션 공통 ---------- */
-.sec{margin-top:6px}
+.sec{margin-top:5px}
 .sec-h{display:flex;align-items:center;gap:6px;margin:0 2px 3px;min-width:0}
 .sec-h h2{margin:0;min-width:0;font-size:11.5px;font-weight:900;letter-spacing:-.005em;color:#eaf0fb;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -165,8 +165,11 @@ body::before{
 
 /* ---------- 탭1 : 헤드라인 ---------- */
 .hl{padding:3px 0}
-.hl-row{display:flex;align-items:flex-start;gap:6px;padding:3px 9px;border-bottom:1px solid var(--line2);min-width:0}
+.hl-row{display:flex;align-items:flex-start;gap:6px;padding:2px 9px;border-bottom:1px solid var(--line2);min-width:0}
 .hl-row:last-of-type{border-bottom:0}
+a.hl-row{text-decoration:none;color:inherit}
+a.hl-row:active{background:rgba(111,157,255,.10)}
+.hl-go{flex:0 0 auto;margin-top:1px;font-size:9px;line-height:1;font-weight:900;color:#6f9dff;opacity:.9}
 .hl-tag{flex:0 0 auto;margin-top:1px;font-size:8px;font-weight:900;letter-spacing:-.01em;
   padding:2px 5px;border-radius:5px;white-space:nowrap;
   color:#ffe0a3;background:rgba(255,194,71,.12);border:1px solid rgba(255,194,71,.26)}
@@ -197,11 +200,12 @@ body::before{
 
 /* ---------- 탭1 : 스케줄·로그 ---------- */
 .sch{padding:2px 0;overflow:hidden}
-.sch-row{display:flex;align-items:center;gap:6px;padding:3px 9px;border-bottom:1px solid var(--line2);min-width:0}
+.sch-row{display:flex;align-items:center;gap:6px;padding:2px 9px;border-bottom:1px solid var(--line2);min-width:0}
 .sch-row:last-child{border-bottom:0}
 .sch-row.next{background:linear-gradient(90deg, rgba(255,194,71,.10), rgba(255,194,71,0))}
 .sch-t{flex:0 0 auto;width:33px;font-size:9.5px;font-weight:900;color:#dbe5f5;font-variant-numeric:tabular-nums}
-.sch-l{flex:1 1 auto;min-width:0;font-size:9.5px;font-weight:800;color:#e9eefb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sch-l{flex:1 1 auto;min-width:0;font-size:9.5px;font-weight:800;color:#e9eefb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sch-l em{font-style:normal;font-size:8px;font-weight:700;color:#8ea0b9}
 .sch-d{flex:0 0 auto;font-size:8.5px;font-weight:900;padding:1px 5px;border-radius:999px;white-space:nowrap;
   color:#a9b8ce;background:rgba(255,255,255,.06);border:1px solid var(--line2);font-variant-numeric:tabular-nums}
 .sch-d.today{color:#ffe0a3;background:rgba(255,194,71,.14);border-color:rgba(255,194,71,.36)}
@@ -213,14 +217,17 @@ body::before{
 
 /* ---------- 탭2 : 스포츠 ---------- */
 .sp{padding:2px 0}
-.sp-row{display:flex;align-items:flex-start;gap:5px;padding:2.5px 9px;border-bottom:1px solid var(--line2);min-width:0}
+.sp-row{display:flex;align-items:flex-start;gap:5px;padding:2px 9px;border-bottom:1px solid var(--line2);min-width:0;text-decoration:none;color:inherit}
 .sp-row:last-child{border-bottom:0}
+a.sp-row:active{background:rgba(111,157,255,.10)}
+.sp-go{flex:0 0 auto;margin-top:1px;font-size:9px;line-height:1;font-weight:900;color:#6f9dff;opacity:.9}
 .sp-ic{flex:0 0 auto;width:14px;text-align:center;font-size:10px;line-height:1.55}
 .sp-b{flex:1 1 auto;min-width:0}
 .sp-x{font-size:10px;font-weight:700;color:#e8eefb;line-height:1.28;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sp-x b{font-weight:900;color:#fff}
 .sp-s{margin-top:0;font-size:6.5px;font-weight:700;color:#6c7c94;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#spLol{border-top:1px solid var(--line)}
 .sp-ft{padding:1px 9px 2px;font-size:7px;font-weight:700;color:#6c7c94;border-top:1px solid var(--line2);line-height:1.4}
 
 /* UFC 차기 대회 */
@@ -260,6 +267,80 @@ body::before{
 .star i.c{color:#ffd98a}
 .star i.nr{color:#6c7c94}
 .lb-ft{margin-top:3px;font-size:7px;font-weight:700;color:#6c7c94;line-height:1.4}
+
+/* UFC 체급 탭 · 랭킹 그리드 */
+.dtabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:0 0 2px}
+.dpill{
+  min-width:0;height:23px;border-radius:6px;cursor:pointer;font:inherit;font-size:9px;font-weight:900;
+  letter-spacing:-.02em;color:#9fb0c9;background:#131a29;border:1px solid var(--line2);
+  display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;
+}
+.dpill.on{color:#1b1405;background:linear-gradient(180deg,#ffd479,#ffc247);border-color:rgba(255,194,71,.6)}
+.dpill.star{color:#ffd98a}
+.dpill.star.on{color:#1b1405}
+.rk-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 5px;min-width:0}
+.rk-row{
+  display:flex;align-items:center;gap:3px;min-width:0;width:100%;text-align:left;
+  padding:2px 2px;border:0;border-radius:5px;background:transparent;cursor:pointer;font:inherit;
+  color:#dfe8f7;
+}
+.rk-row:active{background:rgba(111,157,255,.14)}
+.rk-row.big{grid-column:1 / -1;background:linear-gradient(90deg,rgba(255,194,71,.10),rgba(255,194,71,0));border-bottom:1px solid var(--line2)}
+.rk-n{flex:0 0 auto;width:17px;text-align:center;font-size:8px;font-weight:900;color:#8ea0b9;font-variant-numeric:tabular-nums}
+.rk-row.big .rk-n{color:#ffd98a;font-size:9px;width:20px}
+.rk-nm{flex:1 1 auto;min-width:0;font-size:9.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-row.big .rk-nm{font-size:11px;font-weight:900;color:#fff}
+.rk-st{flex:0 0 auto;font-size:7.5px;font-weight:900;color:#ffc247;line-height:1}
+.rk-r{flex:0 0 auto;font-size:7.5px;font-weight:800;color:#7f90a8;font-variant-numeric:tabular-nums}
+.rk-r b{color:#c8d6ea;font-weight:900}
+.rk-head{display:flex;align-items:center;gap:5px;min-width:0;padding:1px 2px 3px}
+.rk-head b{font-size:9px;font-weight:900;letter-spacing:.04em;color:#8ea0b9}
+.rk-head i{margin-left:auto;font-style:normal;font-size:7.5px;font-weight:800;color:#6c7c94}
+
+/* 선수 상세 시트 */
+.sheet-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet-wrap[hidden]{display:none}
+.sheet-bg{position:absolute;inset:0;background:rgba(4,7,12,.66);backdrop-filter:blur(2px)}
+.sheet{
+  position:relative;width:100%;max-width:520px;max-height:86vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(180deg,#151d2d,#0e141f);border:1px solid var(--line);border-bottom:0;
+  border-radius:16px 16px 0 0;padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 12px);
+  box-shadow:0 -10px 34px rgba(0,0,0,.55);animation:sheetup .22s ease-out;
+}
+@keyframes sheetup{from{transform:translateY(14px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-h{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.sh-l{flex:1 1 auto;min-width:0}
+.sh-l b{display:block;font-size:15px;font-weight:900;color:#fff;line-height:1.25;letter-spacing:-.01em}
+.sh-l span{display:block;margin-top:1px;font-size:9px;font-weight:800;color:#8ea0b9}
+.sheet-x{flex:0 0 auto;width:28px;height:28px;border-radius:8px;cursor:pointer;font:inherit;font-size:12px;
+  color:#c8d6ea;background:#1b2438;border:1px solid var(--line)}
+.sheet-b{margin-top:8px}
+.fs-tags{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:7px}
+.fs-tag{font-size:8px;font-weight:900;padding:2px 6px;border-radius:5px;white-space:nowrap;
+  color:#a9b8ce;background:rgba(255,255,255,.06);border:1px solid var(--line2)}
+.fs-tag.div{color:#a8c8ff;background:rgba(111,157,255,.13);border-color:rgba(111,157,255,.3)}
+.fs-tag.star{color:#ffd98a;background:rgba(255,194,71,.12);border-color:rgba(255,194,71,.32)}
+.fs-rec{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.fs-card{padding:5px 8px;border-radius:9px;background:#101725;border:1px solid var(--line2);min-width:0}
+.fs-card span{display:block;font-size:8px;font-weight:900;letter-spacing:.03em;color:#8ea0b9}
+.fs-card b{display:block;margin-top:1px;font-size:16px;font-weight:900;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fs-card b em{font-style:normal;font-size:10px;font-weight:800;color:#94a4bc;margin-left:2px}
+.fs-sub{margin:9px 0 3px;display:flex;align-items:center;gap:5px;font-size:8.5px;font-weight:900;letter-spacing:.04em;color:#8ea0b9}
+.fs-sub::after{content:"";flex:1 1 auto;height:1px;background:var(--line2)}
+.fs-f{display:flex;align-items:flex-start;gap:5px;padding:3px 0;border-bottom:1px solid var(--line2);min-width:0}
+.fs-f:last-child{border-bottom:0}
+.fs-b{flex:0 0 auto;width:15px;height:15px;border-radius:4px;display:flex;align-items:center;justify-content:center;
+  font-size:8px;font-weight:900;line-height:1}
+.fs-b.w{color:#06251a;background:#34d399}
+.fs-b.l{color:#2a0b0b;background:#ff6b6b}
+.fs-b.d{color:#1b1405;background:#ffc247}
+.fs-m{flex:1 1 auto;min-width:0}
+.fs-m b{display:block;font-size:10px;font-weight:900;color:#eef4ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs-m span{display:block;font-size:8px;font-weight:700;color:#8b9ab2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs-m span em{font-style:normal;color:#c2d0e4;font-weight:800}
+.fs-next{margin-top:7px;padding:6px 8px;border-radius:9px;font-size:9px;font-weight:800;color:#ffe0a3;
+  background:rgba(255,194,71,.10);border:1px solid rgba(255,194,71,.30);line-height:1.4}
+.fs-src{margin-top:7px;font-size:7px;font-weight:700;color:#6c7c94;line-height:1.45}
 
 /* ---------- 탭3 : 재고 ---------- */
 .dp{padding:4px 9px 5px;overflow:hidden}
@@ -368,6 +449,10 @@ a.mkt-go:active{background:rgba(88,166,255,.16)}
   .hl-x,.sp-x{font-size:13px}
   .m .mv b{font-size:22px}
   .lb .div-row,.lb .star,.lb .p4p-chip b{font-size:11px}
+  .rk-nm{font-size:12px}
+  .rk-row.big .rk-nm{font-size:13px}
+  .dpill{height:28px;font-size:10.5px}
+  .rk-r,.rk-st{font-size:9px}
   .mkt-nm b{font-size:12px}
   .cols{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
 }
@@ -401,11 +486,11 @@ a.mkt-go:active{background:rgba(88,166,255,.16)}
   <!-- 3탭 -->
   <nav class="tabs" role="tablist" aria-label="비서실 탭">
     <button class="tab on" type="button" role="tab" data-tab="news" aria-selected="true" aria-controls="pane-news"><span aria-hidden="true">📰</span>뉴스·스케줄</button>
-    <button class="tab" type="button" role="tab" data-tab="sports" aria-selected="false" aria-controls="pane-sports"><span aria-hidden="true">🏆</span>스포츠</button>
+    <button class="tab" type="button" role="tab" data-tab="ufc" aria-selected="false" aria-controls="pane-ufc"><span aria-hidden="true">🥊</span>UFC</button>
     <button class="tab" type="button" role="tab" data-tab="stock" aria-selected="false" aria-controls="pane-stock"><span aria-hidden="true">🛒</span>재고·시세</button>
   </nav>
 
-  <!-- ============ 탭 1 : 뉴스 · 스케줄 ============ -->
+  <!-- ============ 탭 1 : 뉴스 · 스케줄 (뉴스 + 스포츠 헤드라인) ============ -->
   <section class="pane on" id="pane-news" role="tabpanel" aria-label="뉴스 · 스케줄">
     <div class="strip" id="strip" role="status" aria-live="polite">
       <span class="st-dot" aria-hidden="true"></span>
@@ -427,13 +512,21 @@ a.mkt-go:active{background:rgba(88,166,255,.16)}
     </section>
 
     <section class="sec">
+      <div class="sec-h"><h2>🏅 스포츠 · LoL 헤드라인</h2><span class="sp"></span><span class="k" id="spAt">TODAY</span></div>
+      <div class="card sp" id="spBox">
+        <div id="spNews"><div class="empty">스포츠 뉴스를 불러오는 중입니다…</div></div>
+        <div id="spLol"><div class="empty">LoL 소식을 불러오는 중입니다…</div></div>
+      </div>
+    </section>
+
+    <section class="sec">
       <div class="sec-h"><h2>📊 비서실 실적</h2><span class="sp"></span><span class="k">TODAY</span></div>
       <div class="metrics" id="metrics"></div>
       <div class="goal" id="goal" hidden></div>
     </section>
 
     <section class="sec">
-      <div class="sec-h"><h2>⏰ 정기 스케줄</h2><span class="sp"></span><span class="k" id="nextTag"></span></div>
+      <div class="sec-h"><h2>⏰ 스케줄 · 이달의 혜택</h2><span class="sp"></span><span class="k" id="nextTag"></span></div>
       <div class="card sch" id="sched"></div>
     </section>
 
@@ -443,21 +536,16 @@ a.mkt-go:active{background:rgba(88,166,255,.16)}
     </section>
   </section>
 
-  <!-- ============ 탭 2 : 스포츠 ============ -->
-  <section class="pane" id="pane-sports" role="tabpanel" aria-label="스포츠">
+  <!-- ============ 탭 2 : UFC 전용 ============ -->
+  <section class="pane" id="pane-ufc" role="tabpanel" aria-label="UFC">
     <section class="sec" style="margin-top:9px">
-      <div class="sec-h"><h2>🏅 스포츠 헤드라인</h2><span class="sp"></span><span class="k" id="spAt">TODAY</span></div>
-      <div class="card sp" id="spNews"><div class="empty">스포츠 뉴스를 불러오는 중입니다…</div></div>
-    </section>
-
-    <section class="sec">
-      <div class="sec-h"><h2>🎮 LoL 동향</h2><span class="sp"></span><span class="k">LCK · STOVE</span></div>
-      <div class="card sp" id="spLol"><div class="empty">LoL 소식을 불러오는 중입니다…</div></div>
-    </section>
-
-    <section class="sec">
       <div class="sec-h"><h2>🥊 UFC 차기 대회</h2><span class="sp"></span><span class="k" id="ufcNextK">NEXT</span></div>
       <div class="card ufcn" id="ufcNext"><div class="empty">대회 일정을 불러오는 중입니다…</div></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h2>📣 UFC 이슈 헤드라인</h2><span class="sp"></span><span class="k">UFC · MMA</span></div>
+      <div class="card sp" id="ufcNews"><div class="empty">UFC 소식을 불러오는 중입니다…</div></div>
     </section>
 
     <section class="sec">
@@ -493,11 +581,6 @@ a.mkt-go:active{background:rgba(88,166,255,.16)}
         <span class="live" id="mktLive"><i aria-hidden="true"></i><span id="mktLiveTxt">동기화</span></span></div>
       <div class="card mkt" id="mkt"><div class="mkt-empty">시세를 불러오는 중입니다…</div></div>
     </section>
-
-    <section class="sec">
-      <div class="sec-h"><h2>🗓️ 이달의 혜택 · 대기</h2><span class="sp"></span><span class="k" id="benAt">D-DAY</span></div>
-      <div class="card ben" id="benefits"><div class="empty">혜택 정보를 불러오는 중입니다…</div></div>
-    </section>
   </section>
 
   <footer class="foot">
@@ -505,6 +588,21 @@ a.mkt-go:active{background:rgba(88,166,255,.16)}
     <span class="dot"></span>
     <span id="srcNote">Firebase 실시간 · 10초 폴백</span>
   </footer>
+</div>
+
+<!-- 선수 상세 시트 -->
+<div class="sheet-wrap" id="fsWrap" hidden>
+  <div class="sheet-bg" id="fsBg"></div>
+  <div class="sheet" id="fs" role="dialog" aria-modal="true" aria-labelledby="fsName">
+    <div class="sheet-h">
+      <div class="sh-l">
+        <b id="fsName">선수</b>
+        <span id="fsEn">—</span>
+      </div>
+      <button class="sheet-x" id="fsX" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-b" id="fsBody"></div>
+  </div>
 </div>
 
 <script id="fallback-state" type="application/json">
@@ -881,6 +979,10 @@ a.mkt-go:active{background:rgba(88,166,255,.16)}
   }
 
   /* ---------- 탭 1 : 헤드라인 ---------- */
+  function extLink(url){
+    var u = String(url || "").trim();
+    return /^https?:\/\//i.test(u) ? u : "";
+  }
   function renderHeadlines(){
     var box = $("hl");
     if (!box) return;
@@ -893,8 +995,14 @@ a.mkt-go:active{background:rgba(88,166,255,.16)}
     box.innerHTML = items.map(function(it){
       var tag = String(it.tag || "");
       var cls = tag === "축평원" ? " t3" : (tag.indexOf("IT") >= 0 || tag === "경제" ? " t2" : "");
-      return '<div class="hl-row"><span class="hl-tag' + cls + '">' + esc(tag) + '</span>' +
-        '<span class="hl-x">' + esc(it.text || "") + '</span></div>';
+      var body = '<span class="hl-tag' + cls + '">' + esc(tag) + '</span>' +
+        '<span class="hl-x">' + esc(it.text || "") + '</span>';
+      var url = extLink(it.url);
+      if (url){
+        return '<a class="hl-row" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" title="원문 기사 열기">' +
+          body + '<span class="hl-go" aria-hidden="true">↗</span></a>';
+      }
+      return '<div class="hl-row">' + body + '</div>';
     }).join("") +
       '<div class="hl-ft">' + esc((isObj(d) && d.at ? d.at + " 브리핑" : "모닝 브리핑")) +
       ((isObj(d) && d.src) ? " · " + esc(d.src) : "") + '</div>';
@@ -956,36 +1064,46 @@ a.mkt-go:active{background:rgba(88,166,255,.16)}
   }
 
   function renderSchedule(){
-    var list = arr(state.schedule);
     var now = new Date();
-    var rows = list.map(function(item){
-      return { item: item, at: nextRunOf(item, now) };
-    }).filter(function(r){ return !!r.at; })
-      .sort(function(a, b){ return a.at - b.at; })
-      .slice(0, 5);
+    var rows = [];
+    arr(state.schedule).forEach(function(item){
+      var at = nextRunOf(item, now);
+      if (!at) return;
+      rows.push({ at: at, kind: "sch", t: item.time || "", icon: "", label: item.label || "", note: "", dd: ddayOf(at, now) });
+    });
+    arr(state.monthly_benefits).forEach(function(b){
+      if (b == null || b.dday == null) return;
+      var dd = +b.dday;
+      var at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + dd, 0, 0, 0, 0);
+      rows.push({ at: at, kind: "ben", t: "", icon: b.icon || "•", label: b.label || "", note: b.note || "",
+        dd: dd === 0 ? "오늘" : "D-" + dd });
+    });
+    rows.sort(function(a, b){ return a.at - b.at; });
+    var top = rows.slice(0, 6);
 
     var box = $("sched");
-    if (!rows.length){ box.innerHTML = '<div class="empty">등록된 정기 스케줄이 없습니다.</div>'; return; }
-    box.innerHTML = rows.map(function(r, i){
-      var dd = ddayOf(r.at, now);
+    if (!top.length){ box.innerHTML = '<div class="empty">등록된 일정이 없습니다.</div>'; return; }
+    box.innerHTML = top.map(function(r, i){
       return '<div class="sch-row' + (i === 0 ? " next" : "") + '">' +
-        '<span class="sch-t">' + esc(r.item.time) + '</span>' +
-        '<span class="sch-l">' + esc(r.item.label) + '</span>' +
-        '<span class="sch-d' + (dd === "오늘" ? " today" : "") + '">' + esc(dd) + '</span>' +
+        '<span class="sch-t">' + esc(r.kind === "sch" ? r.t : r.icon) + '</span>' +
+        '<span class="sch-l">' + esc(r.label) +
+          (r.note ? ' <em class="sch-note">' + esc(r.note) + '</em>' : '') + '</span>' +
+        '<span class="sch-d' + (r.dd === "오늘" ? " today" : "") + '">' + esc(r.dd) + '</span>' +
         '</div>';
     }).join("");
 
-    if (rows[0] && $("nextTag")){
-      var mins = Math.round((rows[0].at - now) / 60000);
-      var when = mins < 60 ? (mins + "분 뒤")
+    if (top[0] && $("nextTag")){
+      var mins = Math.round((top[0].at - now) / 60000);
+      var when = mins <= 0 ? "오늘"
+        : (mins < 60 ? (mins + "분 뒤")
         : (mins < 1440 ? Math.floor(mins / 60) + "시간 뒤"
-        : (rows[0].at.getMonth() + 1) + "/" + rows[0].at.getDate());
+        : (top[0].at.getMonth() + 1) + "/" + top[0].at.getDate()));
       $("nextTag").textContent = "NEXT · " + when;
     }
   }
 
   function renderLogs(){
-    var list = arr(state.logs).slice(0, 2);
+    var list = arr(state.logs).slice(0, 1);
     var box = $("logs");
     if (!list.length){ box.innerHTML = '<div class="empty">기록이 없습니다.</div>'; return; }
     box.innerHTML = list.map(function(l){
@@ -1001,12 +1119,14 @@ a.mkt-go:active{background:rgba(88,166,255,.16)}
     var box = $("spNews");
     if (box){
       box.innerHTML = items.length ? items.map(function(it){
-        return '<div class="sp-row"><span class="sp-ic" aria-hidden="true">' + esc(it.icon || "•") + '</span>' +
+        var inner = '<span class="sp-ic" aria-hidden="true">' + esc(it.icon || "•") + '</span>' +
           '<span class="sp-b"><span class="sp-x"><b>' + esc(it.label || "") + '</b> ' + esc(it.text || "") + '</span>' +
-          (it.sub ? '<span class="sp-s">' + esc(it.sub) + '</span>' : '') + '</span></div>';
-      }).join("") +
-        '<div class="sp-ft">' + esc((isObj(d) && d.at ? d.at + " 기준" : "")) +
-        ((isObj(d) && d.src) ? " · " + esc(d.src) : "") + '</div>'
+          (it.sub ? '<span class="sp-s">' + esc(it.sub) + '</span>' : '') + '</span>';
+        var url = extLink(it.url);
+        return url
+          ? '<a class="sp-row" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + inner + '<span class="sp-go" aria-hidden="true">↗</span></a>'
+          : '<div class="sp-row">' + inner + '</div>';
+      }).join("")
         : '<div class="empty">스포츠 뉴스 데이터가 아직 없습니다.</div>';
       if ($("spAt") && isObj(d) && d.at) $("spAt").textContent = d.at;
     }
@@ -1016,16 +1136,44 @@ a.mkt-go:active{background:rgba(88,166,255,.16)}
     var lbox = $("spLol");
     if (lbox){
       lbox.innerHTML = litems.length ? litems.map(function(it){
-        return '<div class="sp-row"><span class="sp-ic" aria-hidden="true">🎮</span>' +
+        var inner = '<span class="sp-ic" aria-hidden="true">🎮</span>' +
           '<span class="sp-b"><span class="sp-x">' + esc(it.text || "") + '</span>' +
-          (it.sub ? '<span class="sp-s">' + esc(it.sub) + '</span>' : '') + '</span></div>';
+          (it.sub ? '<span class="sp-s">' + esc(it.sub) + '</span>' : '') + '</span>';
+        var url = extLink(it.url);
+        return url
+          ? '<a class="sp-row" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + inner + '<span class="sp-go" aria-hidden="true">↗</span></a>'
+          : '<div class="sp-row">' + inner + '</div>';
       }).join("") +
-        ((isObj(lol) && lol.src) ? '<div class="sp-ft">' + esc(lol.at ? lol.at + " 기준 · " : "") + esc(lol.src) + '</div>' : '')
+        '<div class="sp-ft">' + esc([
+          (isObj(d) && d.at ? d.at + " 기준" : ""),
+          (isObj(d) && d.src ? d.src : ""),
+          (isObj(lol) && lol.src ? lol.src : "")
+        ].filter(Boolean).join(" · ")) + '</div>'
         : '<div class="empty">LoL 소식 데이터가 아직 없습니다.</div>';
     }
 
     renderUfcNext();
+    renderUfcNews();
     renderUfcLb();
+  }
+
+  function renderUfcNews(){
+    var box = $("ufcNews");
+    if (!box) return;
+    var d = objOf(state.ufc_news);
+    var items = arr(d.items);
+    if (!items.length){ box.innerHTML = '<div class="empty">UFC 소식 데이터가 아직 없습니다.</div>'; return; }
+    box.innerHTML = items.map(function(it){
+      var tag = String(it.tag || "");
+      var cls = tag === "한국" ? " t3" : (tag === "속보" ? "" : " t2");
+      var inner = '<span class="hl-tag' + cls + '" style="align-self:flex-start">' + esc(tag) + '</span>' +
+        '<span class="sp-b"><span class="sp-x"><b></b>' + esc(it.text || "") + '</span>' +
+        (it.sub ? '<span class="sp-s">' + esc(it.sub) + '</span>' : '') + '</span>';
+      var url = extLink(it.url);
+      return url
+        ? '<a class="sp-row" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + inner + '<span class="sp-go" aria-hidden="true">↗</span></a>'
+        : '<div class="sp-row">' + inner + '</div>';
+    }).join("") + '<div class="sp-ft">kr.ufc.com · MMA 매체 보도 · 항목을 누르면 원문이 열립니다</div>';
   }
 
   function renderUfcNext(){
@@ -1049,39 +1197,188 @@ a.mkt-go:active{background:rgba(88,166,255,.16)}
     if ($("ufcNextK") && u.date) $("ufcNextK").textContent = u.date;
   }
 
+  /* ---------- 탭 2 : UFC 리더보드 (체급 탭 · 선수 상세) ---------- */
+  var UFC_DIVS = [
+    { k: "p4p", label: "P4P" },
+    { k: "헤비", label: "헤비" },
+    { k: "라헤", label: "라헤" },
+    { k: "미들", label: "미들" },
+    { k: "웰터", label: "웰터" },
+    { k: "라이트", label: "라이트" },
+    { k: "페더", label: "페더" },
+    { k: "밴텀", label: "밴텀" },
+    { k: "플라이", label: "플라이" },
+    { k: "★", label: "★관심", star: true }
+  ];
+  var UFC_ORDER = ["헤비", "라헤", "미들", "웰터", "라이트", "페더", "밴텀", "플라이"];
+  var ufcPick = "";
+  try { ufcPick = localStorage.getItem("office_ufc_div") || ""; } catch (e){ ufcPick = ""; }
+  if (!UFC_DIVS.some(function(d){ return d.k === ufcPick; })) ufcPick = "p4p";
+
+  function ufcList(){
+    var d = objOf(state.ufc_fighters);
+    return arr(d.fighters).filter(function(f){ return f && f.id; });
+  }
+  function rankLab(f){
+    var r = +f.rank;
+    return r === 0 ? "C" : (r >= 90 ? "NR" : String(r));
+  }
+  function ufcRow(f, left, right, big){
+    return '<button type="button" class="rk-row' + (big ? " big" : "") + '" data-id="' + esc(f.id) + '">' +
+      '<span class="rk-n">' + esc(left) + '</span>' +
+      '<span class="rk-nm">' + esc(f.n || f.en || "") + '</span>' +
+      (f.star ? '<span class="rk-st" aria-hidden="true">★</span>' : '') +
+      '<span class="rk-r">' + right + '</span>' +
+      '</button>';
+  }
+
   function renderUfcLb(){
     var box = $("ufcLb");
     if (!box) return;
-    var lb = objOf(state.ufc_leaderboard);
-    var p4p = arr(lb.p4p), divs = arr(lb.divisions), stars = arr(lb.stars);
-    if (!p4p.length && !divs.length && !stars.length){
+    var list = ufcList();
+    if (!list.length){
       box.innerHTML = '<div class="empty">랭킹 데이터가 아직 없습니다.</div>';
       return;
     }
-    var html = "";
-    if (p4p.length){
-      html += '<div class="lb-sub" style="margin-top:0">P4P TOP ' + p4p.length + '</div><div class="p4p">' + p4p.map(function(p){
-        return '<span class="p4p-chip"><i>' + esc(p.r) + '</i><b>' + esc(p.n) + '</b></span>';
+    var lb = objOf(state.ufc_leaderboard);
+    var html = '<div class="dtabs">' + UFC_DIVS.map(function(d){
+      var on = d.k === ufcPick ? " on" : "";
+      return '<button type="button" class="dpill' + (d.star ? " star" : "") + on + '" data-div="' + esc(d.k) + '">' + esc(d.label) + '</button>';
+    }).join("") + '</div>';
+
+    if (ufcPick === "p4p"){
+      var p = list.filter(function(f){ return +f.p4p > 0; }).sort(function(a, b){ return (+a.p4p) - (+b.p4p); });
+      html += '<div class="rk-head" style="margin-top:2px"><b>P4P TOP ' + p.length + '</b><i>남자부 파운드포파운드</i></div>';
+      html += '<div class="rk-grid" style="grid-template-columns:1fr">' + p.map(function(f){
+        return ufcRow(f, String(f.p4p), esc(f.div || "") + ' <b>' + esc(f.rec || "") + '</b>');
+      }).join("") + '</div>';
+    } else if (ufcPick === "★"){
+      var s = list.filter(function(f){ return f.star; }).sort(function(a, b){
+        var da = UFC_ORDER.indexOf(a.div), db = UFC_ORDER.indexOf(b.div);
+        if (da !== db) return (da < 0 ? 9 : da) - (db < 0 ? 9 : db);
+        return (+a.rank) - (+b.rank);
+      });
+      html += '<div class="rk-head" style="margin-top:2px"><b>관심선수 ★ ' + s.length + '인</b><i>누르면 전적</i></div>';
+      html += '<div class="rk-grid" style="grid-template-columns:1fr">' + s.map(function(f){
+        return ufcRow(f, rankLab(f), esc(f.div || "") + ' <b>' + esc(f.rec || "") + '</b>');
+      }).join("") + '</div>';
+    } else {
+      var div = list.filter(function(f){ return f.div === ufcPick; });
+      var champ = div.filter(function(f){ return +f.rank === 0; })[0];
+      var ranks = div.filter(function(f){ return +f.rank > 0 && +f.rank < 90; })
+        .sort(function(a, b){ return (+a.rank) - (+b.rank); });
+      html += '<div class="rk-head" style="margin-top:2px"><b>' + esc(ufcPick) + '급</b><i>C + 1~15위</i></div>';
+      html += '<div class="rk-grid">';
+      if (champ) html += ufcRow(champ, "C", '<b>' + esc(champ.rec || "") + '</b>', true);
+      html += ranks.map(function(f){
+        return ufcRow(f, String(f.rank), '<b>' + esc(f.rec || "") + '</b>');
       }).join("") + '</div>';
     }
-    if (divs.length){
-      html += '<div class="lb-sub">체급 챔피언 · 1위</div><div class="div-grid">' + divs.map(function(d){
-        return '<div class="div-row"><u>' + esc(d.div) + '</u><b>' + esc(d.champ) + '</b><em>C</em>' +
-          '<span>1 ' + esc(d.no1) + '</span></div>';
-      }).join("") + '</div>';
-    }
-    if (stars.length){
-      html += '<div class="lb-sub">관심선수 ★</div><div class="stars">' + stars.map(function(s){
-        var r = String(s.r || "");
-        var cls = r === "C" ? " c" : (r === "NR" ? " nr" : "");
-        return '<span class="star"><b>' + esc(s.n) + '</b><i>' + esc(s.div) + '</i><i class="' + cls.trim() + '">' + esc(r) + '</i></span>';
-      }).join("") + '</div>';
-    }
-    html += '<div class="lb-ft">UFC 공식 랭킹(kr.ufc.com/rankings)' + (lb.at ? " · " + esc(lb.at) + " 확인" : "") +
-      ' · C 챔피언 / #1~#15 랭커 / NR 비랭커</div>';
+
+    html += '<div class="lb-ft">UFC 공식 랭킹(kr.ufc.com/rankings)' + (lb.at ? " · " + esc(lb.at) + " 기준" : "") +
+      ' · C 챔피언 / 1~15위 / NR 비랭커 · 선수를 누르면 전적 상세</div>';
     box.innerHTML = html;
     if ($("ufcLbK") && lb.at) $("ufcLbK").textContent = lb.at;
   }
+
+  /* 선수 상세 시트 */
+  function recKo(f){
+    var w = f.w, l = f.l, d = f.d;
+    if (w == null && f.rec){
+      var p = String(f.rec).split(/[-–]/);
+      w = +p[0]; l = +p[1]; d = +(p[2] || 0);
+    }
+    var s = esc(w == null ? "-" : w) + '승 ' + esc(l == null ? "-" : l) + '패';
+    if (+d > 0) s += ' ' + esc(d) + '무';
+    return s;
+  }
+  function urecKo(f){
+    var w = f.uw, l = f.ul;
+    if (w == null && f.urec){
+      var p = String(f.urec).split(/[-–]/);
+      w = +p[0]; l = +p[1];
+    }
+    return esc(w == null ? "-" : w) + '승 ' + esc(l == null ? "-" : l) + '패';
+  }
+  function mLabel(x){
+    if (x.r === "D") return "무승부";
+    if (x.r === "NC") return "무효";
+    var m = String(x.m || "");
+    if (x.rd) m += " · R" + x.rd;
+    return m;
+  }
+  function fmtD(d){
+    var s = String(d || "");
+    var m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? (m[1].slice(2) + "." + m[2] + "." + m[3]) : s;
+  }
+  function openFighter(id){
+    var list = ufcList(), f = null;
+    for (var i = 0; i < list.length; i++){ if (list[i].id === id){ f = list[i]; break; } }
+    if (!f) return;
+    var nm = $("fsName"), en = $("fsEn"), body = $("fsBody");
+    if (!body) return;
+    if (nm) nm.textContent = f.n || f.en || "선수";
+    if (en) en.textContent = [f.en, f.nick ? ('“' + f.nick + '”') : ""].filter(Boolean).join("  ");
+
+    var tags = '<span class="fs-tag div">' + esc(f.div || "") + ' ' +
+      (rankLab(f) === "C" ? "챔피언" : (rankLab(f) === "NR" ? "NR" : "#" + rankLab(f))) + '</span>';
+    if (f.p4p) tags += '<span class="fs-tag">P4P #' + esc(f.p4p) + '</span>';
+    if (f.star) tags += '<span class="fs-tag star">★ 관심선수</span>';
+    if (f.nat) tags += '<span class="fs-tag">' + esc(f.nat) + '</span>';
+
+    var html = '<div class="fs-tags">' + tags + '</div>' +
+      '<div class="fs-rec">' +
+        '<div class="fs-card"><span>총 MMA 전적</span><b>' + recKo(f) + '</b></div>' +
+        '<div class="fs-card"><span>UFC 전적</span><b>' + urecKo(f) + '</b></div>' +
+      '</div>' +
+      '<div class="fs-sub">최근 5경기</div>';
+
+    var fs = arr(f.fights).slice(0, 5);
+    if (!fs.length){
+      html += '<div class="empty" style="padding:8px 0;text-align:left">최근 경기 기록이 없습니다.</div>';
+    } else {
+      html += fs.map(function(x){
+        var cls = x.r === "W" ? "w" : (x.r === "L" ? "l" : "d");
+        var mk = x.r === "W" ? "승" : (x.r === "L" ? "패" : (x.r === "D" ? "무" : "NC"));
+        var sub = [x.ev || "", fmtD(x.d)].filter(Boolean).join(" · ");
+        return '<div class="fs-f"><span class="fs-b ' + cls + '">' + mk + '</span>' +
+          '<span class="fs-m"><b>' + esc(x.o || "") + '</b>' +
+          '<span><em>' + esc(mLabel(x)) + '</em> · ' + esc(sub) + '</span></span></div>';
+      }).join("");
+    }
+    if (f.next) html += '<div class="fs-next">⏭ 차기 예정 · ' + esc(f.next) + '</div>';
+    html += '<div class="fs-src">출처 · ' + esc(f.src || objOf(state.ufc_fighters).src || "UFC 공식 랭킹 · 선수 전적 대조") + '</div>';
+    body.innerHTML = html;
+
+    var wrap = $("fsWrap");
+    if (wrap) wrap.hidden = false;
+    document.body.style.overflow = "hidden";
+    var sh = $("fs");
+    if (sh) sh.scrollTop = 0;
+  }
+  function closeFighter(){
+    var wrap = $("fsWrap");
+    if (wrap) wrap.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  if ($("ufcLb")){
+    $("ufcLb").addEventListener("click", function(ev){
+      var pill = ev.target.closest ? ev.target.closest(".dpill") : null;
+      if (pill){
+        ufcPick = pill.getAttribute("data-div") || "p4p";
+        try { localStorage.setItem("office_ufc_div", ufcPick); } catch (e){}
+        renderUfcLb();
+        return;
+      }
+      var row = ev.target.closest ? ev.target.closest(".rk-row") : null;
+      if (row) openFighter(row.getAttribute("data-id"));
+    });
+  }
+  if ($("fsX")) $("fsX").addEventListener("click", closeFighter);
+  if ($("fsBg")) $("fsBg").addEventListener("click", closeFighter);
+  document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") closeFighter(); });
 
   /* ---------- 탭 3 : 재고 ---------- */
   var DP_URL = FB_BASE + "/office_state/diaper_stock.json";
@@ -1394,7 +1691,6 @@ a.mkt-go:active{background:rgba(88,166,255,.16)}
     renderLogs();
     renderSports();
     renderDiaper();
-    renderBenefits();
   }
 
   function apply(next){
@@ -1480,14 +1776,14 @@ a.mkt-go:active{background:rgba(88,166,255,.16)}
   }
 
   /* ---------- 3탭 ---------- */
-  var TABS = ["news", "sports", "stock"];
+  var TABS = ["news", "ufc", "stock"];
   function savedTab(){
-    try { var v = localStorage.getItem("office_tab_v2"); return TABS.indexOf(v) >= 0 ? v : "news"; }
+    try { var v = localStorage.getItem("office_tab_v3"); return TABS.indexOf(v) >= 0 ? v : "news"; }
     catch (e){ return "news"; }
   }
   function setTab(name, remember){
     if (TABS.indexOf(name) < 0) name = "news";
-    if (remember !== false){ try { localStorage.setItem("office_tab_v2", name); } catch (e){} }
+    if (remember !== false){ try { localStorage.setItem("office_tab_v3", name); } catch (e){} }
     Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(b){
       var on = b.getAttribute("data-tab") === name;
       b.classList.toggle("on", on);

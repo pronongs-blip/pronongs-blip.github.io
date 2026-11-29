@@ -52,7 +52,7 @@
 
 ```text
 pronongs-blip.github.io/
-├── index.html            # 빈 대문 (내용 없음)
+├── index.html            # DEV TOOLS 포털 (개발자 도구 6종 링크)
 ├── hq.html               # HQ (일정·뉴스·UFC·마켓 4탭 · PWA 푸시)
 ├── arcade.html           # 오락실 (아케이드 포털 · 게임 7종)
 ├── eunu.html             # 은우방 (소화어린이집 꽃들3반 · 알림장·식판)

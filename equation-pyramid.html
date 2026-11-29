@@ -730,7 +730,7 @@
         <li><span class="n">4</span><span>정답 <b>+1점</b>, 타깃이 아니거나 <b>이미 나온 조합</b>이면 <b>−1점</b>. 라운드는 60초, 또는 <b>모든 정답을 찾으면</b> 끝납니다.</span></li>
       </ol>
       <p class="rls-more">
-        정답은 <b>같은 3칸 조합</b>이면 하나로 칩니다. 점수가 높은 쪽이 승리하고, 같으면 무승부입니다.<br>
+        정답은 <b>같은 3칸 조합</b>이면 하나로 칩니다. 점수가 높은 쪽이 승리하고, <b>동점이면 평균 풀이 속도가 빠른 쪽</b>이 이깁니다.<br>
         <b>혼자</b>는 AI가 난이도별 속도로 정답을 먼저 채갑니다. <b>한 기기</b>는 P1·P2가 번갈아 한 번씩, <b>온라인</b>은 두 기기에서 동시에 겨루며 먼저 만든 사람이 그 정답을 가져갑니다.
       </p>
       <button class="rls-btn" type="button" data-close>알겠습니다</button>
@@ -2578,19 +2578,33 @@ window.ARC = window.ARC || {
   function showEnd() {
     var me = mySeat(), op = oppSeat();
     var a = S.scores[me], b = S.scores[op];
-    var res = a > b ? 'win' : (a < b ? 'lose' : 'draw');
-    $('#endCrown').textContent = res === 'win' ? '🏆' : (res === 'lose' ? '💧' : '🤝');
-    $('#endTitle').innerHTML = '<span>' + (res === 'win' ? '승리' : (res === 'lose' ? '패배' : '무승부')) + '</span>';
-    $('#endScore').textContent = (S.names[me] || '나') + ' ' + a + ' : ' + b + ' ' + (S.names[op] || '상대');
-    $('#endRounds').textContent = S.rounds + '라운드';
-
-    var okMe = 0, badMe = 0, okOp = 0, badOp = 0, tsum = 0, tcnt = 0;
+    var okMe = 0, badMe = 0, okOp = 0, badOp = 0, tsum = 0, tcnt = 0, osum = 0, ocnt = 0;
     S.history.forEach(function (row) {
       (row.att[me] || []).forEach(function (x) {
         if (x.ok) { okMe++; tsum += (+x.at || 0); tcnt++; } else badMe++;
       });
-      (row.att[op] || []).forEach(function (x) { x.ok ? okOp++ : badOp++; });
+      (row.att[op] || []).forEach(function (x) {
+        if (x.ok) { okOp++; osum += (+x.at || 0); ocnt++; } else badOp++;
+      });
     });
+    /* 동점이면 누적 풀이 속도(평균 정답 시간)로 가린다 */
+    var avgMe = tcnt ? tsum / tcnt : null;
+    var avgOp = ocnt ? osum / ocnt : null;
+    var res, tieNote = '';
+    if (a !== b) res = a > b ? 'win' : 'lose';
+    else if (avgMe != null && avgOp != null && Math.abs(avgMe - avgOp) > 50) {
+      res = avgMe < avgOp ? 'win' : 'lose';
+      tieNote = '동점 · 평균 풀이 ' + (avgMe / 1000).toFixed(1) + '초 vs ' + (avgOp / 1000).toFixed(1) + '초';
+    } else {
+      res = 'draw';
+      tieNote = '동점 · 풀이 속도까지 같음';
+    }
+    $('#endCrown').textContent = res === 'win' ? '🏆' : (res === 'lose' ? '💧' : '🤝');
+    $('#endTitle').innerHTML = '<span>' + (res === 'win' ? '승리' : (res === 'lose' ? '패배' : '무승부')) + '</span>';
+    $('#endScore').textContent = (S.names[me] || '나') + ' ' + a + ' : ' + b + ' ' + (S.names[op] || '상대') +
+      (tieNote ? '  ·  ' + tieNote : '');
+    $('#endRounds').textContent = S.rounds + '라운드';
+
     var tries = okMe + badMe;
     var acc = tries ? Math.round(okMe / tries * 100) : 0;
     var avg = tcnt ? (tsum / tcnt / 1000).toFixed(1) + '초' : '—';

@@ -1,9 +1,10 @@
-/* 비서실 · 행동대장 HQ — Web Push 서비스워커
- * 푸시 수신 → 알림 표시, 알림 클릭 → 비서실 창 포커스/열기.
+/* HQ · 행동대장 — Web Push 서비스워커
+ * 푸시 수신 → 알림 표시, 알림 클릭 → HQ 창 포커스/열기(기본 /hq.html).
  * 캐시·오프라인 fetch 처리는 하지 않는다(기존 ?v= 새로고침 동작 보존).
  */
-const ICON = '/office-icon-192.png';
-const DEFAULT_URL = '/office.html';
+const ICON = '/hq-icon-192.png';
+const DEFAULT_URL = '/hq.html';
+const APP_URLS = ['/hq.html', '/office.html'];
 
 self.addEventListener('install', () => {
   self.skipWaiting();
@@ -22,12 +23,12 @@ self.addEventListener('push', (event) => {
       try { payload = { body: event.data.text() }; } catch (e) { payload = {}; }
     }
   }
-  const title = payload.title || '비서실 · 행동대장';
+  const title = payload.title || 'HQ · 행동대장';
   const options = {
     body: payload.body || '새 알림이 도착했습니다.',
     icon: payload.icon || ICON,
     badge: payload.badge || ICON,
-    tag: payload.tag || 'office',
+    tag: payload.tag || 'hq',
     data: { url: payload.url || DEFAULT_URL, receivedAt: Date.now() }
   };
   if (payload.tag) options.renotify = true;
@@ -40,7 +41,7 @@ self.addEventListener('notificationclick', (event) => {
   event.waitUntil((async () => {
     const clientList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const client of clientList) {
-      if (client.url.indexOf('/office.html') !== -1) {
+      if (APP_URLS.some((path) => client.url.indexOf(path) !== -1)) {
         try {
           await client.focus();
           client.postMessage({ type: 'push-click', url: target });

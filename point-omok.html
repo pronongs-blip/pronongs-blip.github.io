@@ -641,6 +641,11 @@
     .dp button{height:28px}
     .betrow button{height:26px}
     .betbox{padding:4px 7px 5px}
+    #rulesModal .rls-box{max-height:96vh;padding:12px 14px 10px}
+    #rulesModal .rls-list{gap:8px}
+    #rulesModal .rls-list li{font-size:12.4px;line-height:1.5}
+    #rulesModal .rls-more{font-size:11px;line-height:1.5;margin-top:9px;padding-top:9px}
+    #rulesModal .rls-btn{margin-top:10px}
   }
 
   /* 규칙 모달 — 5단계가 한 화면에 */
@@ -839,14 +844,14 @@
       <h2 id="rulesTitle">포인트 오목 규칙</h2>
       <p class="rls-sub">《데블스 플랜: 데드 어게인》 6일차 유배지 최종전 방식</p>
       <ol class="rls-list">
-        <li><span class="n">1</span><span><b>3점 선택</b> — 이번 라운드 <b>선(선택자)</b>이 가로·세로·대각선으로 바로 이웃한 <b>빈 점 3개</b>를 고릅니다. <b>60초</b>가 지나면 자동 선택.</span></li>
-        <li><span class="n">2</span><span><b>비밀 배팅</b> — 세 점에 <b>각각 1P 이상</b>, 합계는 <b>보유 포인트 이하</b>. 상대 배팅은 공개 전까지 비공개. <b>60초</b> 후 자동 확정.</span></li>
-        <li><span class="n">3</span><span><b>동시 공개·착수</b> — 점마다 <b>더 많이 건 쪽</b>의 돌이 놓입니다. <b>동점이면 점을 고르지 않은 쪽(동점 획득)</b> 몫. 세 돌이 한꺼번에.</span></li>
+        <li><span class="n">1</span><span><b>3점 선택</b> — 이번 라운드 <b>선(선택자)</b>이 가로·세로·대각선으로 이웃한 <b>빈 점 3개</b>를 고릅니다. <b>60초</b>가 지나면 자동 선택.</span></li>
+        <li><span class="n">2</span><span><b>비밀 배팅</b> — 세 점에 <b>각각 1P 이상</b>, 합계는 <b>보유 포인트 이하</b>. 상대 배팅은 공개 전까지 비공개. <b>60초</b> 뒤 자동 확정.</span></li>
+        <li><span class="n">3</span><span><b>동시 공개·착수</b> — 점마다 <b>더 많이 건 쪽</b>의 돌이 놓입니다. <b>동점이면 점을 고르지 않은 쪽(동점 획득)</b> 몫.</span></li>
         <li><span class="n">4</span><span><b>포인트</b> — 매 라운드 <b>10P</b> + 지난 라운드에 쓰고 남은 포인트의 <b>절반(버림)</b>. 최대 <b>16P</b>.</span></li>
         <li><span class="n">5</span><span><b>승리</b> — 정확히 <b>5목</b>만 인정(6목 이상 불인정). 5목이 나오면 즉시 종료, 양쪽 다면 <b>개수가 많은 쪽</b>, 더 놓을 3점이 없으면 무승부.</span></li>
       </ol>
       <p class="rls-more">
-        선택자는 <b>매 라운드 교대</b>합니다. 대진 바의 <b>금색 `선` 배지</b>가 이번 라운드 3점 선택자, <b>하늘색 `동점` 배지</b>가 동점일 때 그 점을 가져가는 쪽입니다.<br>
+        선택자는 <b>매 라운드 교대</b>합니다. 금색 `선` 배지 = 이번 라운드 3점 선택자, 하늘색 `동점` 배지 = 동점일 때 그 점을 가져가는 쪽.<br>
         상대가 반드시 원하는 점엔 적게, 내가 반드시 원하는 점엔 많이 거는 것이 핵심입니다.<br>
         <b>혼자</b>는 AI가 판세를 읽어 3점과 배팅을 정하고, <b>한 기기</b>는 번갈아 비밀 배팅, <b>온라인</b>은 두 기기의 배팅이 모인 뒤 함께 공개됩니다.
       </p>

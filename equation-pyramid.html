@@ -2099,16 +2099,32 @@ window.ARC = window.ARC || {
     var tiles = FIXED_TILES.map(function (t) { return { op: t.op, n: t.n }; });
     var map = solveAll(tiles), best = null;
     Object.keys(map).forEach(function (v) {
-      var sols = map[v], n = Number(v);
+      var groups = solsFor(tiles, map[v]), n = Number(v);
       if (n <= 0 || n > 99) return;
-      if (sols.length < 2 || sols.length > 6) return;
-      if (!best || sols.length > best.sols.length) best = { target: n, sols: sols };
+      if (groups.length < 2 || groups.length > 6) return;
+      if (!best || groups.length > best.sols.length) best = { target: n, sols: groups };
     });
     if (!best) best = { target: 12, sols: [] };
     return { tiles: tiles, target: best.target, sols: best.sols };
   }
 
   /* 유효 정답 2~6개 · 곱셈/나눗셈이 섞인 고품질 피라미드 */
+  /* 같은 수식 글자(타일 세트가 달라도 결과 글자가 같으면)는 한 정답으로 묶는다 */
+  function solsFor(tiles, list) {
+    var byText = {}, out = [];
+    list.forEach(function (s) {
+      var txt = exprText(s.seq, tiles);
+      var g = byText[txt];
+      if (!g) { g = byText[txt] = { text: txt, seq: s.seq, val: s.val, keys: [] }; out.push(g); }
+      g.keys.push(s.key);
+    });
+    return out;
+  }
+
+  function isClaimed(text, key) {
+    return S.found.some(function (f) { return f.text === text || f.key === key; });
+  }
+
   function genPuzzle(roundIdx) {
     var late = roundIdx >= 2, t, tiles, map, cands;
     for (t = 0; t < 300; t++) {
@@ -2116,15 +2132,16 @@ window.ARC = window.ARC || {
       map = solveAll(tiles);
       cands = [];
       Object.keys(map).forEach(function (vs) {
-        var v = Number(vs), sols = map[vs];
+        var v = Number(vs), groups = solsFor(tiles, map[vs]);
         if (!(v > 0) || v > 99) return;
-        if (sols.length < 2 || sols.length > 6) return;
+        if (groups.length < 2 || groups.length > 6) return;
         var heat = 0;
-        sols.forEach(function (s) {
-          if (tiles[s.seq[1]].op === '*' || tiles[s.seq[1]].op === '/' || tiles[s.seq[2]].op === '*' || tiles[s.seq[2]].op === '/') heat++;
+        groups.forEach(function (g) {
+          var sq = g.seq;
+          if (tiles[sq[1]].op === '*' || tiles[sq[1]].op === '/' || tiles[sq[2]].op === '*' || tiles[sq[2]].op === '/') heat++;
         });
         if (heat === 0) return;
-        cands.push({ target: v, sols: sols, heat: heat });
+        cands.push({ target: v, sols: groups, heat: heat });
       });
       if (!cands.length) continue;
       cands = cands.filter(function (c) {
@@ -2151,7 +2168,8 @@ window.ARC = window.ARC || {
   function applyClaim(who, seq) {
     var ev = evalSeq(seq);
     var key = setKey(seq);
-    var dup = S.found.some(function (f) { return f.key === key; });
+    var text = exprText(seq);
+    var dup = isClaimed(text, key);
     var res, at = Date.now() - (S.roundStart || Date.now());
     if (!ev.ok) res = { ok: false, why: ev.why };
     else if (dup) res = { ok: false, why: '이미 나온 조합이에요' };
@@ -2160,12 +2178,12 @@ window.ARC = window.ARC || {
 
     if (res.ok) {
       S.scores[who]++;
-      S.found.push({ key: key, who: who, seq: seq.slice(), expr: exprText(seq), val: res.val });
-      S.att[who].push({ expr: exprText(seq), ok: true, why: '', at: at });
+      S.found.push({ key: key, text: text, who: who, seq: seq.slice(), expr: text, val: res.val });
+      S.att[who].push({ expr: text, ok: true, why: '', at: at });
       aaSfx('win');
     } else {
       S.scores[who]--;
-      S.att[who].push({ expr: exprText(seq), ok: false, why: res.why, at: at });
+      S.att[who].push({ expr: text, ok: false, why: res.why, at: at });
       aaSfx('miss');
     }
     return res;
@@ -2248,14 +2266,9 @@ window.ARC = window.ARC || {
 
     var missed = [];
     if (S.puzzle && S.puzzle.sols) {
-      var seen = {}, foundExpr = {};
-      S.found.forEach(function (f) { foundExpr[exprText(f.seq, S.puzzle.tiles)] = 1; });
-      S.puzzle.sols.forEach(function (s) {
-        var txt = exprText(s.seq, S.puzzle.tiles);
-        if (foundExpr[txt] || seen[txt]) return;
-        if (S.found.some(function (f) { return f.key === s.key; })) return;
-        seen[txt] = 1;
-        missed.push(txt + ' = ' + s.val);
+      S.puzzle.sols.forEach(function (g) {
+        if (isClaimed(g.text, g.keys[0])) return;
+        missed.push(g.text + ' = ' + g.val);
       });
     }
     var row = {
@@ -2315,14 +2328,16 @@ window.ARC = window.ARC || {
 
   function aiRight() {
     if (!S.puzzle || !S.puzzle.sols) return;
-    var left = S.puzzle.sols.filter(function (s) {
-      return !S.found.some(function (f) { return f.key === s.key; });
+    var left = S.puzzle.sols.filter(function (g) {
+      return !S.found.some(function (f) {
+        return f.text === g.text || g.keys.indexOf(f.key) >= 0;
+      });
     });
     if (!left.length) return;
     var sol = left[Math.floor(Math.random() * left.length)];
     var res = applyClaim(1, sol.seq);
     render();
-    if (res.ok) toast('🤖 AI · ' + exprText(sol.seq) + ' = ' + sol.val);
+    if (res.ok) toast('🤖 AI · ' + sol.text + ' = ' + sol.val);
     if (allFound()) setTimeout(function () { endRound('all'); }, 700);
   }
 
@@ -2336,7 +2351,7 @@ window.ARC = window.ARC || {
       if (i === j || j === k || i === k) continue;
       r = evalSeq([i, j, k]);
       if (!r.ok || r.val === S.puzzle.target) continue;
-      if (S.found.some(function (f) { return f.key === setKey([i, j, k]); })) continue;
+      if (isClaimed(exprText([i, j, k]), setKey([i, j, k]))) continue;
       applyClaim(1, [i, j, k]);
       render();
       toast('🤖 AI 오답 · ' + exprText([i, j, k]) + ' = ' + r.val);
@@ -2382,7 +2397,7 @@ window.ARC = window.ARC || {
 
     if (S.mode === 'online' && Net.role === 'guest') {
       var ev = evalSeq(seq);
-      var dup = S.found.some(function (f) { return f.key === setKey(seq); });
+      var dup = isClaimed(exprText(seq), setKey(seq));
       var ok = ev.ok && !dup && ev.val === S.puzzle.target;
       var why = ok ? '' : (!ev.ok ? ev.why : (dup ? '이미 나온 조합이에요' : '타깃 ' + S.puzzle.target + '이 아니에요 (' + ev.val + ')'));
       Net.send({ t: 'claim', seq: seq });
@@ -3391,7 +3406,7 @@ window.ARC = window.ARC || {
   window.EQ = {
     S: S,
     Net: Net,
-    engine: { evalSeq: evalSeq, solveAll: solveAll, genPuzzle: genPuzzle, exprText: exprText, setKey: setKey },
+    engine: { evalSeq: evalSeq, solveAll: solveAll, genPuzzle: genPuzzle, exprText: exprText, setKey: setKey, solsFor: solsFor, isClaimed: isClaimed },
     ctrl: {
       start: startPressed, pick: pickTile, undo: undoPick, submit: submitPick,
       claim: applyClaim, endRound: endRound, finish: finish, goLobby: goLobby,

@@ -1,7 +1,7 @@
 {
-  "name": "HQ · 행동대장",
+  "name": "HQ",
   "short_name": "HQ",
-  "description": "HQ · 행동대장 — 스케줄 · 뉴스 · UFC · 재고·시세 4탭 비서실.",
+  "description": "HQ — 스케줄 · 뉴스 · UFC · 재고·시세.",
   "lang": "ko",
   "dir": "ltr",
   "id": "/hq.html",
@@ -13,8 +13,8 @@
     "browser"
   ],
   "orientation": "portrait",
-  "background_color": "#0a0d14",
-  "theme_color": "#0a0d14",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
   "categories": [
     "productivity",
     "news"

@@ -1,4 +1,4 @@
-/* HQ · 행동대장 — Web Push 서비스워커
+/* HQ — Web Push 서비스워커
  * 푸시 수신 → 알림 표시, 알림 클릭 → HQ 창 포커스/열기(기본 /hq.html).
  * 캐시·오프라인 fetch 처리는 하지 않는다(기존 ?v= 새로고침 동작 보존).
  */
@@ -23,7 +23,7 @@ self.addEventListener('push', (event) => {
       try { payload = { body: event.data.text() }; } catch (e) { payload = {}; }
     }
   }
-  const title = payload.title || 'HQ · 행동대장';
+  const title = payload.title || 'HQ';
   const options = {
     body: payload.body || '새 알림이 도착했습니다.',
     icon: payload.icon || ICON,

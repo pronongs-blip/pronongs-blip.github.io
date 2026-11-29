@@ -186,22 +186,19 @@ a.lrow .chev{color:#64748b}
 .lrow-text{flex:1 1 auto;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lrow-text.one{-webkit-line-clamp:1}
 
-/* 히어로(날씨) */
-.wx{display:block;width:100%;text-align:left;appearance:none;font-family:inherit;color:inherit;
-  background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;cursor:pointer}
+/* 날씨(슬림 2줄) */
+.wx{display:block;width:100%;text-align:left;cursor:pointer;appearance:none;font-family:inherit;color:inherit;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
 .wx:active{background:#1a2437}
-.wx-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.wx-label{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.01em}
-.wx-temp{display:flex;align-items:flex-start;gap:2px;margin-top:6px}
-.wx-temp b{font-size:40px;line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--txt);font-variant-numeric:tabular-nums}
-.wx-temp span{font-size:18px;line-height:1.2;font-weight:600;color:var(--muted)}
-.wx-cond{margin-top:8px;font-size:15.5px;font-weight:600;color:var(--txt)}
-.wx-range{margin-top:4px;font-size:13px;font-weight:500;color:var(--muted)}
-.wx-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.wx-tmr{display:flex;align-items:center;gap:6px;margin-top:14px;padding-top:12px;
-  border-top:1px solid var(--line-soft);font-size:13px;font-weight:500;color:var(--txt2)}
-.wx-tmr b{font-weight:600;color:var(--muted)}
-.wx-go{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--blue-l);white-space:nowrap}
+.wx-l1{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}
+.wx-now{display:flex;align-items:baseline;gap:5px;min-width:0}
+.wx-ico{font-size:16px;line-height:1;flex:0 0 auto}
+.wx-temp{font-size:22px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:var(--txt);font-variant-numeric:tabular-nums}
+.wx-unit{font-size:14px;font-weight:600;color:var(--muted)}
+.wx-cond{font-size:14px;font-weight:600;color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wx-range{flex:0 0 auto;font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap}
+.wx-l2{display:block;margin-top:6px;font-size:13px;font-weight:500;line-height:1.45;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* 진행바 */
 .bar{height:6px;border-radius:99px;background:rgba(148,163,184,.18);overflow:hidden}
@@ -334,6 +331,17 @@ a.lrow .chev{color:#64748b}
 .mrow-px i{display:block;margin-top:2px;font-size:12.5px;font-style:normal;font-weight:500;color:var(--muted)}
 
 /* 전적 시트 */
+.sched-ev{margin-top:16px}
+.sched-ev:first-of-type{margin-top:8px}
+.sched-ev-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.sched-ev-h b{font-size:14px;font-weight:650;color:var(--txt);font-variant-numeric:tabular-nums}
+.sched-ev-h span{font-size:14px;font-weight:600;color:#a5b4fc}
+.sched-ev-p{margin-top:3px;font-size:12.5px;font-weight:500;color:var(--muted)}
+.bout-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 7px;padding:9px 0;border-top:1px solid var(--line-soft)}
+.bout-line:first-of-type{border-top:0;padding-top:2px}
+.bout-line b{font-size:14.5px;font-weight:600;line-height:1.4;color:var(--txt)}
+.bout-line i{font-style:normal;font-size:12.5px;font-weight:600;color:var(--muted)}
+.bout-tag{flex:0 0 auto;min-width:46px;font-size:12.5px;font-weight:600;color:#a5b4fc}
 .star-toggle{margin:0 0 14px;color:#fde68a;background:rgba(253,230,138,.08);border-color:rgba(253,230,138,.28)}
 .star-toggle.on{color:#fde68a;background:rgba(253,230,138,.16);border-color:rgba(253,230,138,.42)}
 .fs-en{margin:-4px 0 14px;font-size:13px;font-weight:500;line-height:1.5;color:var(--muted)}
@@ -434,17 +442,16 @@ a.lrow .chev{color:#64748b}
   <main>
     <!-- ========== 스케줄 ========== -->
     <section class="pane on" id="pane-sched" role="tabpanel" aria-label="일정">
-      <button class="wx" id="wxBtn" type="button" aria-haspopup="dialog">
-        <div class="wx-top">
-          <div>
-            <div class="wx-label" id="wxPlace">세종 반곡동 · 지금</div>
-            <div class="wx-temp"><b id="wxTemp">-</b><span>°</span></div>
-            <div class="wx-cond" id="wxCond">날씨 불러오는 중</div>
-            <div class="wx-range" id="wxRange">&nbsp;</div>
-          </div>
-        </div>
-        <div class="wx-chips" id="wxChips"></div>
-        <div class="wx-tmr" id="wxTmr"><b>내일</b><span>-</span><span class="wx-go">상세 ›</span></div>
+      <button class="wx" id="wxBtn" type="button" aria-haspopup="dialog" aria-label="날씨 상세">
+        <span class="wx-l1">
+          <span class="wx-now">
+            <span class="wx-ico" id="wxIcon" aria-hidden="true">☀️</span>
+            <b class="wx-temp" id="wxTemp">-</b><span class="wx-unit">°</span>
+            <span class="wx-cond" id="wxCond">날씨 불러오는 중</span>
+          </span>
+          <span class="wx-range" id="wxRange"></span>
+        </span>
+        <span class="wx-l2" id="wxL2"></span>
       </button>
 
       <div class="sec">
@@ -583,6 +590,8 @@ a.lrow .chev{color:#64748b}
   var LOCAL_STATE = "./office-state.json";
 
   /* 네트워크·Firebase 모두 실패할 때만 쓰는 최소 폴백 (실시간 값이 오면 즉시 대체) */
+  var UFC_SCHEDULE_FALLBACK = {"at":"2026-11-30","src":"UFC.com/events · The Independent(2026-11-27) 확정 대진","events":[{"date":"2026-12-13","kst":"12/13(일) 11:00","name":"UFC 335 · 올리베이라 vs 로페스","place":"T-Mobile Arena · 라스베이거스","matchups":[{"tag":"메인","a":"찰스 올리베이라","ra":"LW C·BMF","b":"디에고 로페스","rb":"LW #3"},{"tag":"코메인","a":"알렉스 페레이라","ra":"HW #3","b":"세르게이 파블로비치","rb":"HW NR"},{"tag":"메인카드","a":"브랜든 모레노","ra":"FLW #8","b":"찰스 존슨","rb":"FLW #14"},{"tag":"메인카드","a":"데미안 피나스","ra":"MW NR","b":"바이상구르 수수르카예프","rb":"MW NR"},{"tag":"메인카드","a":"카일러 필립스","ra":"BW NR","b":"에틴 유잉","rb":"BW NR"},{"tag":"프렐림","a":"쿠엔틴 파슬리","ra":"LHW NR","b":"주니어 타파","rb":"LHW NR"}]},{"date":"2027-01-17","kst":"01/17(일) 시간 미정","name":"UFC Fight Night · 로드리게스 vs 가르시아","place":"American Airlines Center · 댈러스","matchups":[{"tag":"메인","a":"야이르 로드리게스","ra":"FW NR","b":"스티브 가르시아","rb":"FW NR"},{"tag":"코메인","a":"대니얼 로드리게스","ra":"WW NR","b":"로베르토 솔디치","rb":"WW NR"},{"tag":"메인카드","a":"이그나시오 바하몬데스","ra":"WW NR","b":"치디 은조쿠아니","rb":"WW NR"},{"tag":"메인카드","a":"제프 닐","ra":"WW NR","b":"크리스 커티스","rb":"MW NR"},{"tag":"메인카드","a":"라이언 스팬","ra":"HW NR","b":"루이 서덜랜드","rb":"HW NR"},{"tag":"프렐림","a":"케네디 은제추쿠","ra":"HW NR","b":"엘리샤 엘리슨","rb":"HW NR"},{"tag":"프렐림","a":"길버트 우르비나","ra":"MW NR","b":"로버트 발렌틴","rb":"MW NR"}]},{"date":"2027-01-24","kst":"01/24(일) 시간 미정","name":"UFC Fight Night · 본핌 vs 브래디","place":"Meta Apex · 라스베이거스","matchups":[{"tag":"메인","a":"가브리엘 본핌","ra":"WW NR","b":"션 브래디","rb":"WW NR"}]},{"date":"2027-01-31","kst":"01/31(일) 시간 미정","name":"UFC 336 · 반 vs 카페","place":"Scotiabank Arena · 토론토","matchups":[{"tag":"메인","a":"조슈아 반","ra":"FLW C","b":"마넬 카페","rb":"FLW #1"},{"tag":"코메인","a":"카를루스 프라테스","ra":"WW NR","b":"마이클 모랄레스","rb":"WW NR"},{"tag":"메인카드","a":"랜스 깁슨","ra":"LW NR","b":"마이클 존슨","rb":"LW NR"},{"tag":"메인카드","a":"트리시언 고어","ra":"MW NR","b":"마크-앙드레 바리오","rb":"MW NR"},{"tag":"메인카드","a":"세르히 사이디","ra":"BW NR","b":"루이 리 스콧","rb":"BW NR"}]},{"date":"2027-02-06","kst":"02/06(토) 시간 미정","name":"UFC Fight Night · 살킬드 vs 생드니","place":"시드니","matchups":[{"tag":"메인","a":"퀼런 살킬드","ra":"LW #7","b":"브누아 생드니","rb":"LW NR"},{"tag":"코메인","a":"보그단 구스코프","ra":"LHW NR","b":"로버트 휘태커","rb":"LHW NR"},{"tag":"메인카드","a":"마르완 라히키","ra":"FW NR","b":"유주상","rb":"FW NR"},{"tag":"메인카드","a":"칸 오플리","ra":"FW NR","b":"조앤더슨 브리투","rb":"FW NR"}]},{"date":"2027-02-14","kst":"02/14(일) 시간 미정","name":"UFC Fight Night · 파이퍼 vs 니컬","place":"Rocket Arena · 클리블랜드","matchups":[{"tag":"메인","a":"조 파이퍼","ra":"MW NR","b":"보 니컬","rb":"MW NR"}]}]};
+
   var FALLBACK_MARKET = {
     "updated_at": "",
     "groups": [
@@ -819,33 +828,22 @@ a.lrow .chev{color:#64748b}
   /* ---------- 날씨 ---------- */
   function renderWeather(){
     var w = objOf(state.briefing_weather);
-    $("wxPlace").textContent = (w.place || "세종") + " · 지금";
+    $("wxIcon").textContent = w.icon || "🌤";
     $("wxTemp").textContent = (w.now_c != null && w.now_c !== "") ? w.now_c : "-";
-    $("wxCond").textContent = (w.cond || "날씨 정보 없음") +
-      (w.feels_c != null && w.feels_c !== "" ? " · 체감 " + w.feels_c + "°" : "");
+    $("wxCond").textContent = w.cond || "날씨 정보 없음";
     var range = [];
     if (w.high_c != null) range.push("최고 " + w.high_c + "°");
     if (w.low_c != null) range.push("최저 " + w.low_c + "°");
-    $("wxRange").innerHTML = range.length ? esc(range.join("  /  ")) : "&nbsp;";
-
-    var chips = [];
-    if (w.pm10 != null){
-      var air = String(w.air || "");
-      chips.push('<span class="badge ' + (/좋음/.test(air) ? "emerald" : (/나쁨|매우/.test(air) ? "rose" : "amber")) + '">' +
-        '미세 ' + esc(w.pm10) + (air ? ' · ' + esc(air) : '') + '</span>');
-    }
-    if (w.pm25 != null) chips.push('<span class="badge">초미세 ' + esc(w.pm25) + '</span>');
-    if (w.precip != null) chips.push('<span class="badge">강수 ' + esc(w.precip) + '%</span>');
-    $("wxChips").innerHTML = chips.join("");
-
+    $("wxRange").textContent = range.join(" · ");
+    var l2 = [];
+    if (w.pm10 != null) l2.push("미세 " + w.pm10 + (w.air ? " " + w.air : ""));
+    if (w.pm25 != null) l2.push("초미세 " + w.pm25);
     var tm = objOf(w.tomorrow);
-    var line = [];
-    if (tm.cond) line.push(esc(tm.cond));
-    if (tm.low_c != null || tm.high_c != null){
-      line.push(esc((tm.low_c != null ? tm.low_c : "-") + "°") + " / " + esc((tm.high_c != null ? tm.high_c : "-") + "°"));
+    if (tm.high_c != null || tm.low_c != null){
+      l2.push((tm.label || "내일") + " " + (tm.high_c != null ? tm.high_c : "-") + "°/" + (tm.low_c != null ? tm.low_c : "-") + "°");
     }
-    $("wxTmr").innerHTML = '<b>' + esc(tm.label || "내일") + '</b><span>' + line.join(" · ") +
-      '</span><span class="wx-go">상세 ›</span>';
+    $("wxL2").textContent = l2.join(" · ");
+    $("wxBtn").title = (w.place || "세종") + " · 상세 보기";
   }
   function openWeather(){
     var w = objOf(state.briefing_weather);
@@ -1123,33 +1121,75 @@ a.lrow .chev{color:#64748b}
           '<h3>' + esc(evName) + '</h3>' +
           (evMain ? '<p class="dd-main-event">' + esc(evMain) + '</p>' : '') +
           (when ? '<p class="dd-when">' + esc(when) + '</p>' : '') +
-          (u.place ? '<p class="dd-where">' + esc(u.place) + '</p>' : '') +
         '</div>' +
-      '</div>' + CHEV + '</div>' +
-      (nextLines.length ? '<div class="dd-next"><span class="dd-next-k">NEXT</span>' +
-        nextLines.map(function(l){ return '<span class="dd-next-line">' + esc(l) + '</span>'; }).join("") + '</div>' : '');
+      '</div>' + CHEV + '</div>';
   }
   function openUfcEvent(){
     var u = cur.ufcNext || {};
     if (!u.event) return;
-    var bouts = arrOf(u.bouts).map(function(b){
-      var a = esc(b.a || "") + (b.ra ? ' <span class="badge">' + esc(b.ra) + '</span>' : '');
-      var c = esc(b.b || "") + (b.rb ? ' <span class="badge">' + esc(b.rb) + '</span>' : '');
-      return '<div class="kv"><span>' + (b.main ? "메인" : (b.kr ? "한국" : "")) + '</span><b>' + a + '<br>' + c + '</b></div>';
-    }).join("");
-    var h = '<div class="sheet-tags"><span class="badge blue">' + (u.dday != null ? "D-" + esc(u.dday) : "NEXT") + '</span>' +
+    var bouts = arrOf(u.bouts).filter(isObj);
+    var secs = [], order = [];
+    function addBout(sec, b){
+      if (order.indexOf(sec) < 0){ order.push(sec); secs.push({ t: sec, items: [] }); }
+      for (var i = 0; i < secs.length; i++) if (secs[i].t === sec) { secs[i].items.push(b); return; }
+    }
+    bouts.forEach(function(b, i){
+      var n = bouts.length;
+      var sec = b.section || (i === 0 ? "메인 이벤트"
+        : (i === 1 ? "코메인 이벤트" : (n > 3 && i === n - 1 ? "프렐림" : "메인카드")));
+      addBout(sec, b);
+    });
+    function side(name, rank){
+      return '<b>' + esc(name || "") + '</b>' + (rank ? '<span class="badge">' + esc(rankText(rank)) + '</span>' : '');
+    }
+    var html = '<div class="sheet-tags"><span class="badge blue">' + (u.dday != null ? "D-" + esc(u.dday) : "NEXT") + '</span>' +
       (u.date ? '<span class="badge">' + esc(u.date) + '</span>' : '') +
       (u.time ? '<span class="badge">' + esc(u.time) + ' KST</span>' : '') + '</div>' +
       '<p class="sheet-p">' + esc(u.event) + '</p>' +
-      (u.place ? kv("장소", u.place) : "") +
-      (bouts ? '<div class="sheet-h2">대진</div>' + bouts : "") +
-      (u.next2 ? '<div class="sheet-h2">다음 대회</div>' +
-        String(u.next2).split(" · ").filter(Boolean).map(function(l){
-          return '<div class="kv"><span></span><b>' + esc(l) + '</b></div>';
-        }).join("") : "");
-    if (u.src) h += '<div class="foot-note">출처 · ' + esc(u.src) + '</div>';
-    openInfo("대회 상세", h);
+      (u.place ? kv("장소", u.place) : "");
+
+    if (secs.length){
+      secs.forEach(function(g){
+        html += '<div class="sheet-h2">' + esc(g.t) + '</div>';
+        g.items.forEach(function(b){
+          html += '<div class="bout-line">' + side(b.a, b.ra) + '<i>vs</i>' + side(b.b, b.rb) + '</div>';
+        });
+      });
+    }
+
+    var sc = objOf(state.ufc_schedule);
+    if (!arrOf(sc.events).length) sc = UFC_SCHEDULE_FALLBACK;
+    var evs = arrOf(sc.events);
+    if (evs.length){
+      html += '<div class="sheet-h2">이어지는 확정 일정</div>';
+      evs.forEach(function(ev){
+        html += '<div class="sched-ev">' +
+          '<div class="sched-ev-h"><b>' + esc(ev.kst || ev.date || "") + '</b><span>' + esc(ev.name || "") + '</span></div>' +
+          (ev.place ? '<div class="sched-ev-p">' + esc(ev.place) + '</div>' : '');
+        arrOf(ev.matchups).forEach(function(m){
+          html += '<div class="bout-line">' +
+            (m.tag ? '<span class="bout-tag">' + esc(m.tag) + '</span>' : '') +
+            '<b>' + esc(m.a || "") + '</b>' + (m.ra ? '<span class="badge">' + esc(m.ra) + '</span>' : '') +
+            '<i>vs</i>' +
+            '<b>' + esc(m.b || "") + '</b>' + (m.rb ? '<span class="badge">' + esc(m.rb) + '</span>' : '') +
+          '</div>';
+        });
+        html += '</div>';
+      });
+      html += '<div class="foot-note">' + esc(sc.src || "") + (sc.at ? " · " + esc(sc.at) + " 기준" : "") + '</div>';
+    } else if (u.next2){
+      var lines = String(u.next2).split(" · ").filter(Boolean);
+      var head = lines.shift() || "";
+      html += '<div class="sheet-h2">NEXT 대회</div>';
+      if (head) html += '<p class="sheet-p">' + esc(head) + '</p>';
+      lines.forEach(function(l){
+        html += '<div class="bout-line"><b>' + esc(l) + '</b></div>';
+      });
+    }
+    if (u.src) html += '<div class="foot-note">출처 · ' + esc(u.src) + '</div>';
+    openInfo("대회 상세", html);
   }
+
   function renderUfcNews(){
     var n = objOf(state.ufc_news);
     var items = arrOf(n.items).slice(0, 4);
@@ -1183,6 +1223,15 @@ a.lrow .chev{color:#64748b}
   function divAbbr(d){
     var s2 = String(d || "");
     return DIV_ABBR[s2] || s2;
+  }
+  /* "미들 #9" → "MW #9", "헤비 NR" → "HW NR" */
+  function rankText(t){
+    return String(t == null ? "" : t).replace(/^(헤비|라헤|미들|웰터|라이트|페더|밴텀|플라이)/g, function(m){
+      return DIV_ABBR[m] || m;
+    }).replace(/(헤비|라헤|미들|웰터|라이트|페더|밴텀|플라이)급/g, function(m){
+      var k = m.replace(/급$/, "");
+      return DIV_ABBR[k] || m;
+    });
   }
   var UFC_ORDER = ["헤비", "라헤", "미들", "웰터", "라이트", "페더", "밴텀", "플라이"];
   var ufcPick = "";

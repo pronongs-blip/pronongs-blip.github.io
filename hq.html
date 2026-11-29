@@ -305,8 +305,12 @@ a.lrow .chev{color:#64748b}
 .fs-m b{display:block;font-size:14.5px;font-weight:600;line-height:1.45;color:var(--txt)}
 .fs-m span{display:block;margin-top:3px;font-size:12.5px;line-height:1.5;color:var(--muted)}
 .fs-m em{font-style:normal;font-weight:600;color:var(--txt2)}
-.fs-next{margin-top:14px;padding:11px 12px;border-radius:10px;font-size:13px;font-weight:500;line-height:1.55;
-  color:#fde68a;background:rgba(253,230,138,.09);border:1px solid rgba(253,230,138,.22)}
+.fs-next{margin-top:14px;padding:13px 14px;border-radius:10px;
+  background:rgba(165,180,252,.12);border:1px solid rgba(165,180,252,.30)}
+.fs-next-k{display:block;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:#a5b4fc}
+.fs-next b{display:block;margin-top:5px;font-size:14.5px;font-weight:650;line-height:1.45;color:#e0e7ff}
+.fs-next s{display:block;margin-top:3px;font-size:13px;font-weight:500;line-height:1.5;
+  color:#c7d2fe;text-decoration:none}
 
 /* 지난 호 */
 .ar-row{
@@ -410,7 +414,7 @@ a.lrow .chev{color:#64748b}
     <!-- ========== 뉴스 ========== -->
     <section class="pane" id="pane-news" role="tabpanel" aria-label="뉴스">
       <div class="sec-h" style="margin-top:0">
-        <h2 style="font-size:16px">오늘의 핵심</h2><span class="hint" id="hlAt"></span>
+        <h2 style="font-size:16px">주요 뉴스</h2><span class="hint" id="hlAt"></span>
         <button class="linkbtn" id="arcBtn" type="button" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           지난 호
@@ -1069,11 +1073,17 @@ a.lrow .chev{color:#64748b}
     }).join("");
   }
   var UFC_DIVS = [
-    { k: "p4p", label: "P4P" }, { k: "헤비", label: "헤비" }, { k: "라헤", label: "라헤" },
-    { k: "미들", label: "미들" }, { k: "웰터", label: "웰터" }, { k: "라이트", label: "라이트" },
-    { k: "페더", label: "페더" }, { k: "밴텀", label: "밴텀" }, { k: "플라이", label: "플라이" },
-    { k: "★", label: "관심" }
+    { k: "p4p", label: "P4P" }, { k: "헤비", label: "HW" }, { k: "라헤", label: "LHW" },
+    { k: "미들", label: "MW" }, { k: "웰터", label: "WW" }, { k: "라이트", label: "LW" },
+    { k: "페더", label: "FW" }, { k: "밴텀", label: "BW" }, { k: "플라이", label: "FLW" },
+    { k: "★", label: "★ 관심" }
   ];
+  var DIV_ABBR = { "헤비": "HW", "라헤": "LHW", "미들": "MW", "웰터": "WW",
+    "라이트": "LW", "페더": "FW", "밴텀": "BW", "플라이": "FLW" };
+  function divAbbr(d){
+    var s2 = String(d || "");
+    return DIV_ABBR[s2] || s2;
+  }
   var UFC_ORDER = ["헤비", "라헤", "미들", "웰터", "라이트", "페더", "밴텀", "플라이"];
   var ufcPick = "";
   try { ufcPick = localStorage.getItem("hq_ufc_div") || ""; } catch (e){ ufcPick = ""; }
@@ -1117,7 +1127,7 @@ a.lrow .chev{color:#64748b}
         .sort(function(a, b){ return (+a.p4p) - (+b.p4p); })
         .forEach(function(f){
           rows.push(rkHtml({ id: f.id, pos: "#" + f.p4p, name: f.n || f.en || "", star: !!f.star,
-            meta: f.div || "", rec: f.rec || "" }));
+            meta: divAbbr(f.div), rec: f.rec || "" }));
         });
       if (!rows.length) rows.push('<div class="empty">P4P 랭킹이 없습니다.</div>');
     } else if (ufcPick === "★"){
@@ -1128,7 +1138,7 @@ a.lrow .chev{color:#64748b}
       }).forEach(function(f){
         var lab = rankLab(f);
         rows.push(rkHtml({ id: f.id, pos: lab === "C" ? "C" : lab, posCls: lab === "C" ? "c" : "",
-          name: f.n || f.en || "", star: true, meta: f.div || "", rec: f.rec || "" }));
+          name: f.n || f.en || "", star: true, meta: divAbbr(f.div), rec: f.rec || "" }));
       });
       if (!rows.length) rows.push('<div class="empty">관심선수가 등록되지 않았습니다.</div>');
     } else {
@@ -1179,6 +1189,33 @@ a.lrow .chev{color:#64748b}
     var m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
     return m ? (m[1].slice(2) + "." + m[2] + "." + m[3]) : s;
   }
+  function nextOf(f){
+    if (f.next) return String(f.next);
+    if (f.next_fight) return String(f.next_fight);
+    var u = objOf(state.ufc_next);
+    var bouts = arrOf(u.bouts);
+    for (var i = 0; i < bouts.length; i++){
+      var b = bouts[i];
+      if (!b) continue;
+      var me = (b.a === f.n) ? b.a : ((b.b === f.n) ? b.b : null);
+      if (!me) continue;
+      var opp = (me === b.a) ? b.b : b.a;
+      var head = [u.date, u.event].filter(Boolean).join(" ");
+      return head + (opp ? " · vs " + opp : "");
+    }
+    return "";
+  }
+  function nextCard(txt){
+    var parts = String(txt).split(" · ");
+    var head = parts.shift() || txt;
+    var rest = parts.join(" · ");
+    return '<div class="fs-next">' +
+      '<span class="fs-next-k">차기 예정 경기</span>' +
+      '<b>' + esc(head) + '</b>' +
+      (rest ? '<s>' + esc(rest) + '</s>' : '') +
+    '</div>';
+  }
+
   function openFighter(id){
     var list = fighters(), f = null;
     for (var i = 0; i < list.length; i++){ if (list[i].id === id){ f = list[i]; break; } }
@@ -1187,7 +1224,7 @@ a.lrow .chev{color:#64748b}
     $("fsEn").textContent = [f.en, f.nick ? "“" + f.nick + "”" : ""].filter(Boolean).join("  ");
 
     var lab = rankLab(f);
-    var tags = '<span class="badge blue">' + esc(f.div || "") + " " +
+    var tags = '<span class="badge blue">' + esc(divAbbr(f.div)) + " " +
       (lab === "C" ? "챔피언" : (lab === "NR" ? "NR" : "#" + lab)) + '</span>';
     if (f.p4p) tags += '<span class="badge">P4P #' + esc(f.p4p) + '</span>';
     if (f.star) tags += '<span class="badge amber">관심선수</span>';
@@ -1198,6 +1235,7 @@ a.lrow .chev{color:#64748b}
         '<div class="fs-card"><span>총 MMA 전적</span><b>' + recKo(f) + '</b></div>' +
         '<div class="fs-card"><span>UFC 전적</span><b>' + urecKo(f) + '</b></div>' +
       '</div>' +
+      (function(){ var nx = nextOf(f); return nx ? nextCard(nx) : ""; })() +
       '<div class="sheet-h2">최근 5경기</div>';
 
     var fs = arrOf(f.fights).slice(0, 5);
@@ -1213,7 +1251,6 @@ a.lrow .chev{color:#64748b}
           '<span><em>' + esc(mLabel(x)) + '</em> · ' + esc(sub) + '</span></span></div>';
       }).join("");
     }
-    if (f.next) html += '<div class="fs-next">차기 예정 · ' + esc(f.next) + '</div>';
     html += '<div class="foot-note">출처 · ' + esc(f.src || objOf(state.ufc_fighters).src || "UFC 공식 랭킹 · 선수 전적 대조") + '</div>';
     $("fsBody").innerHTML = html;
 

@@ -6,7 +6,7 @@
 
 **두뇌 서바이벌 아케이드 — 게임 7종**
 
-[![아케이드 열기](https://img.shields.io/badge/%E2%96%B6_%EC%95%84%EC%BC%80%EC%9D%B4%EB%93%9C_%EC%97%B4%EA%B8%B0-pronongs--blip.github.io-ffc247?style=for-the-badge)](https://pronongs-blip.github.io/)
+[![아케이드 열기](https://img.shields.io/badge/%E2%96%B6_%EC%95%84%EC%BC%80%EC%9D%B4%EB%93%9C_%EC%97%B4%EA%B8%B0-pronongs--blip.github.io-ffc247?style=for-the-badge)](https://pronongs-blip.github.io/arcade.html)
 [![Games](https://img.shields.io/badge/GAMES-7_TITLES-7aa4ff?style=flat-square)](#-games--7-titles)
 [![Flags](https://img.shields.io/badge/%EA%B5%AD%EA%B8%B0-268%EC%A2%85-5ad6b2?style=flat-square)](#-%EC%9C%A0%EB%B0%B0%EC%A7%80-%EB%A7%8C%EA%B5%AD%EA%B8%B0)
 
@@ -52,8 +52,8 @@
 
 ```text
 pronongs-blip.github.io/
-├── index.html            # 미래전략실 대문 (비서실·오락실·은우방 3대 앱)
-├── office.html           # 비서실 (행동대장 HQ · 최저가 시세판·어미새 핫딜)
+├── index.html            # 빈 대문 (내용 없음)
+├── hq.html               # HQ (스케줄·뉴스·UFC·재고·시세 4탭 · PWA 푸시)
 ├── arcade.html           # 오락실 (아케이드 포털 · 게임 7종)
 ├── eunu.html             # 은우방 (소화어린이집 꽃들3반 · 알림장·식판)
 ├── wall-baduk2.html      # 벽바둑 2
@@ -63,9 +63,8 @@ pronongs-blip.github.io/
 ├── indian-poker.html     # 인디언 포커
 ├── spot-diff.html        # 틀린 그림 찾기
 ├── point-omok.html       # 포인트 오목 (3점 선택·비밀 배팅·5목)
-├── home-icon.png         # 홈 화면 아이콘 (미래전략실 대문)
+├── hq-icon.png           # 홈 화면 아이콘 (HQ)
 ├── apple-touch-icon.png  # 홈 화면 아이콘 (오락실)
-├── office-icon.png       # 홈 화면 아이콘 (비서실)
 └── eunu-icon.png         # 홈 화면 아이콘 (은우방)
 ```
 

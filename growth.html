@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="아이 수첩">
+<meta name="robots" content="noindex, nofollow">
+<title>아이 수첩 · GROWTH</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ccircle cx='32' cy='30' r='13' fill='none' stroke='%2386e0bd' stroke-width='4'/%3E%3Cpath d='M20 50c3-7 8-10 12-10s9 3 12 10' fill='none' stroke='%2386e0bd' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0f172a; --bg2:#0b1222; --panel:#162032; --panel2:#1e293b;
+  --line:rgba(148,163,184,.16); --line2:rgba(148,163,184,.09);
+  --txt:#e9effa; --dim:#9aabc4; --dim2:#7f90a8;
+  --sky:#8ab8ff; --indigo:#a8b4ff; --mint:#86e0bd; --amber:#f2c98a; --rose:#ff9e9b;
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  color:var(--txt);font-size:15px;line-height:1.5;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Pretendard",system-ui,sans-serif;
+  background:var(--bg);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;
+  min-height:100vh;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(120% 52% at 50% -10%, #17293a 0%, rgba(15,23,42,0) 62%);
+}
+.wrap{position:relative;z-index:1;width:100%;max-width:560px;margin:0 auto;
+  padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 34px)}
+button{font-family:inherit}
+
+/* ---------- 상단 바 ---------- */
+.top{
+  position:sticky;top:calc(env(safe-area-inset-top,0px) + 18px);z-index:30;
+  height:60px;display:flex;align-items:center;gap:10px;padding:0 12px;
+  border-radius:14px;border:1px solid var(--line);
+  background:rgba(22,32,50,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.mark{flex:0 0 auto;width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-size:19px;background:rgba(134,224,189,.10);border:1px solid rgba(134,224,189,.28)}
+.brand{flex:1 1 auto;min-width:0}
+.brand h1{margin:0;font-size:17px;line-height:1.2;font-weight:900;letter-spacing:-.015em;color:#fff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand p{margin:2px 0 0;font-size:12px;font-weight:800;letter-spacing:.05em;color:var(--dim2);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{flex:0 0 auto;display:flex;align-items:center;gap:6px}
+.rbtn{flex:0 0 auto;width:34px;height:34px;border-radius:10px;cursor:pointer;padding:0;
+  display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;
+  color:var(--txt);background:#243149;border:1px solid var(--line);transition:transform .18s,background .18s}
+.rbtn:active{transform:scale(.94);background:#2c3b57}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rbtn.spin #icoRef{display:inline-block;animation:spin .7s linear}
+
+/* ---------- 요약 ---------- */
+.sum{margin-top:14px;border-radius:var(--r);border:1px solid var(--line);padding:16px;
+  background:linear-gradient(180deg,#172a35,#141d2e)}
+.sum-head{display:flex;align-items:center;gap:8px}
+.who{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;gap:8px}
+.who b{font-size:20px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span{font-size:13px;font-weight:800;color:#bfe8d7;white-space:nowrap}
+.live{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;
+  border-radius:999px;font-size:12px;font-weight:900;color:#cfe8de;background:rgba(134,224,189,.10);
+  border:1px solid rgba(134,224,189,.28);white-space:nowrap}
+.live i{width:6px;height:6px;border-radius:50%;background:var(--mint);display:block}
+.live.off{color:#f5d4cf;background:rgba(255,158,155,.10);border-color:rgba(255,158,155,.30)}
+.live.off i{background:var(--rose)}
+.hero-sub{margin-top:6px;font-size:13px;font-weight:700;color:var(--dim)}
+.mini{margin-top:10px;height:32px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:800;
+  background:transparent;border:1px solid var(--line);color:#cddcf2;cursor:pointer}
+.hg-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:14px;background:var(--line2);
+  border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+.hg{background:#111c2b;padding:12px}
+.hg b{display:block;font-size:13px;font-weight:800;color:var(--dim)}
+.hg span{display:block;margin-top:4px;font-size:15px;font-weight:900;color:#e9effa;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.hg span.mint{color:#a9ecd0} .hg span.amber{color:#f7dcb4}
+
+/* ---------- 탭 ---------- */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:14px;padding:4px;
+  border-radius:14px;background:#111c2b;border:1px solid var(--line)}
+.tab{height:44px;border:0;border-radius:11px;background:transparent;color:var(--dim);font-size:15px;
+  font-weight:900;cursor:pointer;transition:background .16s,color .16s}
+.tab[aria-selected="true"]{background:#243149;color:#fff}
+
+/* ---------- 섹션/행 ---------- */
+.sec{margin-top:16px}
+.sec-h{display:flex;align-items:baseline;gap:8px;margin:0 2px 10px}
+.sec-h h2{margin:0;font-size:15px;font-weight:900;letter-spacing:-.01em}
+.sec-h .s{font-size:13px;font-weight:700;color:var(--dim2)}
+.sec-h .sp{flex:1 1 auto}
+.sec-h .r{font-size:13px;font-weight:800;color:var(--dim)}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{display:block;width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit;
+  padding:16px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);
+  transition:background .16s,border-color .16s}
+.row:active{background:#1a263c;border-color:rgba(134,224,189,.32)}
+.r1{display:flex;align-items:center;gap:10px}
+.nm{flex:1 1 auto;min-width:0;font-size:16px;font-weight:900;letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{flex:0 0 auto;font-size:12px;font-weight:900;padding:4px 9px;border-radius:999px;
+  border:1px solid var(--line);color:#c3d3ea;background:#1c2840;white-space:nowrap;font-variant-numeric:tabular-nums}
+.badge.warn{color:#f7dcb4;background:rgba(242,201,138,.12);border-color:rgba(242,201,138,.32)}
+.badge.hot{color:#ffbcb8;background:rgba(255,158,155,.12);border-color:rgba(255,158,155,.32)}
+.badge.done{color:#a9ecd0;background:rgba(134,224,189,.12);border-color:rgba(134,224,189,.30)}
+.r2{margin-top:4px;font-size:13px;font-weight:700;color:var(--dim2)}
+.r3{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:10px}
+.amt{font-size:21px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.amt.empty{font-size:15px;font-weight:800;color:var(--amber);letter-spacing:0}
+.sub{font-size:13px;font-weight:700;color:var(--dim)}
+.note{margin:12px 0 0;padding-top:11px;border-top:1px solid var(--line2);
+  font-size:13px;font-weight:600;color:#b8c7dd;line-height:1.55}
+.foot{margin:10px 2px 0;font-size:13px;font-weight:600;color:var(--dim2);line-height:1.6}
+.blank{padding:26px 18px;text-align:center;border:1px dashed rgba(148,163,184,.28);border-radius:var(--r);
+  background:rgba(22,32,50,.5)}
+.blank b{display:block;font-size:15px;font-weight:900}
+.blank span{display:block;margin-top:6px;font-size:13px;font-weight:600;color:var(--dim);line-height:1.6}
+
+/* 성장 최신 카드 */
+.latest{border-radius:var(--r);border:1px solid rgba(134,224,189,.24);background:rgba(134,224,189,.06);padding:16px}
+.latest .d{font-size:13px;font-weight:800;color:#bfe8d7}
+.latest .g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.latest .g b{display:block;font-size:13px;font-weight:800;color:var(--dim)}
+.latest .g strong{display:block;margin-top:4px;font-size:26px;font-weight:900;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums}
+.latest .g small{font-size:14px;font-weight:800;color:var(--dim);margin-left:2px}
+.delta{font-size:13px;font-weight:900}
+
+/* 접종 체크리스트 */
+.vgroup{margin-top:16px}
+.vgroup:first-child{margin-top:0}
+.vgh{display:flex;align-items:center;gap:8px;margin:0 2px 8px;font-size:13px;font-weight:900;color:#bfe8d7}
+.vgh span{font-weight:700;color:var(--dim2)}
+.vrow{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:var(--panel);
+  border:1px solid var(--line)}
+.vrow + .vrow{margin-top:8px}
+.chk{flex:0 0 auto;width:30px;height:30px;border-radius:9px;border:1.5px solid #465873;background:#0d1726;
+  color:transparent;font-size:15px;font-weight:900;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.chk[aria-pressed="true"]{background:rgba(134,224,189,.16);border-color:rgba(134,224,189,.6);color:#a9ecd0}
+.vm{flex:1 1 auto;min-width:0;cursor:pointer;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit}
+.vm b{display:block;font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vm span{display:block;margin-top:2px;font-size:13px;font-weight:600;color:var(--dim2)}
+.goalbar{height:8px;margin-top:10px;border-radius:999px;background:#0d1626;border:1px solid var(--line2);overflow:hidden}
+.goalbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#5fc9a3,#86e0bd)}
+
+/* ---------- 버튼 ---------- */
+.btn{width:100%;height:52px;border-radius:14px;font-size:16px;font-weight:900;cursor:pointer;
+  border:1px solid transparent;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn.pri{background:linear-gradient(180deg,#86e0bd,#66c9a4);color:#08251b}
+.btn.pri:active{filter:brightness(.95)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--txt)}
+.btn.danger{background:rgba(255,158,155,.10);border-color:rgba(255,158,155,.34);color:#ffb6b2}
+.btn.danger.armed{background:rgba(255,158,155,.22);border-color:rgba(255,158,155,.6);color:#fff}
+.addbtn{margin-top:12px}
+
+/* ---------- 모달 ---------- */
+.sheet{position:fixed;inset:0;z-index:80;display:none}
+.sheet.open{display:block}
+.sheet-bd{position:absolute;inset:0;background:rgba(4,8,16,.68)}
+.sheet-card{position:absolute;left:0;right:0;bottom:0;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:#101a2c;border-top:1px solid var(--line);border-radius:22px 22px 0 0;
+  padding:8px 16px calc(env(safe-area-inset-bottom,0px) + 22px);
+  transform:translateY(100%);transition:transform .24s ease}
+.sheet.open .sheet-card{transform:translateY(0)}
+.grab{width:40px;height:4px;border-radius:999px;background:#33415c;margin:6px auto 12px}
+.sheet-h{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.sheet-h h2{margin:0;font-size:18px;font-weight:900;letter-spacing:-.02em;flex:1 1 auto;min-width:0}
+.x{flex:0 0 auto;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#1b2740;
+  color:var(--dim);font-size:15px;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.field{margin-top:14px}
+.field label{display:block;font-size:13px;font-weight:800;color:var(--dim);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border-radius:12px;background:#0c1526;border:1px solid var(--line);
+  color:var(--txt);font-family:inherit;font-size:16px;height:48px;padding:0 13px;
+  -webkit-appearance:none;appearance:none}
+.field textarea{height:96px;padding:12px 13px;line-height:1.5;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#5d6d86}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:rgba(134,224,189,.6);background:#0e1a2e}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{margin:8px 0 0;font-size:13px;font-weight:600;color:var(--dim2);line-height:1.55}
+.sheet-actions{display:flex;flex-direction:column;gap:8px;margin-top:20px}
+.formerr{margin:12px 0 0;font-size:13px;font-weight:800;color:#ffb6b2}
+.toggle{display:flex;align-items:center;gap:10px;margin-top:14px;padding:14px;border-radius:12px;
+  background:#0c1526;border:1px solid var(--line)}
+.toggle span{flex:1 1 auto;font-size:15px;font-weight:800}
+.switch{flex:0 0 auto;width:52px;height:30px;border-radius:999px;background:#2a3a55;border:1px solid var(--line);
+  position:relative;cursor:pointer;transition:background .18s}
+.switch i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#8fa2bd;
+  transition:transform .18s,background .18s}
+.switch[aria-pressed="true"]{background:rgba(134,224,189,.30);border-color:rgba(134,224,189,.5)}
+.switch[aria-pressed="true"] i{transform:translateX(22px);background:#a9ecd0}
+
+/* ---------- 토스트 ---------- */
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);transform:translate(-50%,12px);
+  z-index:95;max-width:calc(100% - 40px);padding:11px 16px;border-radius:999px;
+  background:#1d2942;border:1px solid var(--line);color:#e9effa;font-size:14px;font-weight:800;
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- PIN ---------- */
+body.locked .wrap{display:none}
+body:not(.locked) .lock{display:none}
+.lock{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;
+  padding:calc(env(safe-area-inset-top,0px) + 20px) 22px calc(env(safe-area-inset-bottom,0px) + 20px);
+  background:radial-gradient(120% 58% at 50% -4%, #16303a 0%, rgba(10,15,30,0) 62%), #080c17}
+.lockcard{width:100%;max-width:330px;text-align:center}
+.lockbadge{width:62px;height:62px;margin:0 auto 13px;border-radius:19px;display:flex;align-items:center;justify-content:center;
+  font-size:27px;background:rgba(134,224,189,.10);border:1px solid rgba(134,224,189,.32)}
+.lockcard h1{margin:0;font-size:21px;font-weight:900;letter-spacing:-.02em}
+.lockcard .sub{margin:5px 0 0;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--dim)}
+.dots{display:flex;justify-content:center;gap:13px;margin:22px 0 4px}
+.dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid #47566f;display:block;
+  transition:background .14s,transform .14s,border-color .14s}
+.dots i.on{background:var(--mint);border-color:var(--mint);transform:scale(1.1)}
+.lerr{min-height:19px;margin:8px 0 0;font-size:13px;font-weight:800;color:#ff9f9b}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:8px}
+.key{height:54px;border-radius:14px;font-size:19px;font-weight:900;color:#eaf1ff;cursor:pointer;
+  background:linear-gradient(180deg,#1a2438,#141d2f);border:1px solid var(--line);padding:0;
+  font-variant-numeric:tabular-nums;transition:transform .12s,background .15s}
+.key:active{transform:scale(.96);background:#22304a}
+.key.fn{font-size:14px;color:#a9b8d0;background:transparent;border-color:transparent}
+.key.fn:active{background:rgba(255,255,255,.06)}
+.shake{animation:shake .34s}
+@keyframes shake{10%,90%{transform:translateX(-2px)}30%,70%{transform:translateX(4px)}50%{transform:translateX(-6px)}}
+.lockhint{margin-top:15px;font-size:13px;font-weight:700;color:#6b7c95;line-height:1.7}
+
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body class="locked">
+
+<div class="lock" id="lock">
+  <div class="lockcard" id="lockCard">
+    <div class="lockbadge" aria-hidden="true">🔒</div>
+    <h1>아이 수첩 · 접근 인증</h1>
+    <p class="sub">GROWTH · PRIVATE</p>
+    <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p class="lerr" id="lockErr" role="alert"></p>
+    <div class="pad" id="pad">
+      <button class="key" type="button" data-k="1">1</button>
+      <button class="key" type="button" data-k="2">2</button>
+      <button class="key" type="button" data-k="3">3</button>
+      <button class="key" type="button" data-k="4">4</button>
+      <button class="key" type="button" data-k="5">5</button>
+      <button class="key" type="button" data-k="6">6</button>
+      <button class="key" type="button" data-k="7">7</button>
+      <button class="key" type="button" data-k="8">8</button>
+      <button class="key" type="button" data-k="9">9</button>
+      <button class="key fn" type="button" data-k="clear">비우기</button>
+      <button class="key" type="button" data-k="0">0</button>
+      <button class="key fn" type="button" data-k="del">⌫</button>
+    </div>
+    <p class="lockhint">4자리 PIN · 인증 후 이 기기에서는 자동 통과<br>가족 전용 · 외부 공유 금지</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="mark" aria-hidden="true">👶</div>
+    <div class="brand">
+      <h1>아이 수첩</h1>
+      <p>GROWTH · 진료·성장·접종</p>
+    </div>
+    <div class="tools">
+      <button class="rbtn" id="btnLock" type="button" aria-label="잠금" title="잠금">🔒</button>
+      <button class="rbtn" id="btnRefresh" type="button" aria-label="새로고침" title="새로고침"><span id="icoRef">↻</span></button>
+    </div>
+  </header>
+
+  <section class="sum" aria-label="아이 요약">
+    <div class="sum-head">
+      <div class="who"><b id="whoName">아이</b><span id="whoAge"></span></div>
+      <span class="live" id="live"><i></i><span id="liveTxt">연결 중</span></span>
+    </div>
+    <p class="hero-sub" id="whoBirth">생일을 설정하면 개월수가 자동으로 계산됩니다.</p>
+    <button class="mini" id="btnProfile" type="button">아이 정보 수정</button>
+    <div class="hg-wrap">
+      <div class="hg"><b>최근 진료</b><span id="hgVisit">-</span></div>
+      <div class="hg"><b>최근 키·몸무게</b><span id="hgGrow">-</span></div>
+      <div class="hg"><b>접종 완료</b><span id="hgVac" class="mint">-</span></div>
+      <div class="hg"><b>다음 접종</b><span id="hgNext" class="amber">-</span></div>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="구분">
+    <button class="tab" role="tab" id="tabVisit" data-tab="visit" aria-selected="true" type="button">진료·약</button>
+    <button class="tab" role="tab" id="tabGrow" data-tab="grow" aria-selected="false" type="button">성장</button>
+    <button class="tab" role="tab" id="tabVac" data-tab="vac" aria-selected="false" type="button">접종</button>
+  </div>
+
+  <div id="paneVisit" class="pane">
+    <section class="sec">
+      <div class="sec-h"><h2>진료 기록</h2><span class="s" id="visitSum"></span><span class="sp"></span></div>
+      <div class="list" id="visitList"></div>
+      <button class="btn pri addbtn" id="btnAddVisit" type="button">+ 진료 기록</button>
+      <p class="foot">같은 날 외래+약국 합산 1만원 초과면 실손 청구 대상입니다(병원 1만원 · 종합병원 2만원 공제). 실제 보상은 가입한 실손 약관을 따릅니다.</p>
+    </section>
+  </div>
+
+  <div id="paneGrow" class="pane" hidden>
+    <section class="sec">
+      <div id="growLatest"></div>
+      <div class="sec-h" style="margin-top:18px"><h2>성장 기록</h2><span class="s" id="growSum"></span><span class="sp"></span></div>
+      <div class="list" id="growList"></div>
+      <button class="btn pri addbtn" id="btnAddGrow" type="button">+ 성장 기록</button>
+    </section>
+  </div>
+
+  <div id="paneVac" class="pane" hidden>
+    <section class="sec">
+      <div class="sec-h"><h2>국가예방접종 체크</h2><span class="s" id="vacSum"></span><span class="sp"></span></div>
+      <div class="goalbar"><i id="vacBar" style="width:0%"></i></div>
+      <div id="vacList"></div>
+      <p class="foot">질병관리청 표준예방접종일정표(2026) 기준 주요 일정입니다. 접종 시기·백신 종류는 의료기관과 확인하세요. 항목을 누르면 접종일과 메모를 기록할 수 있습니다.</p>
+    </section>
+  </div>
+
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-bd" data-close="1"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="grab"></div>
+    <div class="sheet-h">
+      <h2 id="sheetTitle">기록 추가</h2>
+      <button class="x" id="sheetX" type="button" aria-label="닫기">✕</button>
+    </div>
+    <form id="form" autocomplete="off" novalidate>
+
+      <!-- 아이 정보 -->
+      <div id="secProfile" hidden>
+        <div class="field">
+          <label for="pName">표시 이름</label>
+          <input id="pName" type="text" maxlength="20" placeholder="예: 은우">
+        </div>
+        <div class="field">
+          <label for="pBirth">생일</label>
+          <input id="pBirth" type="date">
+        </div>
+        <p class="hint">생일은 개월수와 접종 일정 계산에만 쓰입니다. 이 화면과 DB에만 저장됩니다.</p>
+      </div>
+
+      <!-- 진료 -->
+      <div id="secVisit" hidden>
+        <div class="field">
+          <label for="vDate">진료일</label>
+          <input id="vDate" type="date">
+        </div>
+        <div class="field">
+          <label for="vSymptom">증상 · 진단</label>
+          <input id="vSymptom" type="text" maxlength="60" placeholder="예: 감기 · 콧물, 미열">
+        </div>
+        <div class="field">
+          <label for="vPlace">병원 · 의원 (선택)</label>
+          <input id="vPlace" type="text" maxlength="40" placeholder="예: 소아과">
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="vHfee">진료비 (원)</label>
+            <input id="vHfee" type="text" inputmode="numeric" placeholder="0">
+          </div>
+          <div class="field">
+            <label for="vPfee">약국비 (원)</label>
+            <input id="vPfee" type="text" inputmode="numeric" placeholder="0">
+          </div>
+        </div>
+        <div class="field">
+          <label for="vMeds">처방약</label>
+          <input id="vMeds" type="text" maxlength="80" placeholder="예: 해열시럽 3일분">
+        </div>
+        <div class="field">
+          <label for="vMemo">메모</label>
+          <textarea id="vMemo" maxlength="200" placeholder="다음 진료 때 볼 내용"></textarea>
+        </div>
+      </div>
+
+      <!-- 성장 -->
+      <div id="secGrow" hidden>
+        <div class="field">
+          <label for="gDate">측정일</label>
+          <input id="gDate" type="date">
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="gHeight">키 (cm)</label>
+            <input id="gHeight" type="text" inputmode="decimal" placeholder="0">
+          </div>
+          <div class="field">
+            <label for="gWeight">몸무게 (kg)</label>
+            <input id="gWeight" type="text" inputmode="decimal" placeholder="0">
+          </div>
+        </div>
+        <div class="field">
+          <label for="gMemo">메모</label>
+          <textarea id="gMemo" maxlength="200" placeholder="예: 어린이집 신체검사"></textarea>
+        </div>
+      </div>
+
+      <!-- 접종 -->
+      <div id="secVac" hidden>
+        <div class="toggle">
+          <span id="vName">접종 완료</span>
+          <button class="switch" id="vDone" type="button" aria-pressed="false" aria-label="접종 완료"><i></i></button>
+        </div>
+        <div class="field">
+          <label for="vdDate">접종일</label>
+          <input id="vdDate" type="date">
+        </div>
+        <div class="field">
+          <label for="vdMemo">메모</label>
+          <textarea id="vdMemo" maxlength="200" placeholder="접종 기관, 백신 종류 등"></textarea>
+        </div>
+      </div>
+
+      <p class="formerr" id="formErr" hidden></p>
+      <div class="sheet-actions">
+        <button class="btn pri" type="submit">저장</button>
+        <button class="btn danger" id="btnDel" type="button" hidden>삭제</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Firebase ---------- */
+  var FB_ROOT = "https://seonongs-hq-default-rtdb.firebaseio.com";
+  var NODE = "eunu_health";
+  var PIN_HASH = "b278d52bfa3225e70001ea4bd9a9070f933b42a5f8153c17890320372210d4aa";
+  var VAULT_SALT = "eunu-seonongs-v1:";
+  var AUTH_KEY = "life_auth_v1";
+  var KEY_STORE = "life_key_v1";
+  var DATA_KEY = "life_growth_v1";
+  var QKEY = "life_growth_q_v1";
+
+  var st = { profile: {}, visits: {}, growth: {}, vaccines: {} };
+  var base = "", es = null, live = false, unlocked = false;
+  var mode = "visit";     /* 열린 모달 종류 */
+  var editing = null;
+  var delTimer = null;
+  var vacDone = false;
+  var tab = "visit";
+
+  /* 질병관리청 표준예방접종일정표(2026) 주요 일정 */
+  var SCHEDULE = [
+    { id: "hib4",  group: "12개월", name: "Hib 4차",     months: 12 },
+    { id: "pcv4",  group: "12개월", name: "폐렴구균 4차", months: 12 },
+    { id: "mmr1",  group: "12개월", name: "MMR 1차",     months: 12 },
+    { id: "var1",  group: "12개월", name: "수두 1차",     months: 12 },
+    { id: "hepa1", group: "12개월", name: "A형간염 1차",  months: 12 },
+    { id: "je1",   group: "12개월", name: "일본뇌염 1차", months: 12 },
+    { id: "dtap4", group: "15개월", name: "DTaP 4차",    months: 15 },
+    { id: "hepa2", group: "18개월", name: "A형간염 2차",  months: 18 },
+    { id: "je3",   group: "24개월", name: "일본뇌염 추가", months: 24 }
+  ];
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function isObj(v){ return !!v && typeof v === "object" && !Array.isArray(v); }
+  function num(v){
+    if (v === null || v === undefined || v === "") return null;
+    var n = Number(String(v).replace(/[,\s₩$]/g, ""));
+    return isFinite(n) ? n : null;
+  }
+  function fmtInt(n){
+    var s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (n < 0 ? "-" : "") + s;
+  }
+  function money(n){
+    if (n === null || n === undefined || n === "") return "—";
+    return "₩" + fmtInt(+n);
+  }
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function dateStr(d){ return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate()); }
+  function todayKST(){ return dateStr(new Date(Date.now() + 9 * 3600 * 1000)); }
+  function parseDate(s){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ""));
+    if (!m) return null;
+    var t = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    var d = new Date(t);
+    if (d.getUTCFullYear() !== +m[1] || d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) return null;
+    return d;
+  }
+  function addMonths(d, n){
+    var day = d.getUTCDate();
+    var base = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, 1));
+    var last = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth() + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), Math.min(day, last)));
+  }
+  function uid(p){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function(){ t.classList.remove("on"); }, 2200);
+  }
+  function setPath(obj, segs, val){
+    var root = isObj(obj) ? obj : {}, cur = root, i;
+    for (i = 0; i < segs.length - 1; i++){
+      if (!isObj(cur[segs[i]])) cur[segs[i]] = {};
+      cur = cur[segs[i]];
+    }
+    cur[segs[segs.length - 1]] = val;
+    return root;
+  }
+  function birth(){ var d = parseDate(st.profile && st.profile.birth); return d; }
+  function ageText(){
+    var b = birth();
+    if (!b) return "";
+    var now = parseDate(todayKST());
+    var months = (now.getUTCFullYear() - b.getUTCFullYear()) * 12 + (now.getUTCMonth() - b.getUTCMonth());
+    if (now.getUTCDate() < b.getUTCDate()) months--;
+    if (months < 0) months = 0;
+    var anchor = addMonths(b, months);
+    var days = Math.round((now - anchor) / 86400000);
+    var label = months >= 24 ? (Math.floor(months / 12) + "살 " + (months % 12) + "개월") : (months + "개월");
+    return label + " " + days + "일";
+  }
+  function dayCount(){
+    var b = birth();
+    if (!b) return "";
+    var now = parseDate(todayKST());
+    return "D+" + Math.round((now - b) / 86400000);
+  }
+
+  /* ---------- 접근 인증 ---------- */
+  function sha256(s){
+    if (!(window.crypto && window.crypto.subtle)) return Promise.reject(new Error("no crypto"));
+    var buf = new TextEncoder().encode(s);
+    return crypto.subtle.digest("SHA-256", buf).then(function(h){
+      return Array.prototype.map.call(new Uint8Array(h), function(b){
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    });
+  }
+  function deriveKey(p){
+    return sha256(VAULT_SALT + p).then(function(h){ return "v_" + h.slice(0, 24); });
+  }
+  var pin = "";
+  function paintDots(){
+    var ds = $("dots").children;
+    for (var i = 0; i < ds.length; i++) ds[i].classList.toggle("on", i < pin.length);
+  }
+  function lockErr(msg){
+    $("lockErr").textContent = msg || "";
+    if (msg){
+      var c = $("lockCard");
+      c.classList.remove("shake");
+      void c.offsetWidth;
+      c.classList.add("shake");
+      setTimeout(function(){ c.classList.remove("shake"); }, 380);
+    }
+  }
+  function typeKey(k){
+    if (k === "del"){ pin = pin.slice(0, -1); paintDots(); return; }
+    if (k === "clear"){ pin = ""; paintDots(); lockErr(""); return; }
+    if (!/^[0-9]$/.test(k) || pin.length >= 4) return;
+    pin += k; paintDots(); lockErr("");
+    if (pin.length === 4){
+      var entered = pin;
+      sha256(entered).then(function(hex){
+        if (hex !== PIN_HASH) return null;
+        return deriveKey(entered);
+      }).then(function(key){
+        if (key) unlock(true, key);
+        else { pin = ""; paintDots(); lockErr("PIN이 맞지 않습니다"); }
+      }).catch(function(){ pin = ""; paintDots(); lockErr("이 환경에서는 인증을 쓸 수 없습니다"); });
+    }
+  }
+  function unlock(remember, key){
+    unlocked = true;
+    base = FB_ROOT + "/" + NODE + "/" + key;
+    document.body.classList.remove("locked");
+    pin = ""; paintDots(); lockErr("");
+    if (remember){
+      try{ localStorage.setItem(AUTH_KEY, PIN_HASH); localStorage.setItem(KEY_STORE, key); }catch(e){}
+    }
+    start();
+  }
+
+  /* ---------- 로컬 · 큐 ---------- */
+  function saveLocal(){ try{ localStorage.setItem(DATA_KEY, JSON.stringify(st)); }catch(e){} }
+  function loadLocal(){
+    try{
+      var j = JSON.parse(localStorage.getItem(DATA_KEY) || "null");
+      if (isObj(j)) st = j;
+    }catch(e){}
+    ["profile","visits","growth","vaccines"].forEach(function(k){ if (!isObj(st[k])) st[k] = {}; });
+  }
+  function qLoad(){ try{ var q = JSON.parse(localStorage.getItem(QKEY) || "[]"); return Array.isArray(q) ? q : []; }catch(e){ return []; } }
+  function qSave(q){ try{ localStorage.setItem(QKEY, JSON.stringify(q)); }catch(e){} }
+  function qAdd(op){ var q = qLoad(); q.push(op); qSave(q); }
+  function stripId(o){
+    var r = {}, k;
+    for (k in o) if (k !== "id") r[k] = o[k];
+    return r;
+  }
+  function send(op){
+    if (!base) return Promise.resolve();
+    var url = base + op.path + ".json";
+    if (op.op === "del") return fetch(url, { method: "DELETE" }).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); });
+    return fetch(url, {
+      method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(stripId(op.body))
+    }).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); });
+  }
+  function flushQ(){
+    var q = qLoad();
+    if (!q.length) return;
+    qSave([]);
+    q.forEach(function(op){ send(op).catch(function(){ qAdd(op); }); });
+  }
+
+  /* ---------- 동기화 ---------- */
+  function setLive(ok, label){
+    live = !!ok;
+    $("live").classList.toggle("off", !ok);
+    $("liveTxt").textContent = label || (ok ? "실시간 연결" : "오프라인 저장");
+  }
+  function load(){
+    if (!base) return;
+    flushQ();
+    fetch(base + ".json?ts=" + Date.now(), { cache: "no-store" }).then(function(r){
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function(j){
+      st = isObj(j) ? j : {};
+      ["profile","visits","growth","vaccines"].forEach(function(k){ if (!isObj(st[k])) st[k] = {}; });
+      saveLocal();
+      setLive(true);
+      renderAll();
+      subscribe();
+    }).catch(function(){
+      setLive(false);
+      renderAll();
+    });
+  }
+  function subscribe(){
+    if (!window.EventSource || !base) return;
+    if (es){ try{ es.close(); }catch(e){} es = null; }
+    try { es = new EventSource(base + ".json"); } catch (e){ es = null; return; }
+    function handle(){
+      return function(ev){
+        var msg;
+        try { msg = JSON.parse(ev.data); } catch (e){ return; }
+        if (!isObj(msg)) return;
+        var p = String(msg.path == null ? "/" : msg.path).replace(/^\/+/, "");
+        var segs = p ? p.split("/") : [];
+        if (!segs.length) st = isObj(msg.data) ? msg.data : {};
+        else st = setPath(st, segs, msg.data);
+        ["profile","visits","growth","vaccines"].forEach(function(k){ if (!isObj(st[k])) st[k] = {}; });
+        saveLocal();
+        setLive(true);
+        renderAll();
+      };
+    }
+    es.addEventListener("put", handle());
+    es.addEventListener("patch", handle());
+    es.addEventListener("error", function(){
+      setLive(false);
+      try{ es.close(); }catch(e){}
+      es = null;
+      setTimeout(function(){ if (unlocked) load(); }, 6000);
+    });
+  }
+
+  /* ---------- 데이터 헬퍼 ---------- */
+  function rows(key){
+    return Object.keys(st[key]).map(function(k){
+      var v = st[key][k];
+      if (!isObj(v)) return null;
+      v.id = k;
+      return v;
+    }).filter(Boolean);
+  }
+  function visitTotal(v){ return (num(v.hospitalFee) || 0) + (num(v.pharmacyFee) || 0); }
+  function vacRec(id){ var v = st.vaccines[id]; return isObj(v) ? v : {}; }
+
+  /* ---------- 렌더 ---------- */
+  function renderAll(){
+    renderHero();
+    renderVisits();
+    renderGrowth();
+    renderVaccines();
+  }
+
+  function renderHero(){
+    var name = (st.profile && st.profile.name) ? st.profile.name : "아이";
+    $("whoName").textContent = name;
+    $("whoAge").textContent = ageText();
+    var b = st.profile && st.profile.birth;
+    $("whoBirth").textContent = b ? (b + "생 · " + dayCount()) : "생일을 설정하면 개월수가 자동으로 계산됩니다.";
+
+    var vs = rows("visits").sort(function(a, b2){ return String(b2.date || "").localeCompare(String(a.date || "")); });
+    if (vs.length){
+      var v0 = vs[0];
+      $("hgVisit").textContent = (v0.date || "").slice(5).replace("-", "/") + " " + (v0.symptom || "진료");
+    }else{
+      $("hgVisit").textContent = "기록 없음";
+    }
+    var gs = rows("growth").sort(function(a, b2){ return String(b2.date || "").localeCompare(String(a.date || "")); });
+    if (gs.length){
+      var g0 = gs[0];
+      var parts = [];
+      if (num(g0.height) !== null) parts.push(fmtInt(num(g0.height) * 10) / 10 + "cm");
+      if (num(g0.weight) !== null) parts.push((Math.round(num(g0.weight) * 10) / 10) + "kg");
+      $("hgGrow").textContent = parts.join(" · ") || "기록 없음";
+    }else{
+      $("hgGrow").textContent = "기록 없음";
+    }
+    var done = SCHEDULE.filter(function(s){ return vacRec(s.id).done === true; }).length;
+    $("hgVac").textContent = done + " / " + SCHEDULE.length;
+    var nxt = nextVaccine();
+    $("hgNext").textContent = nxt ? (nxt.name + " · " + nxt.label) : "모두 완료";
+  }
+
+  function renderVisits(){
+    var arr = rows("visits").sort(function(a, b){
+      return String(b.date || "").localeCompare(String(a.date || ""));
+    });
+    var total = 0;
+    arr.forEach(function(v){ total += visitTotal(v); });
+    var y = todayKST().slice(0, 4);
+    var yearN = arr.filter(function(v){ return String(v.date || "").slice(0, 4) === y; }).length;
+    $("visitSum").textContent = arr.length ? (yearN + "회(올해) · 합계 " + money(total)) : "";
+    if (!arr.length){
+      $("visitList").innerHTML = '<div class="blank"><b>진료 기록이 없습니다</b>' +
+        '<span>증상·진료비·약국비를 남기면 같은 날 합산으로 실손 청구 기준을 표시합니다.</span></div>';
+      return;
+    }
+    $("visitList").innerHTML = arr.map(function(v){
+      var h = num(v.hospitalFee), p = num(v.pharmacyFee);
+      var t = visitTotal(v);
+      var badge;
+      if (t > 10000) badge = '<span class="badge done">실손 청구 대상</span>';
+      else if (t === 10000) badge = '<span class="badge warn">1만원 · 실익 없음</span>';
+      else if (t > 0) badge = '<span class="badge">1만원 미만</span>';
+      else badge = '<span class="badge">금액 미입력</span>';
+      var parts = [];
+      if (h !== null) parts.push("진료 " + money(h));
+      if (p !== null) parts.push("약국 " + money(p));
+      var meds = [v.meds, v.memo].filter(Boolean).join(" · ");
+      return '<div class="row" role="button" tabindex="0" data-id="' + esc(v.id) + '">' +
+        '<div class="r1"><span class="nm">' + esc(v.symptom || "진료") + "</span>" + badge + "</div>" +
+        '<div class="r2">' + esc(v.date || "날짜 없음") + (v.place ? " · " + esc(v.place) : "") + "</div>" +
+        '<div class="r3"><span class="amt">' + money(t) + '</span><span class="sub">' + esc(parts.join(" + ")) + "</span></div>" +
+        (meds ? '<p class="note">' + esc(meds) + "</p>" : "") +
+        "</div>";
+    }).join("");
+  }
+
+  function renderGrowth(){
+    var arr = rows("growth").sort(function(a, b){
+      return String(b.date || "").localeCompare(String(a.date || ""));
+    });
+    $("growSum").textContent = arr.length ? arr.length + "회" : "";
+    if (!arr.length){
+      $("growLatest").innerHTML = "";
+      $("growList").innerHTML = '<div class="blank"><b>성장 기록이 없습니다</b>' +
+        '<span>키와 몸무게를 기록하면 직전 대비 변화량을 보여 줍니다.</span></div>';
+      return;
+    }
+    var g0 = arr[0], g1 = arr[1] || null;
+    var prevRows = arr.slice(1);
+    function d(a, b, unit){
+      var na = num(a), nb = b ? num(b) : null;
+      if (na === null || nb === null) return '<span class="delta" style="color:#7f90a8">—</span>';
+      var diff = Math.round((na - nb) * 10) / 10;
+      var sign = diff > 0 ? "+" : "";
+      return '<span class="delta" style="color:' + (diff > 0 ? "#a9ecd0" : (diff < 0 ? "#ffbcb8" : "#9aabc4")) + '">' +
+        sign + diff + unit + "</span>";
+    }
+    $("growLatest").innerHTML =
+      '<div class="latest" role="button" tabindex="0" data-id="' + esc(g0.id) + '">' +
+        '<div class="d">최근 측정 · ' + esc(g0.date || "날짜 없음") + ' · 눌러서 수정</div>' +
+        '<div class="g">' +
+          "<div><b>키</b><strong>" + (num(g0.height) !== null ? (Math.round(num(g0.height) * 10) / 10) + "<small>cm</small>" : "—") + "</strong>" + d(g0.height, g1 && g1.height, "cm") + "</div>" +
+          "<div><b>몸무게</b><strong>" + (num(g0.weight) !== null ? (Math.round(num(g0.weight) * 10) / 10) + "<small>kg</small>" : "—") + "</strong>" + d(g0.weight, g1 && g1.weight, "kg") + "</div>" +
+        "</div>" +
+        (g0.memo ? '<p class="note">' + esc(g0.memo) + "</p>" : "") +
+      "</div>";
+
+    $("growSum").textContent = prevRows.length ? "지난 기록 " + prevRows.length + "회" : "";
+    if (!prevRows.length){
+      $("growList").innerHTML = '<div class="blank"><b>이전 기록이 없습니다</b>' +
+        '<span>다음 측정부터 직전 대비 변화량이 여기에 쌓입니다.</span></div>';
+      return;
+    }
+    $("growList").innerHTML = prevRows.map(function(g, i){
+      var prev = prevRows[i + 1] || null;
+      var dl = [];
+      if (prev){
+        var dh = (num(g.height) !== null && num(prev.height) !== null) ? Math.round((num(g.height) - num(prev.height)) * 10) / 10 : null;
+        var dw = (num(g.weight) !== null && num(prev.weight) !== null) ? Math.round((num(g.weight) - num(prev.weight)) * 10) / 10 : null;
+        if (dh !== null) dl.push('<span class="badge ' + (dh >= 0 ? "done" : "hot") + '">키 ' + (dh > 0 ? "+" : "") + dh + "cm</span>");
+        if (dw !== null) dl.push('<span class="badge ' + (dw >= 0 ? "done" : "hot") + '">몸무게 ' + (dw > 0 ? "+" : "") + dw + "kg</span>");
+      }
+      var vals = [];
+      if (num(g.height) !== null) vals.push("키 " + (Math.round(num(g.height) * 10) / 10) + "cm");
+      if (num(g.weight) !== null) vals.push("몸무게 " + (Math.round(num(g.weight) * 10) / 10) + "kg");
+      return '<div class="row" role="button" tabindex="0" data-id="' + esc(g.id) + '">' +
+        '<div class="r1"><span class="nm">' + esc(g.date || "날짜 없음") + "</span>" + dl.join("") + "</div>" +
+        '<div class="r3"><span class="amt" style="font-size:17px">' + esc(vals.join(" · ") || "기록 없음") + "</span></div>" +
+        (g.memo ? '<p class="note">' + esc(g.memo) + "</p>" : "") +
+        "</div>";
+    }).join("");
+  }
+
+  function dueOf(s){
+    var b = birth();
+    if (!b) return null;
+    return addMonths(b, s.months);
+  }
+  function vacStatus(s){
+    var rec = vacRec(s.id);
+    if (rec.done === true){
+      var dt = parseDate(rec.date);
+      return { key: "done", label: "완료" };
+    }
+    var due = dueOf(s);
+    if (!due) return { key: "none", label: "생일 전" };
+    var now = parseDate(todayKST());
+    var diff = Math.round((due - now) / 86400000);
+    if (diff < 0) return { key: "over", label: (-diff) + "일 지남" };
+    if (diff === 0) return { key: "over", label: "오늘" };
+    if (diff <= 30) return { key: "soon", label: "D-" + diff };
+    return { key: "wait", label: "D-" + diff };
+  }
+  function nextVaccine(){
+    var list = [];
+    SCHEDULE.forEach(function(s){
+      var rec = vacRec(s.id);
+      if (rec.done === true) return;
+      var stt = vacStatus(s);
+      list.push({ s: s, stt: stt });
+    });
+    if (!list.length) return null;
+    list.sort(function(a, b){
+      var oa = a.stt.key === "over" ? 0 : 1, ob = b.stt.key === "over" ? 0 : 1;
+      if (oa !== ob) return oa - ob;
+      return a.s.months - b.s.months;
+    });
+    return { name: list[0].s.name, label: list[0].stt.label };
+  }
+  function renderVaccines(){
+    var done = SCHEDULE.filter(function(s){ return vacRec(s.id).done === true; }).length;
+    $("vacSum").textContent = done + " / " + SCHEDULE.length + " 완료";
+    $("vacBar").style.width = (done / SCHEDULE.length * 100).toFixed(1) + "%";
+    var groups = {};
+    SCHEDULE.forEach(function(s){
+      (groups[s.group] = groups[s.group] || []).push(s);
+    });
+    var html = "";
+    Object.keys(groups).forEach(function(g){
+      html += '<div class="vgroup"><div class="vgh">' + esc(g) + " <span>" + groups[g].length + "항목</span></div>";
+      groups[g].forEach(function(s){
+        var rec = vacRec(s.id);
+        var stt = vacStatus(s);
+        var cls = stt.key === "done" ? "done" : (stt.key === "over" ? "hot" : (stt.key === "soon" ? "warn" : ""));
+        var due = dueOf(s);
+        var line = [];
+        if (stt.key === "done" && rec.date) line.push("접종 " + rec.date);
+        else if (due) line.push("예정 " + dateStr(due));
+        if (stt.key === "done" && rec.memo) line.push(rec.memo);
+        html += '<div class="vrow" data-id="' + esc(s.id) + '">' +
+          '<button class="chk" type="button" data-chk="' + esc(s.id) + '" aria-pressed="' +
+            (rec.done === true ? "true" : "false") + '" aria-label="' + esc(s.name) + ' 완료 체크">✓</button>' +
+          '<button class="vm" type="button" data-open="' + esc(s.id) + '">' +
+            "<b>" + esc(s.name) + "</b><span>" + esc(line.join(" · ")) + "</span></button>" +
+          '<span class="badge ' + cls + '">' + esc(stt.label) + "</span>" +
+        "</div>";
+      });
+      html += "</div>";
+    });
+    $("vacList").innerHTML = html;
+  }
+
+  /* ---------- 모달 ---------- */
+  function showSection(which){
+    ["Profile", "Visit", "Grow", "Vac"].forEach(function(k){
+      $("sec" + k).hidden = k !== which;
+    });
+  }
+  function openProfile(){
+    mode = "profile";
+    editing = null;
+    $("sheetTitle").textContent = "아이 정보";
+    $("pName").value = (st.profile && st.profile.name) || "";
+    $("pBirth").value = (st.profile && st.profile.birth) || "";
+    showSection("Profile");
+    $("btnDel").hidden = true;
+    openSheet();
+  }
+  function openVisit(it){
+    mode = "visit";
+    editing = it ? it.id : null;
+    $("sheetTitle").textContent = it ? "진료 기록 수정" : "진료 기록";
+    $("vDate").value = it ? (it.date || todayKST()) : todayKST();
+    $("vSymptom").value = it ? (it.symptom || "") : "";
+    $("vPlace").value = it ? (it.place || "") : "";
+    $("vHfee").value = it && num(it.hospitalFee) !== null ? String(it.hospitalFee) : "";
+    $("vPfee").value = it && num(it.pharmacyFee) !== null ? String(it.pharmacyFee) : "";
+    $("vMeds").value = it ? (it.meds || "") : "";
+    $("vMemo").value = it ? (it.memo || "") : "";
+    showSection("Visit");
+    $("btnDel").hidden = !it;
+    resetDel();
+    openSheet();
+  }
+  function openGrow(it){
+    mode = "grow";
+    editing = it ? it.id : null;
+    $("sheetTitle").textContent = it ? "성장 기록 수정" : "성장 기록";
+    $("gDate").value = it ? (it.date || todayKST()) : todayKST();
+    $("gHeight").value = it && num(it.height) !== null ? String(it.height) : "";
+    $("gWeight").value = it && num(it.weight) !== null ? String(it.weight) : "";
+    $("gMemo").value = it ? (it.memo || "") : "";
+    showSection("Grow");
+    $("btnDel").hidden = !it;
+    resetDel();
+    openSheet();
+  }
+  function openVac(id){
+    mode = "vac";
+    editing = id;
+    var s = null;
+    SCHEDULE.forEach(function(x){ if (x.id === id) s = x; });
+    var rec = vacRec(id);
+    $("sheetTitle").textContent = "접종 · " + (s ? s.name : "");
+    $("vName").textContent = s ? (s.name + " (" + s.group + ")") : "접종 완료";
+    vacDone = rec.done === true;
+    $("vDone").setAttribute("aria-pressed", vacDone ? "true" : "false");
+    $("vdDate").value = rec.date || "";
+    $("vdMemo").value = rec.memo || "";
+    showSection("Vac");
+    $("btnDel").hidden = !(rec.done || rec.date || rec.memo);
+    resetDel();
+    openSheet();
+  }
+  function openSheet(){
+    $("formErr").hidden = true;
+    var sh = $("sheet");
+    sh.classList.add("open");
+    sh.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    setTimeout(function(){
+      try{
+        var f = sh.querySelector(".sheet-card input:not([type=hidden])");
+        if (f) f.focus({ preventScroll: true });
+      }catch(e){}
+    }, 60);
+  }
+  function closeSheet(){
+    var sh = $("sheet");
+    sh.classList.remove("open");
+    sh.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    editing = null;
+    resetDel();
+  }
+  function resetDel(){
+    var b = $("btnDel");
+    b.classList.remove("armed");
+    b.textContent = "삭제";
+    clearTimeout(delTimer);
+  }
+  function ferr(msg){
+    $("formErr").textContent = msg;
+    $("formErr").hidden = !msg;
+  }
+
+  function write(path, body, okMsg){
+    return send({ op: "put", path: path, body: body }).then(function(){
+      setLive(true);
+      if (okMsg) toast(okMsg);
+    }).catch(function(){
+      qAdd({ op: "put", path: path, body: body });
+      setLive(false);
+      toast("서버 저장 실패 · 다음 연결 때 다시 저장합니다");
+    });
+  }
+
+  function submit(ev){
+    ev.preventDefault();
+    ferr("");
+    if (mode === "profile"){
+      var nm = $("pName").value.trim();
+      var bd = $("pBirth").value;
+      if (!bd || !parseDate(bd)){ ferr("생일을 입력해 주세요."); $("pBirth").focus(); return; }
+      if (parseDate(bd) > parseDate(todayKST())){ ferr("생일이 오늘보다 늦습니다."); return; }
+      var prof = { name: nm || "아이", birth: bd, updatedAt: new Date().toISOString() };
+      st.profile = prof;
+      saveLocal(); renderAll(); closeSheet();
+      write("/profile", prof, "아이 정보를 저장했습니다");
+      return;
+    }
+    if (mode === "visit"){
+      var date = $("vDate").value;
+      if (!date || !parseDate(date)){ ferr("진료일을 확인해 주세요."); return; }
+      var symptom = $("vSymptom").value.trim();
+      if (!symptom){ ferr("증상이나 진단을 적어 주세요."); $("vSymptom").focus(); return; }
+      var id = editing || uid("v");
+      var it = {
+        date: date, symptom: symptom, place: $("vPlace").value.trim(),
+        hospitalFee: num($("vHfee").value), pharmacyFee: num($("vPfee").value),
+        meds: $("vMeds").value.trim(), memo: $("vMemo").value.trim(),
+        updatedAt: new Date().toISOString()
+      };
+      st.visits[id] = it;
+      saveLocal(); renderAll(); closeSheet();
+      write("/visits/" + encodeURIComponent(id), it, "진료 기록을 저장했습니다");
+      return;
+    }
+    if (mode === "grow"){
+      var gd = $("gDate").value;
+      if (!gd || !parseDate(gd)){ ferr("측정일을 확인해 주세요."); return; }
+      if (num($("gHeight").value) === null && num($("gWeight").value) === null){
+        ferr("키나 몸무게 중 하나는 입력해 주세요."); return;
+      }
+      var gid = editing || uid("g");
+      var g = {
+        date: gd, height: num($("gHeight").value), weight: num($("gWeight").value),
+        memo: $("gMemo").value.trim(), updatedAt: new Date().toISOString()
+      };
+      st.growth[gid] = g;
+      saveLocal(); renderAll(); closeSheet();
+      write("/growth/" + encodeURIComponent(gid), g, "성장 기록을 저장했습니다");
+      return;
+    }
+    if (mode === "vac"){
+      var vid = editing;
+      if (!vid) return;
+      var vdate = $("vdDate").value;
+      if (vacDone && !vdate) vdate = todayKST();
+      if (vdate && !parseDate(vdate)){ ferr("접종일을 확인해 주세요."); return; }
+      var rec = { done: vacDone, date: vacDone ? vdate : (vdate || ""), memo: $("vdMemo").value.trim(), updatedAt: new Date().toISOString() };
+      st.vaccines[vid] = rec;
+      saveLocal(); renderAll(); closeSheet();
+      write("/vaccines/" + encodeURIComponent(vid), rec, vacDone ? "접종 완료로 표시했습니다" : "접종 기록을 저장했습니다");
+    }
+  }
+
+  function del(){
+    if (!editing) return;
+    var kind = mode, id = editing;
+    var path = kind === "visit" ? "/visits/" : (kind === "grow" ? "/growth/" : "/vaccines/");
+    if (kind === "visit") delete st.visits[id];
+    else if (kind === "grow") delete st.growth[id];
+    else st.vaccines[id] = {};
+    saveLocal(); renderAll(); closeSheet();
+    send({ op: "del", path: path + encodeURIComponent(id) }).then(function(){
+      toast("삭제했습니다");
+    }).catch(function(){
+      qAdd({ op: "del", path: path + encodeURIComponent(id) });
+      setLive(false);
+      toast("삭제가 서버에 반영되지 않았습니다 · 다시 시도합니다");
+    });
+  }
+
+  /* ---------- 탭 ---------- */
+  function setTab(t){
+    tab = t;
+    [["visit", "paneVisit", "tabVisit"], ["grow", "paneGrow", "tabGrow"], ["vac", "paneVac", "tabVac"]].forEach(function(x){
+      var on = x[0] === t;
+      $(x[1]).hidden = !on;
+      $(x[2]).setAttribute("aria-selected", on ? "true" : "false");
+    });
+  }
+
+  /* ---------- 시작 ---------- */
+  function start(){
+    loadLocal();
+    if ((st.profile && st.profile.birth) || rows("visits").length || rows("growth").length || rows("vaccines").length){
+      setLive(false, "연결 중");
+    }
+    renderAll();
+    setTab(tab);
+    load();
+    if (!window._visBound){
+      window._visBound = true;
+      document.addEventListener("visibilitychange", function(){
+        if (document.hidden || !unlocked) return;
+        if (!es || es.readyState !== 1) load();
+      });
+      window.addEventListener("online", function(){ if (unlocked) load(); });
+    }
+  }
+
+  /* ---------- 이벤트 ---------- */
+  $("pad").addEventListener("click", function(e){
+    var b = e.target.closest(".key");
+    if (!b) return;
+    typeKey(b.getAttribute("data-k"));
+  });
+  document.addEventListener("keydown", function(e){
+    if (!unlocked){
+      if (/^[0-9]$/.test(e.key)) typeKey(e.key);
+      else if (e.key === "Backspace") typeKey("del");
+      else if (e.key === "Escape") typeKey("clear");
+      return;
+    }
+    if (e.key === "Escape" && $("sheet").classList.contains("open")) closeSheet();
+  });
+  $("btnRefresh").addEventListener("click", function(){
+    this.classList.add("spin");
+    setTimeout(function(){
+      try { location.replace(location.pathname + "?v=" + Date.now()); }
+      catch (e) { location.reload(); }
+    }, 120);
+  });
+  $("btnLock").addEventListener("click", function(){
+    try{ localStorage.removeItem(AUTH_KEY); localStorage.removeItem(KEY_STORE); }catch(e){}
+    location.reload();
+  });
+  $("growLatest").addEventListener("click", function(e){
+    var box = e.target.closest(".latest");
+    if (!box) return;
+    var it = st.growth[box.getAttribute("data-id")];
+    if (it) openGrow(isObj(it) ? it : null);
+  });
+  $("growLatest").addEventListener("keydown", function(e){
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var box = e.target.closest(".latest");
+    if (!box) return;
+    e.preventDefault();
+    var it = st.growth[box.getAttribute("data-id")];
+    if (it) openGrow(it);
+  });
+  $("btnProfile").addEventListener("click", openProfile);
+  $("btnAddVisit").addEventListener("click", function(){ openVisit(null); });
+  $("btnAddGrow").addEventListener("click", function(){ openGrow(null); });
+  document.querySelector(".tabs").addEventListener("click", function(e){
+    var b = e.target.closest(".tab");
+    if (b) setTab(b.getAttribute("data-tab"));
+  });
+
+  function listOpen(e){
+    var row = e.target.closest(".row");
+    if (!row) return;
+    var id = row.getAttribute("data-id");
+    var it = st.visits[id] || st.growth[id];
+    if (!it) return;
+    if (st.visits[id]) openVisit(isObj(it) ? it : null);
+    else openGrow(isObj(it) ? it : null);
+  }
+  $("visitList").addEventListener("click", listOpen);
+  $("growList").addEventListener("click", listOpen);
+  function listKey(e){
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var row = e.target.closest(".row");
+    if (!row) return;
+    e.preventDefault();
+    var id = row.getAttribute("data-id");
+    if (st.visits[id]) openVisit(st.visits[id]);
+    else if (st.growth[id]) openGrow(st.growth[id]);
+  }
+  $("visitList").addEventListener("keydown", listKey);
+  $("growList").addEventListener("keydown", listKey);
+
+  $("vacList").addEventListener("click", function(e){
+    var chk = e.target.closest(".chk");
+    if (chk){
+      e.preventDefault();
+      e.stopPropagation();
+      var id = chk.getAttribute("data-chk");
+      var rec = vacRec(id);
+      if (rec.done === true){
+        delete st.vaccines[id];
+        saveLocal(); renderAll();
+        send({ op: "del", path: "/vaccines/" + encodeURIComponent(id) }).then(function(){
+          toast("완료 표시를 해제했습니다");
+        }).catch(function(){
+          qAdd({ op: "del", path: "/vaccines/" + encodeURIComponent(id) });
+          setLive(false);
+          toast("해제가 서버에 반영되지 않았습니다 · 다시 시도합니다");
+        });
+        return;
+      }
+      var body = { done: true, date: rec.date || todayKST(), memo: rec.memo || "", updatedAt: new Date().toISOString() };
+      st.vaccines[id] = body;
+      saveLocal(); renderAll();
+      write("/vaccines/" + encodeURIComponent(id), body, "접종 완료로 표시했습니다");
+      return;
+    }
+    var op = e.target.closest("[data-open]");
+    if (op) openVac(op.getAttribute("data-open"));
+  });
+
+  $("sheetX").addEventListener("click", closeSheet);
+  $("sheet").addEventListener("click", function(e){
+    if (e.target.getAttribute("data-close")) closeSheet();
+  });
+  $("vDone").addEventListener("click", function(){
+    vacDone = !vacDone;
+    this.setAttribute("aria-pressed", vacDone ? "true" : "false");
+    if (vacDone && !$("vdDate").value) $("vdDate").value = todayKST();
+  });
+  $("form").addEventListener("submit", submit);
+  $("btnDel").addEventListener("click", function(){
+    if (!this.classList.contains("armed")){
+      this.classList.add("armed");
+      this.textContent = "정말 삭제할까요?";
+      var b = this;
+      delTimer = setTimeout(function(){
+        b.classList.remove("armed");
+        b.textContent = "삭제";
+      }, 3200);
+      return;
+    }
+    del();
+  });
+
+  /* ---------- 부팅 ---------- */
+  document.body.classList.add("locked");
+  var saved = null, savedKey = null;
+  try{ saved = localStorage.getItem(AUTH_KEY); savedKey = localStorage.getItem(KEY_STORE); }catch(e){}
+  if (saved === PIN_HASH && savedKey && /^v_[0-9a-f]{24}$/.test(savedKey)){
+    unlock(false, savedKey);
+  }
+})();
+</script>
+</body>
+</html>

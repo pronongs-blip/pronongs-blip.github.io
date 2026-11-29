@@ -53,7 +53,7 @@
 ```text
 pronongs-blip.github.io/
 ├── index.html            # 빈 대문 (내용 없음)
-├── hq.html               # HQ (스케줄·뉴스·UFC·재고·시세 4탭 · PWA 푸시)
+├── hq.html               # HQ (일정·뉴스·UFC·마켓 4탭 · PWA 푸시)
 ├── arcade.html           # 오락실 (아케이드 포털 · 게임 7종)
 ├── eunu.html             # 은우방 (소화어린이집 꽃들3반 · 알림장·식판)
 ├── wall-baduk2.html      # 벽바둑 2

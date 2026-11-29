@@ -153,6 +153,8 @@ body{
 .lrow:first-child{border-top:0;padding-top:0}
 .lrow:last-child{padding-bottom:0}
 .lrow:active{background:rgba(148,163,184,.07)}
+a.lrow{text-decoration:none;color:inherit}
+a.lrow .chev{color:#64748b}
 .lrow-body{flex:1 1 auto;min-width:0}
 .lrow-title{
   display:block;font-size:15.5px;font-weight:600;line-height:1.45;letter-spacing:-.01em;color:var(--txt);
@@ -417,7 +419,7 @@ body{
       <div class="card" id="hlBox"><div class="empty">헤드라인을 불러오는 중입니다.</div></div>
 
       <div class="sec">
-        <div class="sec-h"><h2>스포츠 · LoL</h2><span class="hint" id="spSrc"></span></div>
+        <div class="sec-h"><h2>스포츠</h2><span class="hint" id="spSrc"></span></div>
         <div class="card" id="spBox"><div class="empty">스포츠 헤드라인을 불러오는 중입니다.</div></div>
       </div>
     </section>
@@ -961,23 +963,16 @@ body{
       $("hlBox").innerHTML = '<div class="empty">오늘 헤드라인이 아직 등록되지 않았습니다.</div>';
       return;
     }
-    $("hlBox").innerHTML = items.map(function(x, i){
-      return '<button type="button" class="lrow" data-news="' + i + '">' +
-        '<span class="lrow-body">' +
-          '<span class="lrow-title">' + esc(x.text || "") + '</span>' +
+    $("hlBox").innerHTML = items.map(function(x){
+      var inner = '<span class="lrow-body">' +
+          '<span class="lrow-title">' + esc(x.text || x.title || "") + '</span>' +
           (x.tag ? '<span class="lrow-meta"><span class="badge">' + esc(x.tag) + '</span></span>' : '') +
-        '</span>' + CHEV + '</button>';
+        '</span>';
+      var u = safeUrl(x.url);
+      return u
+        ? '<a class="lrow" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" aria-label="원문 기사 열기">' + inner + ARROW + '</a>'
+        : '<div class="lrow">' + inner + '</div>';
     }).join("");
-  }
-  function openNews(i, list, kind){
-    var x = (list || cur.news)[i] || {};
-    var h = '<div class="sheet-tags">' + tagOf(x.tag || x.label) + '</div>' +
-      '<p class="sheet-p">' + esc(x.text || x.title || "") + '</p>' +
-      (x.sub ? '<div class="sheet-h2">요약</div><p class="sheet-p">' + esc(x.sub) + '</p>' : "");
-    if (kind === "sports") h += kv("발표", objOf(state.sports_news).at || "-");
-    else h += kv("브리핑", objOf(state.briefing_headlines).at || "-");
-    h += srcBtn(x.url, "원문 기사 열기");
-    openInfo(kind === "sports" ? "스포츠 상세" : "뉴스 상세", h);
   }
   function renderSports(){
     var sn = objOf(state.sports_news);
@@ -998,12 +993,15 @@ body{
       $("spBox").innerHTML = '<div class="empty">스포츠 헤드라인이 아직 등록되지 않았습니다.</div>';
       return;
     }
-    $("spBox").innerHTML = rows.map(function(r, i){
-      return '<button type="button" class="lrow" data-sport="' + i + '">' +
-        '<span class="lrow-body">' +
+    $("spBox").innerHTML = rows.map(function(r){
+      var inner = '<span class="lrow-body">' +
           '<span class="lrow-title">' + esc(r.text || "") + '</span>' +
           '<span class="lrow-meta"><span class="badge">' + esc(r.tag) + '</span></span>' +
-        '</span>' + CHEV + '</button>';
+        '</span>';
+      var u = safeUrl(r.url);
+      return u
+        ? '<a class="lrow" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" aria-label="원문 기사 열기">' + inner + ARROW + '</a>'
+        : '<div class="lrow">' + inner + '</div>';
     }).join("");
   }
 
@@ -1059,24 +1057,17 @@ body{
       $("ufcNewsBox").innerHTML = '<div class="empty">UFC 소식이 아직 등록되지 않았습니다.</div>';
       return;
     }
-    $("ufcNewsBox").innerHTML = items.map(function(x, i){
-      return '<button type="button" class="lrow" data-ufcnews="' + i + '">' +
-        '<span class="lrow-body">' +
+    $("ufcNewsBox").innerHTML = items.map(function(x){
+      var inner = '<span class="lrow-body">' +
           '<span class="lrow-title">' + esc(x.text || "") + '</span>' +
           (x.tag ? '<span class="lrow-meta"><span class="badge">' + esc(x.tag) + '</span></span>' : '') +
-        '</span>' + CHEV + '</button>';
+        '</span>';
+      var u = safeUrl(x.url);
+      return u
+        ? '<a class="lrow" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" aria-label="원문 기사 열기">' + inner + ARROW + '</a>'
+        : '<div class="lrow">' + inner + '</div>';
     }).join("");
   }
-  function openUfcNews(i){
-    var x = cur.ufcNews[i] || {};
-    var h = '<div class="sheet-tags">' + tagOf(x.tag) + '</div>' +
-      '<p class="sheet-p">' + esc(x.text || "") + '</p>' +
-      (x.sub ? '<div class="sheet-h2">내용</div><p class="sheet-p">' + esc(x.sub) + '</p>' : '') +
-      kv("발표", objOf(state.ufc_news).at || "-") +
-      srcBtn(x.url, "원문 기사 열기");
-    openInfo("UFC 이슈", h);
-  }
-
   var UFC_DIVS = [
     { k: "p4p", label: "P4P" }, { k: "헤비", label: "헤비" }, { k: "라헤", label: "라헤" },
     { k: "미들", label: "미들" }, { k: "웰터", label: "웰터" }, { k: "라이트", label: "라이트" },
@@ -1530,18 +1521,11 @@ body{
           return linkTag(x.url, t + '<span class="ar-go">↗</span>');
         }).join("");
       }
-      var sp = arrOf(d.sports_news);
+      var sp = arrOf(d.sports_news).concat(arrOf(d.sports_lol));
       if (sp.length){
         html += '<div class="ar-h">스포츠</div>' + sp.map(function(x){
           var t = (x.label ? '<span class="badge">' + esc(x.label) + '</span> ' : "") + esc(x.text || x.title || "") +
             (x.sub ? '<span class="ar-sub">' + esc(x.sub) + '</span>' : "");
-          return linkTag(x.url, t);
-        }).join("");
-      }
-      var lol = arrOf(d.sports_lol);
-      if (lol.length){
-        html += '<div class="ar-h">LoL · LCK</div>' + lol.map(function(x){
-          var t = esc(x.text || x.title || "") + (x.sub ? '<span class="ar-sub">' + esc(x.sub) + '</span>' : "");
           return linkTag(x.url, t);
         }).join("");
       }
@@ -1597,10 +1581,7 @@ body{
 
     delegate("perfBox", "[data-metric]", function(t){ openMetric(+t.getAttribute("data-metric")); });
     delegate("schedBox", "[data-sched]", function(t){ openSchedule(+t.getAttribute("data-sched")); });
-    delegate("hlBox", "[data-news]", function(t){ openNews(+t.getAttribute("data-news"), cur.news, "news"); });
-    delegate("spBox", "[data-sport]", function(t){ openNews(+t.getAttribute("data-sport"), cur.sports, "sports"); });
     delegate("ddBox", "[data-ufcevent]", function(){ openUfcEvent(); });
-    delegate("ufcNewsBox", "[data-ufcnews]", function(t){ openUfcNews(+t.getAttribute("data-ufcnews")); });
     delegate("ufcList", "[data-fighter]", function(t){ openFighter(t.getAttribute("data-fighter")); });
     delegate("dpBox", "[data-dp]", function(t){ openDiaper(t.getAttribute("data-dp")); });
     delegate("mktBox", "[data-grp]", function(t){ openMarket(+t.getAttribute("data-grp"), +t.getAttribute("data-item")); });

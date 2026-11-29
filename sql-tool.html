@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="SQL TOOL — MyBatis 로그 변환 · Oracle 에러 사전 · 실전 스니펫. 완전 오프라인 단일 파일.">
+<title>SQL TOOL — MyBatis · ORA · 스니펫</title>
+<style>
+:root{
+  --bg:#0f172a;
+  --surface:#162032;
+  --card:#162032;
+  --card2:#1e293b;
+  --line:rgba(148,163,184,.16);
+  --line-soft:rgba(148,163,184,.10);
+  --txt:#f8fafc;
+  --txt2:#cbd5e1;
+  --muted:#94a3b8;
+  --blue:#93c5fd;
+  --indigo:#a5b4fc;
+  --mint:#86efac;
+  --amber:#fde68a;
+  --rose:#fda4af;
+  --r:12px;
+  --mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono","D2Coding","Nanum Gothic Coding",monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{
+  color:var(--txt);background:var(--bg);font-size:15px;line-height:1.5;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",system-ui,"Malgun Gothic",sans-serif;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;
+}
+button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+
+/* ---------- 상단 ---------- */
+.top{position:sticky;top:0;z-index:30;background:rgba(15,23,42,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1240px;margin:0 auto;height:60px;display:flex;align-items:center;gap:11px;padding:0 16px}
+.mark{flex:0 0 auto;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  background:rgba(147,197,253,.12);border:1px solid rgba(147,197,253,.28);color:var(--blue);font-size:11.5px;font-weight:700;letter-spacing:-.02em}
+.brand{flex:1 1 auto;min-width:0}
+.brand h1{margin:0;font-size:17px;line-height:1.2;font-weight:650;letter-spacing:-.01em}
+.brand p{margin:2px 0 0;font-size:12.5px;line-height:1.2;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge-off{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;
+  font-size:11.5px;font-weight:600;color:var(--mint);background:rgba(134,239,172,.10);border:1px solid rgba(134,239,172,.26)}
+.badge-off i{width:6px;height:6px;border-radius:50%;background:var(--mint);display:block}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px 56px}
+/* ---------- 탭 ---------- */
+.tabbar{display:flex;gap:6px;padding:12px 0 4px;position:sticky;top:60px;z-index:20;background:linear-gradient(var(--bg) 76%,rgba(15,23,42,0))}
+.tab{appearance:none;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--txt2);
+  height:36px;padding:0 14px;border-radius:9px;font-size:13.5px;font-weight:600;transition:background .15s,color .15s,border-color .15s}
+.tab:hover{background:var(--card2)}
+.tab.on{background:rgba(147,197,253,.14);border-color:rgba(147,197,253,.34);color:var(--blue)}
+.pane{display:none;padding-top:12px}
+.pane.on{display:block}
+
+/* ---------- 카드 ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.card-h{display:flex;align-items:center;gap:10px;margin-bottom:11px;flex-wrap:wrap}
+.card-h h2{margin:0;font-size:13.5px;font-weight:650;color:var(--txt2);letter-spacing:.01em;flex:1 1 auto;min-width:0}
+.card-h .hbtns{display:flex;gap:6px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+
+textarea{width:100%;display:block;resize:vertical;background:#0d1526;border:1px solid var(--line);border-radius:10px;
+  padding:11px 12px;color:var(--txt);font-family:var(--mono);font-size:13.5px;line-height:1.62;min-height:210px;outline:none}
+textarea:focus{border-color:rgba(147,197,253,.45);box-shadow:0 0 0 3px rgba(147,197,253,.09)}
+textarea::placeholder{color:#64748b}
+input[type=text],input[type=search]{width:100%;background:#0d1526;border:1px solid var(--line);border-radius:10px;
+  padding:0 12px;height:40px;font-size:14px;outline:none}
+input[type=text]:focus,input[type=search]:focus{border-color:rgba(147,197,253,.45);box-shadow:0 0 0 3px rgba(147,197,253,.09)}
+
+.btn{appearance:none;cursor:pointer;border:1px solid var(--line);background:var(--card2);color:var(--txt);
+  height:38px;padding:0 14px;border-radius:9px;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px;
+  transition:background .15s,border-color .15s,transform .1s}
+.btn:hover{background:#26344a}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:rgba(147,197,253,.16);border-color:rgba(147,197,253,.4);color:var(--blue)}
+.btn.primary:hover{background:rgba(147,197,253,.24)}
+.btn.ghost{background:transparent}
+.btn.ghost:hover{background:rgba(148,163,184,.10)}
+.btn.sm{height:30px;padding:0 10px;font-size:12.5px;border-radius:8px}
+.btn kbd{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 4px;background:rgba(148,163,184,.08)}
+.row{display:flex;align-items:center;gap:10px;margin-top:11px;flex-wrap:wrap}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);cursor:pointer;user-select:none}
+.chk input{accent-color:#93c5fd;width:15px;height:15px}
+
+/* 결과 블록 */
+.out{display:flex;flex-direction:column;gap:10px;min-height:210px}
+.ph{color:#64748b;font-size:13px;font-family:var(--mono);padding:6px 2px}
+.res{border:1px solid var(--line-soft);border-radius:10px;background:#0d1526;overflow:hidden}
+.res-h{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line-soft);flex-wrap:wrap}
+.res-n{font-size:12px;font-weight:700;color:var(--indigo);font-variant-numeric:tabular-nums}
+.res-m{font-size:12px;color:var(--muted);font-family:var(--mono)}
+.res-h .btn{margin-left:auto}
+pre.sql{margin:0;padding:11px 12px;font-family:var(--mono);font-size:13.5px;line-height:1.66;color:#e2e8f0;
+  white-space:pre-wrap;word-break:break-word;overflow-x:auto}
+pre.sql .kw{color:#93c5fd;font-weight:600}
+pre.sql .st{color:#86efac}
+pre.sql .num{color:#fde68a}
+pre.sql .cm{color:#64748b;font-style:italic}
+.res-meta{display:flex;flex-wrap:wrap;gap:5px;padding:8px 10px;border-top:1px solid var(--line-soft)}
+.pchip{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:6px;font-family:var(--mono);
+  font-size:11.5px;color:var(--txt2);background:rgba(148,163,184,.10);border:1px solid var(--line-soft)}
+.pchip b{font-weight:600;color:var(--blue)}
+.pchip.warn{color:var(--amber);background:rgba(253,230,138,.10);border-color:rgba(253,230,138,.24)}
+.msg{margin-top:10px;font-size:12.5px;line-height:1.55;color:var(--muted);min-height:18px}
+.msg.err{color:var(--rose)}
+.msg.ok{color:var(--mint)}
+
+/* ---------- ORA ---------- */
+.srch{position:relative;margin-bottom:10px}
+.srch input{padding-left:36px}
+.srch svg{position:absolute;left:11px;top:11px;width:17px;height:17px;color:#64748b}
+.meta-line{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.ora-list{display:flex;flex-direction:column;gap:8px}
+.ora{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:11px 13px}
+.ora-h{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.ora-code{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--amber);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.ora-t{font-size:14px;font-weight:650;line-height:1.4;color:var(--txt)}
+.ora-c{margin:5px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted);font-family:var(--mono)}
+.ora-f{margin:6px 0 0;font-size:13.5px;line-height:1.6;color:var(--txt2)}
+.ora-f b{color:var(--mint);font-weight:600}
+.empty{padding:26px 10px;text-align:center;font-size:13.5px;color:var(--muted)}
+
+/* ---------- 스니펫 ---------- */
+.snips{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:900px){.snips{grid-template-columns:1fr}}
+.snip{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.snip-h{display:flex;align-items:center;gap:8px;padding:11px 13px;border-bottom:1px solid var(--line-soft);flex-wrap:wrap}
+.snip-h h3{margin:0;font-size:13.5px;font-weight:650;color:var(--txt);flex:1 1 auto;min-width:0}
+.snip-h .btn{margin-left:auto}
+.snip-p{margin:0;padding:9px 13px 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.snip pre{margin:0;padding:10px 13px 13px;font-family:var(--mono);font-size:13.5px;line-height:1.66;color:#e2e8f0;
+  white-space:pre-wrap;word-break:break-word;overflow-x:auto}
+.snip pre .kw{color:#93c5fd;font-weight:600}
+.snip pre .st{color:#86efac}
+.snip pre .cm{color:#64748b;font-style:italic}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  background:#1e293b;border:1px solid rgba(147,197,253,.34);color:var(--txt);font-size:13px;font-weight:600;
+  padding:10px 16px;border-radius:10px;box-shadow:0 12px 30px rgba(2,6,23,.5);transition:opacity .18s,transform .18s;z-index:80}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{margin-top:22px;padding-top:14px;border-top:1px solid var(--line-soft);font-size:12px;color:#64748b;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="mark" aria-hidden="true">SQL</div>
+    <div class="brand">
+      <h1>SQL TOOL</h1>
+      <p>MyBatis 로그 변환 · ORA 에러 사전 · 실전 스니펫</p>
+    </div>
+    <span class="badge-off" title="네트워크 요청 0건"><i></i>OFFLINE</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabbar" role="tablist" aria-label="도구 탭">
+    <button class="tab on" type="button" role="tab" data-tab="conv" aria-selected="true">MyBatis 변환</button>
+    <button class="tab" type="button" role="tab" data-tab="ora" aria-selected="false">ORA 에러</button>
+    <button class="tab" type="button" role="tab" data-tab="snip" aria-selected="false">스니펫</button>
+  </nav>
+
+  <main>
+    <!-- ============ 변환 ============ -->
+    <section class="pane on" id="pane-conv" role="tabpanel" aria-label="MyBatis 변환">
+      <div class="grid2">
+        <div class="card">
+          <div class="card-h">
+            <h2>MyBatis 로그 붙여넣기</h2>
+            <div class="hbtns">
+              <button class="btn ghost sm" type="button" id="btnSample">예시</button>
+              <button class="btn ghost sm" type="button" id="btnClear">지우기</button>
+            </div>
+          </div>
+          <textarea id="in" spellcheck="false" autocomplete="off" placeholder="==>  Preparing: SELECT EMP_NO, EMP_NM FROM HR.EMPLOYEE WHERE DEPT_CD = ? AND USE_YN = ? AND HIRE_DT &gt;= ?
+==> Parameters: A10(String), Y(String), 2026-01-01 00:00:00.0(Timestamp)"></textarea>
+          <div class="row">
+            <button class="btn primary" type="button" id="btnRun">SQL 변환 <kbd>Ctrl</kbd><kbd>Enter</kbd></button>
+            <label class="chk"><input type="checkbox" id="autoFmt" checked> 자동 포맷</label>
+          </div>
+          <div class="msg" id="msg"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-h">
+            <h2>실행 SQL</h2>
+            <div class="hbtns">
+              <button class="btn ghost sm" type="button" id="btnFmt">포맷</button>
+              <button class="btn ghost sm" type="button" id="btnCopyAll">전체 복사</button>
+            </div>
+          </div>
+          <div class="out" id="out"><p class="ph">변환 결과가 여기에 표시됩니다.</p></div>
+        </div>
+      </div>
+      <p class="foot">String은 작은따옴표로 감싸고 <b>'</b>는 <b>''</b>로 이스케이프합니다. Timestamp는 밀리초가 있으면 TO_TIMESTAMP, 없으면 TO_DATE로 바꾸고, Boolean은 Oracle SQL에 리터럴이 없어 1/0으로 변환합니다.</p>
+    </section>
+
+    <!-- ============ ORA ============ -->
+    <section class="pane" id="pane-ora" role="tabpanel" aria-label="ORA 에러">
+      <div class="srch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input type="search" id="oraQ" placeholder="코드·증상·키워드로 검색  (예: 00904, 열, 시퀀스, TNS)" autocomplete="off">
+      </div>
+      <div class="meta-line"><span id="oraCount">40개</span><span>·</span><span>실무 빈출 Oracle 에러 · 코드/증상 즉시 필터</span></div>
+      <div class="ora-list" id="oraList"></div>
+    </section>
+
+    <!-- ============ 스니펫 ============ -->
+    <section class="pane" id="pane-snip" role="tabpanel" aria-label="스니펫">
+      <div class="snips" id="snips"></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =========================================================
+     0. 공통 유틸
+     ========================================================= */
+  var $ = function(id){ return document.getElementById(id); };
+  var toastTimer = null;
+  function toast(t){
+    var el = $("toast");
+    el.textContent = t;
+    el.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("on"); }, 1500);
+  }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function copyText(t, okMsg){
+    if(!t){ toast("복사할 내용이 없습니다"); return; }
+    var done = function(){ toast(okMsg || "복사했습니다"); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(done, function(){ fallbackCopy(t, done); });
+    } else { fallbackCopy(t, done); }
+  }
+  function fallbackCopy(t, done){
+    var ta = document.createElement("textarea");
+    ta.value = t;
+    ta.setAttribute("readonly","");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch(e){ toast("복사 실패 — 직접 선택해 복사하세요"); }
+    document.body.removeChild(ta);
+  }
+
+  /* =========================================================
+     1. 탭 전환
+     ========================================================= */
+  var tabs = document.querySelectorAll(".tab");
+  Array.prototype.forEach.call(tabs, function(t){
+    t.addEventListener("click", function(){
+      Array.prototype.forEach.call(tabs, function(x){
+        var on = (x === t);
+        x.classList.toggle("on", on);
+        x.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      var names = ["conv","ora","snip"];
+      names.forEach(function(n){
+        var pane = $("pane-" + n);
+        var on = (t.getAttribute("data-tab") === n);
+        pane.classList.toggle("on", on);
+      });
+    });
+  });
+
+  /* =========================================================
+     2. MyBatis 로그 파싱
+     ========================================================= */
+  var TYPE_END = /\(([A-Za-z0-9_\.\$\[\]]+)\)\s*$/;
+
+  function normType(t){
+    if(!t) return "";
+    var s = String(t).trim();
+    var i = s.lastIndexOf(".");
+    return i >= 0 ? s.slice(i + 1) : s;
+  }
+
+  /* "값(Type), 값(Type)" → [{val,type}] — 값 안의 쉼표를 살린다 */
+  function splitParams(raw){
+    var s = String(raw || "");
+    if(!s.trim()) return [];
+    var parts = s.split(",");
+    var out = [], buf = null, i, p, m;
+    for(i = 0; i < parts.length; i++){
+      p = parts[i];
+      buf = (buf == null) ? p : buf + "," + p;
+      m = buf.match(TYPE_END);
+      if(m){
+        out.push({ val: buf.slice(0, m.index), type: normType(m[1]) });
+        buf = null;
+      }
+    }
+    if(buf != null && buf.trim()) out.push({ val: buf, type: "" });
+    for(i = 0; i < out.length; i++) out[i].val = out[i].val.replace(/^\s+|\s+$/g, "");
+    return out;
+  }
+
+  function q(s){ return "'" + String(s).replace(/'/g, "''") + "'"; }
+
+  function litOf(val, type){
+    var t = String(type || "");
+    var v = String(val == null ? "" : val);
+    var low = v.toLowerCase();
+    if(!t && /^null$/i.test(v)) return "NULL";
+    if(v === "null" || v === "NULL") return "NULL";
+    if(t === "String" || t === "Char" || t === "Character" || t === "Clob" || t === "NString" || t === "NClob" || t === "Object"){
+      return q(v);
+    }
+    if(t === "Integer" || t === "int" || t === "Long" || t === "long" || t === "Short" || t === "short" ||
+       t === "Byte" || t === "byte" || t === "BigDecimal" || t === "BigInteger"){
+      return /^[+-]?\d+(\.\d+)?$/.test(v) ? v : q(v);
+    }
+    if(t === "Double" || t === "double" || t === "Float" || t === "float"){
+      return /^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(v) ? v : q(v);
+    }
+    if(t === "Boolean" || t === "boolean"){
+      return (low === "true" || low === "y" || low === "1") ? "1" : "0";
+    }
+    if(t === "Date" || t === "LocalDate"){
+      var d = v.match(/^(\d{4}-\d{2}-\d{2})/);
+      return d ? "DATE '" + d[1] + "'" : q(v);
+    }
+    if(t === "Timestamp" || t === "LocalDateTime" || t === "Instant"){
+      var m = v.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}:\d{2})(?:\.(\d+))?/);
+      if(!m) return q(v);
+      if(m[3]){
+        var ff = (m[3] + "000").slice(0, 3);
+        return "TO_TIMESTAMP('" + m[1] + " " + m[2] + "." + ff + "', 'YYYY-MM-DD HH24:MI:SS.FF3')";
+      }
+      return "TO_DATE('" + m[1] + " " + m[2] + "', 'YYYY-MM-DD HH24:MI:SS')";
+    }
+    if(t === "Time" || t === "LocalTime"){
+      var tm = v.match(/^(\d{2}:\d{2}:\d{2})/);
+      return tm ? "TO_DATE('1970-01-01 " + tm[1] + "', 'YYYY-MM-DD HH24:MI:SS')" : q(v);
+    }
+    if(t === "byte[]" || t === "BLOB" || t === "Blob"){
+      return "HEXTORAW(" + q(v) + ")";
+    }
+    /* 타입 표기가 낯설면 값 모양으로 판단 */
+    if(/^null$/i.test(v)) return "NULL";
+    if(/^[+-]?\d+(\.\d+)?$/.test(v)) return v;
+    return q(v);
+  }
+
+  /* 따옴표·주석 밖의 ? 만 치환하고, 세어서 돌려준다 */
+  function fillSql(sql, params){
+    var out = "", pi = 0, i = 0, n = sql.length, c;
+    var inStr = false, inDq = false, inLine = false, inBlock = false;
+    var marks = 0, missing = [];
+    while(i < n){
+      c = sql.charAt(i);
+      if(inLine){
+        out += c;
+        if(c === "\n") inLine = false;
+        i++; continue;
+      }
+      if(inBlock){
+        out += c;
+        if(c === "*" && sql.charAt(i + 1) === "/"){ out += "/"; i += 2; inBlock = false; continue; }
+        i++; continue;
+      }
+      if(inStr){
+        out += c;
+        if(c === "'"){
+          if(sql.charAt(i + 1) === "'"){ out += "'"; i += 2; continue; }
+          inStr = false;
+        }
+        i++; continue;
+      }
+      if(inDq){
+        out += c;
+        if(c === '"') inDq = false;
+        i++; continue;
+      }
+      if(c === "-" && sql.charAt(i + 1) === "-"){ out += c; i++; inLine = true; continue; }
+      if(c === "/" && sql.charAt(i + 1) === "*"){ out += c; i++; inBlock = true; continue; }
+      if(c === "'"){ inStr = true; out += c; i++; continue; }
+      if(c === '"'){ inDq = true; out += c; i++; continue; }
+      if(c === "?"){
+        marks++;
+        if(pi < params.length){
+          out += litOf(params[pi].val, params[pi].type);
+          pi++;
+        } else {
+          out += "?";
+          missing.push(marks);
+        }
+        i++; continue;
+      }
+      out += c; i++;
+    }
+    return { sql: out, marks: marks, used: pi, leftover: params.slice(pi), missing: missing };
+  }
+
+  function tsOfLine(line){
+    var m = line.match(/(\d{2}:\d{2}:\d{2}[.,]\d{3})/);
+    return m ? m[1] : "";
+  }
+
+  function parseLog(text){
+    var lines = String(text || "").split(/\r?\n/);
+    var blocks = [], cur = null, i, line, m;
+    for(i = 0; i < lines.length; i++){
+      line = lines[i];
+      if(/Preparing:/.test(line)){
+        m = line.match(/Preparing:\s*(.*)$/);
+        cur = { sql: (m ? m[1] : "").replace(/\s+$/, ""), params: null, ts: tsOfLine(line), raw: line };
+        blocks.push(cur);
+        continue;
+      }
+      if(/Parameters:/.test(line)){
+        m = line.match(/Parameters:\s*(.*)$/);
+        if(!cur){ cur = { sql: "", params: null, ts: tsOfLine(line), raw: line }; blocks.push(cur); }
+        cur.params = (cur.params == null ? "" : cur.params + " ") + (m ? m[1] : "");
+        continue;
+      }
+      if(cur && cur.params != null && line.trim() && !/^\s*<==/.test(line) && !/^\s*==>/.test(line)){
+        /* 긴 파라미터 줄이 줄바꿈된 경우 이어붙임 */
+        cur.params += " " + line.trim();
+      }
+    }
+    return blocks;
+  }
+
+  /* =========================================================
+     3. SQL 포맷터
+     ========================================================= */
+  var BREAK = {
+    SELECT:1, FROM:1, WHERE:1, GROUP:1, ORDER:1, HAVING:1, UNION:1, INSERT:1, UPDATE:1, DELETE:1,
+    VALUES:1, MERGE:1, USING:1, ON:1, WITH:1, CONNECT:1, START:1, OFFSET:1, FETCH:1,
+    MINUS:1, INTERSECT:1, AND:1, OR:1, JOIN:1, WHEN:1
+  };
+  var UPWORD = {};
+  ("SELECT FROM WHERE AND OR NOT IN IS NULL LIKE BETWEEN EXISTS CASE WHEN THEN ELSE END JOIN LEFT RIGHT INNER OUTER FULL CROSS ON USING GROUP BY ORDER HAVING UNION ALL DISTINCT AS INSERT INTO VALUES UPDATE SET DELETE MERGE WITH ROWNUM OFFSET FETCH FIRST ROWS ONLY ASC DESC NULLS FIRST LAST PARTITION OVER ROW_NUMBER DENSE_RANK RANK CONNECT START PRIOR LEVEL DUAL TRUNC SYSDATE ROWID OF NOWAIT WAIT SKIP LOCKED RETURNING BULK COLLECT INTO COMMIT ROLLBACK BEGIN DECLARE EXCEPTION WHEN OTHERS THEN RAISE PROCEDURE FUNCTION IS AS LOOP IF ELSIF ELSE END OUT INOUT CURSOR OPEN CLOSE FOR IN LOOP EXIT DESC ASC SUM COUNT AVG MIN MAX NVL NVL2 COALESCE DECODE TO_DATE TO_CHAR TO_NUMBER TO_TIMESTAMP CAST TRIM SUBSTR LENGTH INSTR REPLACE LPAD RPAD ROUND TRUNC ADD_MONTHS LAST_DAY EXTRACT CURRENT_DATE CURRENT_TIMESTAMP TRUE FALSE DEFAULT PRIMARY KEY FOREIGN REFERENCES CONSTRAINT INDEX VIEW TABLE SEQUENCE TRIGGER GRANT REVOKE CREATE ALTER DROP TRUNCATE COMMENT ANALYZE EXPLAIN PLAN FOR").split(" ");
+  for(var ui = 0; ui < UPWORD.length; ui++) UPWORD[UPWORD[ui]] = 1;
+
+  var NO_BREAK_AFTER = { LEFT:1, RIGHT:1, INNER:1, OUTER:1, FULL:1, CROSS:1, UNION:1, INSERT:1, MERGE:1, DELETE:1, GROUP:1, ORDER:1, FETCH:1, ROWS:1, THEN:1 };
+  var PAREN_SPACE = { IN:1, VALUES:1, AND:1, OR:1, NOT:1, ON:1, USING:1, WHEN:1, THEN:1, ELSE:1,
+    EXISTS:1, AS:1, SELECT:1, SET:1, RETURNING:1, UNION:1, MINUS:1, INTERSECT:1, BY:1, IS:1, INSERT:1,
+    INTO:1, TABLE:1, GROUP:1, ORDER:1, HAVING:1, LIKE:1 };
+
+  function lex(sql){
+    var toks = [], i = 0, n = sql.length, c, j;
+    while(i < n){
+      c = sql.charAt(i);
+      if(/\s/.test(c)){ i++; continue; }
+      if(c === "'"){
+        j = i + 1;
+        while(j < n){
+          if(sql.charAt(j) === "'"){
+            if(sql.charAt(j + 1) === "'"){ j += 2; continue; }
+            break;
+          }
+          j++;
+        }
+        toks.push({ t:"st", v: sql.slice(i, Math.min(j + 1, n)) });
+        i = j + 1; continue;
+      }
+      if(c === '"'){
+        j = i + 1;
+        while(j < n && sql.charAt(j) !== '"') j++;
+        toks.push({ t:"id", v: sql.slice(i, Math.min(j + 1, n)) });
+        i = j + 1; continue;
+      }
+      if(c === "-" && sql.charAt(i + 1) === "-"){
+        j = sql.indexOf("\n", i);
+        if(j < 0) j = n;
+        toks.push({ t:"cm", v: sql.slice(i, j) });
+        i = j; continue;
+      }
+      if(c === "/" && sql.charAt(i + 1) === "*"){
+        j = sql.indexOf("*/", i + 2);
+        j = (j < 0) ? n : j + 2;
+        toks.push({ t:"cm", v: sql.slice(i, j) });
+        i = j; continue;
+      }
+      if(/[A-Za-z_$#]/.test(c)){
+        j = i;
+        while(j < n && /[A-Za-z0-9_$#]/.test(sql.charAt(j))) j++;
+        toks.push({ t:"w", v: sql.slice(i, j) });
+        i = j; continue;
+      }
+      if(/[0-9]/.test(c)){
+        j = i;
+        while(j < n && /[0-9]/.test(sql.charAt(j))) j++;
+        toks.push({ t:"n", v: sql.slice(i, j) });
+        i = j; continue;
+      }
+      if((c === "|" && sql.charAt(i + 1) === "|") || (c === ":" && sql.charAt(i + 1) === "=") ||
+         (c === "<" && (sql.charAt(i + 1) === "=" || sql.charAt(i + 1) === ">")) ||
+         (c === ">" && sql.charAt(i + 1) === "=") || (c === "!" && sql.charAt(i + 1) === "=")){
+        toks.push({ t:"p", v: sql.slice(i, i + 2) });
+        i += 2; continue;
+      }
+      toks.push({ t:"p", v: c });
+      i++;
+    }
+    return toks;
+  }
+
+  function formatSql(sql){
+    var toks = lex(String(sql || ""));
+    var lines = [], line = "", depth = 0, prevWord = "", i, tk, up, v, ind, isBreak, first;
+
+    function flush(){
+      if(line.replace(/\s+$/, "").length) lines.push(line.replace(/\s+$/, ""));
+      line = "";
+    }
+    function put(txt){
+      if(!line.length){ line = new Array(depth * 2 + 1).join(" ") + txt; return; }
+      var last = line.charAt(line.length - 1), first = txt.charAt(0);
+      var noSpace = (last === "(" || last === "." || last === " ") || first === ")" || first === ",";
+      line += (noSpace ? "" : " ") + txt;
+    }
+
+    for(i = 0; i < toks.length; i++){
+      tk = toks[i];
+      if(tk.t === "cm"){
+        if(line.trim().length) flush();
+        lines.push(new Array(depth * 2 + 1).join(" ") + tk.v);
+        continue;
+      }
+      if(tk.t === "p"){
+        v = tk.v;
+        if(v === ")"){ line = line.replace(/\s+$/, ""); line += ")"; depth = Math.max(0, depth - 1); prevWord = ")"; continue; }
+        if(v === "("){
+          var noSp = prevWord && !PAREN_SPACE[prevWord];
+          var pre = line.replace(/\s+$/, "");
+          if(!pre.length) line = new Array(depth * 2 + 1).join(" ") + "(";
+          else line = pre + (noSp ? "" : " ") + "(";
+          depth++; prevWord = "("; continue;
+        }
+        if(v === ","){ line = line.replace(/\s+$/, "") + ","; prevWord = ","; continue; }
+        if(v === ";"){ line = line.replace(/\s+$/, "") + ";"; flush(); prevWord = ";"; continue; }
+        if(v === "."){ line = line.replace(/\s+$/, "") + "."; prevWord = "."; continue; }
+        put(v); prevWord = ""; continue;
+      }
+      if(tk.t === "st" || tk.t === "id"){ put(tk.v); prevWord = ""; continue; }
+      if(tk.t === "n"){ put(tk.v); prevWord = ""; continue; }
+
+      /* word */
+      up = tk.v.toUpperCase();
+      isBreak = !!BREAK[up] && !(prevWord && NO_BREAK_AFTER[prevWord]) && !(up === "JOIN" && prevWord && /^(LEFT|RIGHT|INNER|FULL|CROSS|OUTER)$/.test(prevWord));
+      if(up === "BY" && prevWord && (prevWord === "GROUP" || prevWord === "ORDER")) isBreak = false;
+      if(up === "INTO" && prevWord && (prevWord === "INSERT" || prevWord === "MERGE" || prevWord === "BULK")) isBreak = false;
+      if(up === "ALL" && prevWord && (prevWord === "UNION" || prevWord === "SELECT")) isBreak = false;
+      if(up === "REPLACE" && prevWord === "OR") isBreak = false;
+      if(up === "EXISTS" && prevWord && prevWord === "NOT") isBreak = false;
+
+      if(isBreak && line.trim().length){
+        flush();
+        ind = depth;
+        if(up === "AND" || up === "OR") ind = depth + 1;
+        line = new Array(ind * 2 + 1).join(" ");
+      }
+      put(UPWORD[up] ? up : tk.v);
+      prevWord = up;
+    }
+    flush();
+    return lines.join("\n");
+  }
+
+  /* 결과 pre 안 하이라이트 */
+  var KW_ALL = UPWORD;
+  function highlight(code){
+    var toks = lex(code), out = "", i, tk, up;
+    for(i = 0; i < toks.length; i++){
+      tk = toks[i];
+      if(tk.t === "cm"){ out += '<span class="cm">' + esc(tk.v) + '</span>' + "\n"; continue; }
+      if(tk.t === "st"){ out += '<span class="st">' + esc(tk.v) + '</span>'; continue; }
+      if(tk.t === "n"){ out += '<span class="num">' + esc(tk.v) + '</span>'; continue; }
+      if(tk.t === "w"){
+        up = tk.v.toUpperCase();
+        out += KW_ALL[up] ? '<span class="kw">' + esc(tk.v) + '</span>' : esc(tk.v);
+        continue;
+      }
+      out += esc(tk.v);
+      if(tk.v === "(" || tk.v === ")") { /* no-op */ }
+    }
+    return out;
+  }
+
+  /* 줄바꿈·들여쓰기를 살려 토큰 사이 공백을 복원 (하이라이트용 재조립) */
+  function renderSql(code){
+    var lines = String(code).split("\n"), out = [], i, j, ln, parts, buf;
+    for(i = 0; i < lines.length; i++){
+      ln = lines[i];
+      if(!ln.length){ out.push(""); continue; }
+      parts = lex(ln);
+      buf = "";
+      for(j = 0; j < parts.length; j++){
+        var tk = parts[j];
+        if(tk.t === "cm"){ buf += '<span class="cm">' + esc(tk.v) + '</span>'; continue; }
+        if(tk.t === "st"){ buf += '<span class="st">' + esc(tk.v) + '</span>'; continue; }
+        if(tk.t === "n"){ buf += '<span class="num">' + esc(tk.v) + '</span>'; continue; }
+        if(tk.t === "w"){ buf += KW_ALL[tk.v.toUpperCase()] ? '<span class="kw">' + esc(tk.v) + '</span>' : esc(tk.v); continue; }
+        buf += esc(tk.v);
+      }
+      /* 원문 공백 보존을 위해 토큰 위치 기반 재조립 */
+      out.push(reassemble(ln, parts));
+    }
+    return out.join("\n");
+  }
+  function reassemble(ln, parts){
+    var out = "", pos = 0, i, tk, idx, ch;
+    for(i = 0; i < parts.length; i++){
+      tk = parts[i];
+      idx = ln.indexOf(tk.v, pos);
+      if(idx < 0) idx = pos;
+      out += esc(ln.slice(pos, idx));
+      if(tk.t === "cm") out += '<span class="cm">' + esc(tk.v) + '</span>';
+      else if(tk.t === "st") out += '<span class="st">' + esc(tk.v) + '</span>';
+      else if(tk.t === "n") out += '<span class="num">' + esc(tk.v) + '</span>';
+      else if(tk.t === "w") out += KW_ALL[tk.v.toUpperCase()] ? '<span class="kw">' + esc(tk.v) + '</span>' : esc(tk.v);
+      else out += esc(tk.v);
+      pos = idx + tk.v.length;
+    }
+    out += esc(ln.slice(pos));
+    return out;
+  }
+
+  /* =========================================================
+     4. 변환 실행 + 렌더
+     ========================================================= */
+  var state = { results: [] };
+
+  function run(){
+    var raw = $("in").value;
+    var msgEl = $("msg"), out = $("out");
+    msgEl.className = "msg";
+    msgEl.textContent = "";
+    if(!raw.trim()){
+      out.innerHTML = '<p class="ph">변환 결과가 여기에 표시됩니다.</p>';
+      state.results = [];
+      return;
+    }
+    var blocks = parseLog(raw);
+    if(!blocks.length){
+      msgEl.className = "msg err";
+      msgEl.textContent = "Preparing / Parameters 줄을 찾지 못했습니다. MyBatis 로그를 그대로 붙여넣었는지 확인하세요.";
+      out.innerHTML = '<p class="ph">변환 결과가 여기에 표시됩니다.</p>';
+      state.results = [];
+      return;
+    }
+    var results = [], warns = [];
+    blocks.forEach(function(b, bi){
+      if(!String(b.sql).trim()) return;
+      var params = splitParams(b.params || "");
+      var r = fillSql(b.sql, params);
+      var text = r.sql;
+      if($("autoFmt").checked) text = formatSql(text);
+      var used = {};
+      params.slice(0, r.used).forEach(function(p){ used[p.type] = (used[p.type] || 0) + 1; });
+      results.push({
+        n: bi + 1, ts: b.ts, text: text, marks: r.marks, used: r.used,
+        leftover: r.leftover, missing: r.missing, params: params
+      });
+      if(r.marks !== params.length){
+        warns.push("[" + (results.length) + "] ? " + r.marks + "개 / 파라미터 " + params.length + "개");
+      }
+    });
+    state.results = results;
+    if(!results.length){
+      out.innerHTML = '<p class="ph">변환할 SQL이 없습니다.</p>';
+      msgEl.className = "msg err";
+      msgEl.textContent = "Preparing 줄에 SQL 본문이 비어 있습니다.";
+      return;
+    }
+    out.innerHTML = results.map(function(r){
+      var chips = Object.keys(r.leftover).length ? "" : "";
+      var byType = {};
+      r.params.slice(0, r.used).forEach(function(p){ var t = p.type || "?"; byType[t] = (byType[t] || 0) + 1; });
+      var chipHtml = Object.keys(byType).map(function(t){
+        return '<span class="pchip"><b>' + esc(t) + '</b> × ' + byType[t] + '</span>';
+      }).join("");
+      if(r.leftover.length){
+        chipHtml += '<span class="pchip warn">남은 파라미터 ' + r.leftover.length + '개</span>';
+      }
+      if(r.missing.length){
+        chipHtml += '<span class="pchip warn">값 없는 ? ' + r.missing.length + '개</span>';
+      }
+      return '<div class="res">' +
+        '<div class="res-h"><span class="res-n">#' + r.n + '</span>' +
+          '<span class="res-m">' + (r.ts ? esc(r.ts) + ' · ' : '') + '파라미터 ' + r.used + '/' + r.params.length + ' · 물음표 ' + r.marks + '</span>' +
+          '<button class="btn ghost sm" type="button" data-copy="' + r.n + '">복사</button>' +
+        '</div>' +
+        '<pre class="sql">' + renderSql(r.text) + '</pre>' +
+        (chipHtml ? '<div class="res-meta">' + chipHtml + '</div>' : '') +
+      '</div>';
+    }).join("");
+
+    if(warns.length){
+      msgEl.className = "msg err";
+      msgEl.textContent = "바인드 개수가 맞지 않는 블록: " + warns.join(", ") + " — 파라미터 줄이 잘렸는지 확인하세요.";
+    } else {
+      msgEl.className = "msg ok";
+      msgEl.textContent = results.length + "건 변환 완료 · 다른 로그를 붙여넣으면 이어서 변환됩니다.";
+    }
+  }
+
+  $("btnRun").addEventListener("click", run);
+  $("btnClear").addEventListener("click", function(){
+    $("in").value = "";
+    $("msg").textContent = "";
+    $("out").innerHTML = '<p class="ph">변환 결과가 여기에 표시됩니다.</p>';
+    state.results = [];
+    $("in").focus();
+  });
+  $("btnSample").addEventListener("click", function(){
+    $("in").value =
+      "==>  Preparing: SELECT E.EMP_NO, E.EMP_NM, D.DEPT_NM, E.HIRE_DT FROM HR.EMPLOYEE E, HR.DEPT D WHERE E.DEPT_CD = D.DEPT_CD AND E.DEPT_CD = ? AND E.USE_YN = ? AND E.HIRE_DT >= ? AND E.SALARY > ?\n" +
+      "==> Parameters: A10(String), Y(String), 2026-01-01 00:00:00.0(Timestamp), 3000000(BigDecimal)\n" +
+      "<==    Columns: EMP_NO, EMP_NM, DEPT_NM, HIRE_DT\n" +
+      "==>  Preparing: /* 사원 저장 */ MERGE INTO HR.EMPLOYEE T USING (SELECT ? EMP_NO, ? EMP_NM FROM DUAL) S ON (T.EMP_NO = S.EMP_NO) WHEN MATCHED THEN UPDATE SET T.EMP_NM = S.EMP_NM, T.UPD_DT = SYSDATE WHERE T.USE_YN = ? WHEN NOT MATCHED THEN INSERT (EMP_NO, EMP_NM, USE_YN, REG_DT) VALUES (S.EMP_NO, S.EMP_NM, ?, SYSDATE)\n" +
+      "==> Parameters: 2026001(String), 홍길동(String), Y(String), Y(String)";
+    run();
+    $("in").focus();
+  });
+  $("in").addEventListener("keydown", function(e){
+    if((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); run(); }
+  });
+  $("btnFmt").addEventListener("click", function(){
+    if(!state.results.length){ toast("먼저 변환하세요"); return; }
+    state.results.forEach(function(r){ r.text = formatSql(r.text); });
+    var done = function(){ toast("포맷했습니다"); };
+    var out = $("out");
+    var nodes = out.querySelectorAll("pre.sql");
+    state.results.forEach(function(r, i){ if(nodes[i]) nodes[i].innerHTML = renderSql(r.text); });
+    done();
+  });
+  $("out").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-copy]") : null;
+    if(!b) return;
+    var n = parseInt(b.getAttribute("data-copy"), 10);
+    var r = state.results[n - 1];
+    if(r) copyText(r.text, "#" + n + " SQL 복사 완료");
+  });
+  $("btnCopyAll").addEventListener("click", function(){
+    if(!state.results.length){ toast("복사할 SQL이 없습니다"); return; }
+    var all = state.results.map(function(r){
+      return "-- [" + r.n + "]" + (r.ts ? " " + r.ts : "") + "\n" + r.text;
+    }).join("\n\n");
+    copyText(all, "SQL " + state.results.length + "건 복사 완료");
+  });
+
+  /* =========================================================
+     5. ORA 에러 사전
+     ========================================================= */
+  var ORA = [
+    ["ORA-00001","unique constraint violated","고유 제약조건에 중복 값 입력","중복키 유무를 먼저 SELECT로 확인하고, 채번(시퀀스) 누락·재처리 중복 INSERT를 점검합니다. 로그의 제약조건명(SCOTT.UK_EMP_NO)으로 어느 키가 걸렸는지 바로 확인됩니다."],
+    ["ORA-00054","resource busy and acquire with NOWAIT specified","다른 세션이 잡고 있는 행·객체","v$lock과 v$session으로 BLOCKING_SESSION을 찾아 커밋/롤백을 요청하고, 필요하면 ALTER SESSION SET ddl_lock_timeout=10으로 대기 후 재시도합니다."],
+    ["ORA-00257","archiver error. Connect internal only, until freed","아카이브 로그 공간(FRA) 포화","DBA에게 즉시 통보합니다. 앱에서 고칠 수 없고, RMAN으로 아카이브 백업·삭제 또는 db_recovery_file_dest_size 증설이 필요합니다."],
+    ["ORA-00600","internal error code, arguments: [..]","오라클 내부 오류","인자값과 함께 DBA·MOS(My Oracle Support)에 SR을 올립니다. 재현 SQL·바인드 값·버전을 모아 전달하는 것이 가장 빠릅니다."],
+    ["ORA-00900","invalid SQL statement","SQL 문법 자체가 성립하지 않음","MyBatis XML에서 태그가 남거나(예: <if> 미처리) 세미콜론이 붙은 채 실행될 때 자주 납니다. 최종 실행 SQL을 로그로 확인합니다."],
+    ["ORA-00904","\"%s\": invalid identifier","없는 컬럼·별칭 오타","컬럼명·테이블 별칭(ALIAS)을 확인합니다. 별칭을 붙였는데 원래 테이블명으로 쓴 경우, 대소문자·따옴표 처리도 함께 봅니다."],
+    ["ORA-00907","missing right parenthesis","괄호 짝이 맞지 않음","서브쿼리·DECODE·CASE의 닫는 괄호를 확인합니다. IN (?, ?) 목록이 동적으로 비어 (<foreach> 결과 0건) 생기기도 합니다."],
+    ["ORA-00911","invalid character","SQL에 잘못된 문자 포함","문장 끝 세미콜론, 전각 문자, 한글 따옴표(’ ‘), XML 엔티티(&lt;) 미변환이 원인입니다. MyBatis에서는 세미콜론을 빼고 실행합니다."],
+    ["ORA-00918","column ambiguously defined","조인에서 컬럼명이 중복","SELECT·WHERE의 모든 컬럼에 테이블 별칭을 붙입니다. USING 대신 ON으로 조인 조건을 명시하면 대부분 해소됩니다."],
+    ["ORA-00920","invalid relational operator","비교 연산자 오류","=, <, >, LIKE, IN, IS NULL 위치가 맞는지 확인합니다. 동적 SQL에서 조건이 비어 연산자만 남는 경우가 흔합니다."],
+    ["ORA-00923","FROM keyword not found where expected","FROM 절 누락·위치 오류","SELECT 목록 뒤 FROM이 있는지, 서브쿼리 별칭이 빠지지 않았는지 확인합니다."],
+    ["ORA-00932","inconsistent datatypes","타입이 서로 맞지 않음","NUMBER 컬럼을 문자열과 비교하거나 CLOB을 =로 비교할 때 납니다. TO_CHAR/TO_NUMBER로 맞추고, CLOB은 DBMS_LOB.COMPARE를 씁니다."],
+    ["ORA-00933","SQL command not properly ended","문장이 엉뚱하게 끝남","세미콜론 중복, ORDER BY를 서브쿼리·UNION 사이에 넣은 경우, MyBatis <if> 뒤 쉼표 잔여가 원인입니다."],
+    ["ORA-00934","group function is not allowed here","WHERE에 집계함수 사용","WHERE에는 SUM/COUNT를 쓸 수 없습니다. HAVING으로 옮기거나 인라인 뷰로 한 번 감쌉니다."],
+    ["ORA-00936","missing expression","식이 빠짐","SELECT 목록의 끝 쉼표, SET a = , 처럼 값이 빠진 자리, 동적 조건에서 값 없이 연산자만 남은 곳을 찾습니다."],
+    ["ORA-00937","not a single-group group function","GROUP BY에 없는 컬럼을 집계와 함께 SELECT","집계되지 않은 컬럼은 모두 GROUP BY에 넣거나 MAX()로 감쌉니다."],
+    ["ORA-00942","table or view does not exist","테이블·뷰 없음 또는 권한 없음","오타·스키마 누락(HR.EMPLOYEE), 시노님 미생성, GRANT SELECT 미부여를 차례로 확인합니다. 뷰라면 기반 테이블 권한도 봅니다."],
+    ["ORA-00955","name is already used by an existing object","같은 이름의 객체가 이미 있음","CREATE 전에 USER_OBJECTS/USER_TABLES로 존재 여부를 확인하고, 필요하면 DROP 후 생성하도록 스크립트를 고칩니다."],
+    ["ORA-00957","duplicate column name","SELECT·INSERT 컬럼명 중복","같은 컬럼을 두 번 쓰지 않았는지, 조인 결과를 SELECT *로 받을 때 중복되는지 확인합니다."],
+    ["ORA-00979","not a GROUP BY expression","GROUP BY 누락","SELECT의 비집계 컬럼을 GROUP BY에 모두 넣습니다. 함수를 적용했다면 GROUP BY에도 같은 식으로 넣어야 합니다."],
+    ["ORA-00984","column not allowed here","VALUES·SET에 컬럼명 사용","문자열 값은 작은따옴표로 감싸야 합니다. VALUES (EMP_NO) 대신 VALUES ('A10')처럼 고칩니다."],
+    ["ORA-00990","missing or invalid privilege","권한 부족","해당 객체의 INSERT/UPDATE/DELETE/SELECT 권한과 역할 부여 여부를 확인합니다. 뷰·프로시저는 AUTHID DEFINER 기준으로 권한을 판단합니다."],
+    ["ORA-01000","maximum open cursors exceeded","커서 누수","open_cursors 한도 초과입니다. ResultSet·Statement 미close를 찾고, 배치 반복문에서 try-with-resources를 씁니다."],
+    ["ORA-01017","invalid username/password; logon denied","계정·비밀번호 불일치","대소문자, 비밀번호 만료(ORA-28001), 계정 잠금(ORA-28000), 접속 서비스명 오류를 차례로 확인합니다."],
+    ["ORA-01031","insufficient privileges","DDL·시스템 권한 부족","CREATE TABLE 등은 직접 부여가 필요합니다. 역할을 통한 권한은 저장 프로시저 내부에서 활성화되지 않습니다."],
+    ["ORA-01036","illegal variable name/number","바인드 변수 개수·이름 불일치","SQL의 ? 개수와 setInt/setString 호출 수를 맞춥니다. MyBatis에서는 파라미터 개수와 <if> 결과가 어긋날 때 납니다."],
+    ["ORA-01400","cannot insert NULL","NOT NULL 컬럼에 NULL","INSERT 컬럼 목록과 값을 대조합니다. MyBatis <if>로 값이 빠진 컬럼이 NOT NULL인 경우가 대표적입니다."],
+    ["ORA-01422","exact fetch returns more than requested number of rows","SELECT INTO가 2건 이상 반환","WHERE 조건을 좁히거나 ROWNUM = 1 / MAX()로 단일화합니다. 프로시저라면 NO_DATA_FOUND·TOO_MANY_ROWS 예외 처리를 넣습니다."],
+    ["ORA-01427","single-row subquery returns more than one row","단일 행 서브쿼리가 여러 행 반환","서브쿼리에 IN 대신 =를 썼는지 확인합니다. 다건이면 IN으로 바꾸거나 MAX()·ROWNUM 1로 제한합니다."],
+    ["ORA-01438","value larger than specified precision allowed for this column","숫자 정밀도 초과","NUMBER(10,2)에 12자리를 넣은 경우입니다. 컬럼 정의와 값을 맞추고, 시퀀스·누적 연산 결과 자리수를 확인합니다."],
+    ["ORA-01476","divisor is equal to zero","0으로 나눔","분모를 NULLIF(x,0)이나 DECODE로 감싸고, 집계 쿼리에서 COUNT가 0인 경우를 처리합니다."],
+    ["ORA-01555","snapshot too old: rollback segment number .. too small","UNDO 부족·장시간 조회","한 트랜잭션에서 오래 열린 커서를 닫고, 배치를 커밋 단위로 나눕니다. UNDO_RETENTION·테이블스페이스는 DBA와 조정합니다."],
+    ["ORA-01652","unable to extend temp segment by %s in tablespace %s","TEMP 공간 부족","대용량 정렬·해시 조인을 줄이거나 DBA에게 TEMP 확장을 요청합니다. ORDER BY·DISTINCT 남용 여부도 확인합니다."],
+    ["ORA-01722","invalid number","문자열을 숫자로 변환 실패","NUMBER 컬럼을 문자열과 비교하며 암묵적 형변환이 일어난 경우입니다. TO_NUMBER/TO_CHAR를 명시하고, 콤마·공백이 든 데이터를 확인합니다."],
+    ["ORA-01747","invalid user.table.column, table.column, or column specification","컬럼 지정 형식 오류","동적 ORDER BY에 값이 그대로 붙었거나 예약어(ORDER, DATE 등)를 컬럼명으로 쓴 경우입니다. 허용 목록으로 검증합니다."],
+    ["ORA-01756","quoted string not properly terminated","문자열 따옴표 닫힘 누락","동적 SQL에서 문자열을 조립하다 따옴표가 어긋난 경우입니다. 바인드 변수를 쓰면 근본적으로 사라집니다."],
+    ["ORA-01791","not a SELECTed expression","ORDER BY에 SELECT 목록에 없는 식","DISTINCT·UNION과 함께 쓸 때 ORDER BY 항목은 SELECT 목록에 있어야 합니다. 필요한 컬럼을 SELECT에 추가합니다."],
+    ["ORA-01843","not a valid month","날짜 형식 불일치","NLS_DATE_FORMAT과 입력 문자열이 다릅니다. TO_DATE('2026-11-30','YYYY-MM-DD')처럼 형식을 명시합니다."],
+    ["ORA-01861","literal does not match format string","TO_DATE/TO_CHAR 형식 불일치","형식 마스크의 개수·순서를 값과 맞춥니다. 'YYYYMMDD' 값에 'YYYY-MM-DD'를 쓰면 이 오류가 납니다."],
+    ["ORA-02291","integrity constraint violated - parent key not found","부모키 없음","참조하는 부모 행이 먼저 입력됐는지, 트랜잭션 순서가 맞는지 확인합니다. 삭제 후 재입력 시 부모부터 넣습니다."],
+    ["ORA-02292","integrity constraint violated - child record found","자식 레코드가 있어 삭제 불가","자식 테이블을 먼저 지우거나 ON DELETE CASCADE 정책을 확인합니다. 운영 데이터는 삭제 전 영향 건수를 센다."],
+    ["ORA-04091","table %s is mutating, trigger/function may not see it","트리거가 자신의 테이블을 조회","행 트리거에서 같은 테이블을 SELECT하지 않도록 서브쿼리를 패키지 변수·:NEW/:OLD로 바꾸거나 문장 트리거로 분리합니다."],
+    ["ORA-04098","trigger is invalid and failed re-validation","트리거 컴파일 실패","USER_ERRORS에서 오류 줄을 확인하고 ALTER TRIGGER ... COMPILE로 재컴파일합니다. 참조 객체 변경이 원인인 경우가 많습니다."],
+    ["ORA-06502","PL/SQL: numeric or value error","변수 크기·타입 불일치","VARCHAR2(n) 길이 초과, NUMBER 정밀도 초과, NULL 연산을 확인합니다. SQLCODE/SQLERRM을 로그로 남기고 SUBSTR로 잘라 넣습니다."],
+    ["ORA-06550","line %s, column %s","PL/SQL 컴파일 오류","표시된 줄·열의 문법을 확인합니다. 프로시저 호출 시 인자 개수·타입 불일치도 같은 형태로 납니다."],
+    ["ORA-06512","at %s, line %s","예외 발생 위치(백트레이스)","가장 아래 ORA- 코드가 실제 원인입니다. 06512는 호출 스택이므로 위쪽 라인부터 원인을 찾습니다."],
+    ["ORA-08177","can't serialize access for this transaction","SERIALIZABLE 격리수준 충돌","트랜잭션을 짧게 유지하고 재시도 로직을 넣습니다. 격리수준을 READ COMMITTED로 낮추는 것도 방법입니다."],
+    ["ORA-12154","TNS:could not resolve the connect identifier specified","접속 식별자 해석 실패","tnsnames.ora의 별칭 철자, TNS_ADMIN 경로, sqlnet.ora의 NAMES.DIRECTORY_PATH를 확인합니다."],
+    ["ORA-12505","TNS:listener does not currently know of SID given in connect descriptor","SID 불일치","SERVICE_NAME과 SID를 혼동한 경우가 대부분입니다. lsnrctl status로 실제 서비스명을 확인합니다."],
+    ["ORA-12514","TNS:listener does not currently know of service requested","리스너에 서비스 미등록","DB 인스턴스가 내려갔거나 서비스명이 다릅니다. lsnrctl services로 등록된 SERVICE_NAME을 확인합니다."],
+    ["ORA-12541","TNS:no listener","리스너 미기동·포트 불일치","서버에서 lsnrctl status로 1521 포트 리스너 상태를 확인하고, 방화벽·호스트 주소를 점검합니다."],
+    ["ORA-12899","value too large for column","컬럼 길이 초과","바이트 기준 길이(한글 3byte)를 확인합니다. VARCHAR2(100 BYTE)에 한글 34자를 넣으면 초과합니다. CHAR 세맨틱으로 바꾸거나 SUBSTR로 자릅니다."],
+    ["ORA-22922","nonexistent LOB value","LOB 로케이터 무효","커밋 후 LOB 핸들을 재사용했거나 다른 트랜잭션에서 지워진 경우입니다. LOB는 트랜잭션 안에서 읽고 닫습니다."],
+    ["ORA-28000","the account is locked","계정 잠금","로그인 실패 누적으로 잠겼습니다. DBA가 ALTER USER ... ACCOUNT UNLOCK을 실행해야 합니다."],
+    ["ORA-28001","the password has expired","비밀번호 만료","DBA가 ALTER USER ... IDENTIFIED BY ... 로 재설정하면 됩니다. 접속 계정 정책(PASSWORD_LIFE_TIME)도 확인합니다."],
+    ["ORA-28040","No matching authentication protocol","클라이언트·서버 인증 방식 불일치","sqlnet.ora에 SQLNET.ALLOWED_LOGON_VERSION_SERVER=8 (또는 12)을 추가하거나 JDBC 드라이버를 서버 버전에 맞게 올립니다."],
+    ["ORA-30036","unable to extend segment by %s in undo tablespace","UNDO 공간 부족","대량 UPDATE를 커밋 단위로 나누고, UNDO 테이블스페이스 확장은 DBA와 진행합니다."],
+    ["ORA-31626","job does not exist","Data Pump 작업 없음","expdp/impdp 작업명·마스터 테이블을 확인하고, 실패한 작업은 DROP 후 재실행합니다."],
+    ["ORA-39002","invalid operation","Data Pump 파라미터 오류","directory 객체 권한과 덤프 경로를 확인합니다. 파일명에 특수문자가 있으면 제거합니다."]
+  ];
+
+  function renderOra(q){
+    var key = String(q || "").trim().toLowerCase();
+    var rows = ORA.filter(function(r){
+      if(!key) return true;
+      var hay = (r[0] + " " + r[1] + " " + r[2] + " " + r[3]).toLowerCase();
+      if(hay.indexOf(key) >= 0) return true;
+      var code = key.replace(/^ora-?/, "");
+      return code !== key && r[0].toLowerCase().indexOf(code) >= 0;
+    });
+    $("oraCount").textContent = rows.length + "개" + (key ? " / 전체 " + ORA.length + "개" : "");
+    if(!rows.length){
+      $("oraList").innerHTML = '<div class="empty">일치하는 에러가 없습니다. 코드 앞자리(예: 009)나 증상 단어로 다시 검색해 보세요.</div>';
+      return;
+    }
+    $("oraList").innerHTML = rows.map(function(r){
+      return '<article class="ora">' +
+        '<div class="ora-h"><span class="ora-code">' + esc(r[0]) + '</span><span class="ora-t">' + esc(r[2]) + '</span></div>' +
+        '<p class="ora-c">' + esc(r[1]) + '</p>' +
+        '<p class="ora-f"><b>대응</b> ' + esc(r[3]) + '</p>' +
+      '</article>';
+    }).join("");
+  }
+  $("oraQ").addEventListener("input", function(){ renderOra(this.value); });
+  renderOra("");
+
+  /* =========================================================
+     6. 스니펫
+     ========================================================= */
+  var SNIPS = [
+    { t:"MyBatis <foreach> — IN 절", p:"목록이 비면 IN () 문법 오류가 나므로 open/close와 함께 쓰고, 빈 목록은 상위 <if>로 건너뜁니다.",
+      c:"<select id=\"selectByIds\" resultType=\"EmpVO\">\n  SELECT EMP_NO, EMP_NM\n    FROM HR.EMPLOYEE\n   WHERE USE_YN = 'Y'\n   <if test=\"list != null and list.size() > 0\">\n     AND EMP_NO IN\n     <foreach collection=\"list\" item=\"no\" open=\"(\" close=\")\" separator=\",\">\n       #{no}\n     </foreach>\n   </if>\n</select>" },
+    { t:"프로시저 호출 — BEGIN ... END;", p:"JDBC에서 중괄호 없이 호출할 때는 callableStatement 또는 MyBatis statementType=\"CALLABLE\"을 씁니다.",
+      c:"BEGIN\n  HR.PKG_EMP.PRC_SAVE_EMP(\n    P_EMP_NO  => '2026001',\n    P_EMP_NM  => '홍길동',\n    P_DEPT_CD => 'A10',\n    O_RESULT  => :out_result\n  );\nEND;\n/\n\n-- MyBatis\n<update id=\"callSave\" statementType=\"CALLABLE\">\n  { CALL HR.PKG_EMP.PRC_SAVE_EMP(#{empNo}, #{empNm}, #{deptCd}, #{result, mode=OUT, jdbcType=INTEGER}) }\n</update>" },
+    { t:"MERGE INTO — 있으면 UPDATE, 없으면 INSERT", p:"ON 조건은 반드시 유니크해야 합니다. 중복되면 ORA-30926이 납니다.",
+      c:"MERGE INTO HR.EMPLOYEE T\nUSING (SELECT #{empNo} AS EMP_NO, #{empNm} AS EMP_NM FROM DUAL) S\n   ON (T.EMP_NO = S.EMP_NO)\n WHEN MATCHED THEN\n      UPDATE SET T.EMP_NM = S.EMP_NM,\n                 T.UPD_DT = SYSDATE\n WHEN NOT MATCHED THEN\n      INSERT (EMP_NO, EMP_NM, USE_YN, REG_DT)\n      VALUES (S.EMP_NO, S.EMP_NM, 'Y', SYSDATE)" },
+    { t:"페이징 — ROWNUM / OFFSET", p:"12c 이상은 OFFSET ... FETCH가 깔끔하고, 11g 이하는 ROWNUM 2중 래핑이 필요합니다.",
+      c:"-- 12c+\nSELECT *\n  FROM HR.EMPLOYEE\n WHERE USE_YN = 'Y'\n ORDER BY HIRE_DT DESC\n OFFSET 20 ROWS FETCH NEXT 10 ROWS ONLY;\n\n-- 11g 이하\nSELECT *\n  FROM (SELECT A.*, ROWNUM RN\n          FROM (SELECT * FROM HR.EMPLOYEE\n                 WHERE USE_YN = 'Y'\n                 ORDER BY HIRE_DT DESC) A\n         WHERE ROWNUM <= 30)\n WHERE RN > 20;" },
+    { t:"NVL / COALESCE / DECODE 치트시트", p:"NVL은 2개, COALESCE는 여러 개 중 첫 NULL 아닌 값. 타입이 다르면 암묵 변환이 일어나니 맞춰 줍니다.",
+      c:"NVL(comm, 0)                       -- NULL이면 0\nNVL2(comm, comm * 1.1, 0)          -- NULL이 아니면 첫 식, NULL이면 둘째\nCOALESCE(a, b, c, 0)                -- 첫 번째 NULL 아닌 값\nNULLIF(qty, 0)                      -- 0이면 NULL (0 나눗셈 방지)\nDECODE(dept_cd, 'A10', '영업', '기타')\nCASE WHEN qty > 10 THEN '대량' ELSE '소량' END\nTO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI:SS')" },
+    { t:"실행계획 · 튜닝 확인", p:"느린 SQL은 먼저 실행계획과 실제 로우수를 봅니다. FULL SCAN + 대량 로우면 인덱스 컬럼 순서를 의심합니다.",
+      c:"EXPLAIN PLAN FOR\nSELECT * FROM HR.EMPLOYEE WHERE DEPT_CD = 'A10';\n\nSELECT * FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, NULL, 'BASIC +COST +ROWS'));\n\n-- 실제 수행 통계 (11g+)\nSELECT * FROM TABLE(DBMS_XPLAN.DISPLAY_CURSOR(NULL, NULL, 'ALLSTATS LAST'));\n\n-- 인덱스 후보 확인\nSELECT * FROM USER_IND_COLUMNS\n WHERE TABLE_NAME = 'EMPLOYEE'\n ORDER BY INDEX_NAME, COLUMN_POSITION;" }
+  ];
+
+  $("snips").innerHTML = SNIPS.map(function(s, i){
+    return '<article class="snip">' +
+      '<div class="snip-h"><h3>' + esc(s.t) + '</h3>' +
+      '<button class="btn ghost sm" type="button" data-snip="' + i + '">복사</button></div>' +
+      '<p class="snip-p">' + esc(s.p) + '</p>' +
+      '<pre>' + renderSql(s.c) + '</pre>' +
+    '</article>';
+  }).join("");
+  $("snips").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-snip]") : null;
+    if(!b) return;
+    var it = SNIPS[parseInt(b.getAttribute("data-snip"), 10)];
+    if(it) copyText(it.c, "스니펫 복사 완료");
+  });
+
+  /* 시작 */
+  renderOra("");
+})();
+</script>
+</body>
+</html>

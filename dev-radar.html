@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="DEV RADAR">
+<meta name="description" content="DEV RADAR — 오늘의 AI·개발·GitHub 트렌드 6건.">
+<title>DEV RADAR</title>
+<style>
+:root{
+  --bg:#0b1120;
+  --surface:#0f172a;
+  --card:#162032;
+  --card2:#1e293b;
+  --line:rgba(148,163,184,.16);
+  --line-soft:rgba(148,163,184,.10);
+  --txt:#f8fafc;
+  --txt2:#cbd5e1;
+  --muted:#94a3b8;
+  --blue:#93c5fd;
+  --indigo:#a5b4fc;
+  --mint:#86efac;
+  --amber:#fde68a;
+  --rose:#fda4af;
+  --r:12px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{
+  color:var(--txt);background:var(--bg);font-size:15px;line-height:1.5;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",system-ui,"Malgun Gothic",sans-serif;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;font-size:inherit;color:inherit}
+
+/* 상단 바 — hq.html 규격 */
+.top{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);
+  background:rgba(11,17,32,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:720px;margin:0 auto;height:60px;display:flex;align-items:center;gap:10px;padding:0 16px}
+.mark{flex:0 0 auto;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  background:var(--card2);border:1px solid var(--line);color:var(--blue)}
+.mark svg{width:18px;height:18px;display:block}
+.brand{flex:1 1 auto;min-width:0}
+.brand h1{margin:0;font-size:17px;line-height:1.2;font-weight:650;letter-spacing:-.01em}
+.brand p{margin:2px 0 0;font-size:12.5px;line-height:1.2;font-weight:500;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{flex:0 0 auto;display:flex;align-items:center;gap:8px}
+.iconbtn{appearance:none;cursor:pointer;padding:0;width:34px;height:34px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;color:var(--txt2);background:var(--card);border:1px solid var(--line);
+  transition:background .16s,color .16s,transform .16s}
+.iconbtn svg{width:18px;height:18px;display:block}
+.iconbtn:active{transform:scale(.95);background:var(--card2)}
+.iconbtn.spin svg{animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.wrap{max-width:720px;margin:0 auto;padding:12px 16px 40px}
+.status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:2px 0 12px}
+.live{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--mint)}
+.live i{width:6px;height:6px;border-radius:50%;background:var(--mint);display:block;box-shadow:0 0 0 3px rgba(134,239,172,.14)}
+.live.off{color:var(--amber)}
+.live.off i{background:var(--amber);box-shadow:0 0 0 3px rgba(253,230,138,.14)}
+.supd{color:#64748b}
+
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 12px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;appearance:none;cursor:pointer;height:32px;padding:0 12px;border-radius:9px;
+  border:1px solid var(--line);background:var(--card);color:var(--txt2);font-size:13px;font-weight:600}
+.chip:active{background:var(--card2)}
+.chip.on{background:rgba(147,197,253,.14);border-color:rgba(147,197,253,.34);color:var(--blue)}
+.chip .c{color:#64748b;font-weight:600;font-size:11.5px;margin-left:3px}
+.chip.on .c{color:var(--blue)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:4px 14px 6px}
+.daybar{display:flex;align-items:baseline;gap:8px;padding:10px 0 2px;border-bottom:1px solid var(--line-soft)}
+.daybar b{font-size:13.5px;font-weight:650;color:var(--txt)}
+.daybar span{font-size:12.5px;color:var(--muted)}
+.daybar .n{margin-left:auto;font-size:12px;color:#64748b;font-variant-numeric:tabular-nums}
+
+/* 기사 행 — [말머리 58px 고정] + [제목·요약] + [↗] 3단 칼정렬 */
+.nrow{display:flex;align-items:flex-start;gap:8px;width:100%;box-sizing:border-box;margin:0;
+  padding:14px 0;border:0;border-top:1px solid var(--line-soft);background:none;color:inherit;
+  text-decoration:none;cursor:pointer;appearance:none;font-family:inherit;text-align:left;-webkit-tap-highlight-color:transparent}
+.nrow:first-of-type{border-top:0}
+.nrow:active{background:rgba(148,163,184,.07)}
+.nrow-tag{flex:0 0 58px;width:58px;min-width:58px;max-width:58px;height:22px;box-sizing:border-box;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;padding:0 4px;
+  text-align:center;line-height:1;font-size:11.5px;font-weight:650;border-radius:6px;border:1px solid transparent;
+  overflow:hidden;white-space:nowrap}
+.nrow-tag.ai{color:#c7d2fe;background:rgba(165,180,252,.14);border-color:rgba(165,180,252,.30)}
+.nrow-tag.dev{color:#bbf7d0;background:rgba(134,239,172,.12);border-color:rgba(134,239,172,.28)}
+.nrow-tag.git{color:#bfdbfe;background:rgba(147,197,253,.13);border-color:rgba(147,197,253,.30)}
+.nrow-body{flex:1 1 auto;min-width:0;display:block}
+.nrow-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  font-size:15px;font-weight:600;line-height:1.45;letter-spacing:-.01em;color:var(--txt)}
+.nrow-sub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  margin-top:5px;font-size:13px;font-weight:500;line-height:1.5;color:var(--muted)}
+.nrow-src{margin-top:6px;font-size:11.5px;color:#64748b;display:flex;gap:6px;align-items:center}
+.nrow-src em{font-style:normal;color:#64748b}
+.nrow-go{flex:0 0 12px;width:12px;height:22px;display:flex;align-items:center;justify-content:flex-end;
+  font-size:13px;line-height:1;color:#64748b}
+
+.empty{padding:30px 8px;text-align:center;font-size:13.5px;color:var(--muted);line-height:1.6}
+
+/* 상세 시트 */
+.sheet-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(2,6,23,.62);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.sheet-wrap[hidden]{display:none}
+.sheet{width:100%;max-width:720px;max-height:86vh;display:flex;flex-direction:column;
+  background:var(--card);border:1px solid var(--line);border-bottom:0;
+  border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom,0px);
+  box-shadow:0 -18px 44px rgba(2,6,23,.55);animation:up .2s ease}
+@keyframes up{from{transform:translateY(22px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-h{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line-soft)}
+.sheet-h h3{margin:0;flex:1 1 auto;min-width:0;font-size:16px;font-weight:650;line-height:1.4}
+.sheet-x{appearance:none;cursor:pointer;border:1px solid var(--line);background:var(--card2);color:var(--txt2);
+  width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.sheet-b{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px}
+.sheet-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:11.5px;font-weight:650;
+  border:1px solid var(--line);color:var(--txt2);background:rgba(148,163,184,.10)}
+.badge.ai{color:#c7d2fe;background:rgba(165,180,252,.14);border-color:rgba(165,180,252,.30)}
+.badge.dev{color:#bbf7d0;background:rgba(134,239,172,.12);border-color:rgba(134,239,172,.28)}
+.badge.git{color:#bfdbfe;background:rgba(147,197,253,.13);border-color:rgba(147,197,253,.30)}
+.sheet-p{margin:0 0 10px;font-size:14.5px;font-weight:500;line-height:1.7;color:var(--txt2)}
+.sheet-meta{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line-soft);display:grid;grid-template-columns:72px 1fr;
+  gap:6px 12px;font-size:13px}
+.sheet-meta dt{color:var(--muted);font-weight:600;font-size:12.5px}
+.sheet-meta dd{margin:0;color:var(--txt2);word-break:break-all}
+.openbtn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:46px;margin-top:16px;
+  border-radius:11px;background:rgba(147,197,253,.16);border:1px solid rgba(147,197,253,.4);color:#dbeafe;
+  font-size:14.5px;font-weight:650}
+.openbtn:active{background:rgba(147,197,253,.26)}
+.openbtn.off{opacity:.45;pointer-events:none}
+.foot{margin-top:14px;font-size:11.5px;color:#64748b;line-height:1.6;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.4"/><path d="M12 12l6.4-6.4"/>
+      </svg>
+    </div>
+    <div class="brand">
+      <h1>DEV RADAR</h1>
+      <p id="subTitle">오늘의 AI · 개발 · GitHub</p>
+    </div>
+    <div class="tools">
+      <button class="iconbtn" id="refresh" type="button" aria-label="새로고침" title="새로고침">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="status">
+    <span class="live off" id="live"><i></i><span id="liveTxt">연결 중</span></span>
+    <span class="supd" id="upd">갱신 시각 확인 중</span>
+  </div>
+
+  <div class="chips" id="chips">
+    <button class="chip on" type="button" data-cat="all">전체 <span class="c" id="cAll"></span></button>
+    <button class="chip" type="button" data-cat="AI">AI</button>
+    <button class="chip" type="button" data-cat="개발">개발</button>
+    <button class="chip" type="button" data-cat="GitHub">GitHub</button>
+  </div>
+
+  <div class="card">
+    <div class="daybar"><b id="dayTxt">오늘</b><span id="daySub">6건</span><span class="n" id="dayN"></span></div>
+    <div id="list"><div class="empty">불러오는 중…</div></div>
+  </div>
+
+  <p class="foot" id="foot">행동대장이 매일 아침 새 항목으로 갱신합니다 · 원문은 ↗ 에서 열립니다</p>
+</div>
+
+<div class="sheet-wrap" id="sheetWrap" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <div class="sheet-h">
+      <h3 id="sheetTitle">항목</h3>
+      <button class="sheet-x" type="button" id="sheetX" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-b" id="sheetBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var DB = "https://seonongs-hq-default-rtdb.firebaseio.com/dev_radar.json";
+
+  /* 내장 폴백 — 2026-11-30 기준 실제 항목 (Firebase 읽기 실패 시 표시) */
+  var SEED = {
+    date: "2026-11-30",
+    updated_at: "2026-11-30T00:55:00+09:00",
+    items: [
+      { tag:"AI", text:"앤트로픽 'Claude Ship' — PR 리뷰·수정·승인까지 AI가 맡는다",
+        sub:"코드 리뷰 + PR 스튜어드 + 클로드 어프루벌스(정책 파일대로 통상 변경 자동 승인) 베타. 클로드 팀·엔터프라이즈 저장소 대상.",
+        src:"메타뉴스", at:"11-28", url:"https://www.metanews.co.kr/news/articleView.html?idxno=28996" },
+      { tag:"AI", text:"구글, AI 에이전트의 워크스페이스 접근에 MCP 의무화·유료화",
+        sub:"2027-02-01부터 MCP 서버 경유 필수, 04-01부터 대규모 에이전트 개발자에 사용료. 기업·개발자 반발.",
+        src:"디지털투데이", at:"11-29", url:"https://www.digitaltoday.co.kr/news/articleView.html?idxno=719020" },
+      { tag:"GitHub", text:"elementalsouls/Claude-BugHunter — 오늘 1,219★로 1위",
+        sub:"버그헌팅·레드팀용 Claude Code 스킬 85종, 슬래시 커맨드 16종, 공개 리포트 패턴 681개.",
+        src:"GitHub Trending", at:"11-30", url:"https://github.com/elementalsouls/Claude-BugHunter" },
+      { tag:"GitHub", text:"obra/superpowers — 에이전트 스킬 프레임워크, 오늘 825★",
+        sub:"에이전트 스킬·소프트웨어 개발 방법론 프레임워크. 트렌딩 2위, 하루 825★.",
+        src:"GitHub Trending", at:"11-30", url:"https://github.com/obra/superpowers" },
+      { tag:"개발", text:"PocketBase, GitHub 떠나 자체 호스팅으로 이전",
+        sub:"오픈소스 백엔드 PocketBase가 저장소·이슈 트래커를 자체 호스팅으로 옮긴다. HN 371점·댓글 190개.",
+        src:"Hacker News", at:"11-30", url:"https://github.com/pocketbase/pocketbase/issues/7872" },
+      { tag:"AI", text:"바이트댄스·홍콩대, 에이전트 강화학습 'Laminar' 오픈소스",
+        sub:"SWE-bench Verified 해결률 46.6→52.2%, GPU 사용 시간 64%·학습 샘플 33% 절감. Apache 2.0.",
+        src:"AI타임스", at:"11-28", url:"https://www.aitimes.com/news/articleView.html?idxno=217894" }
+    ]
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var state = { data:null, cat:"all", live:false };
+  var es = null, retryT = null, tries = 0;
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function safeUrl(u){
+    var s = String(u || "").trim();
+    return /^https?:\/\//i.test(s) ? s : "";
+  }
+  function objOf(v){ return (v && typeof v === "object") ? v : {}; }
+  function arrOf(v){ return Array.isArray(v) ? v : []; }
+  function catClass(t){
+    if(t === "AI") return "ai";
+    if(t === "GitHub") return "git";
+    return "dev";
+  }
+  function todayKST(){
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    var wd = ["일","월","화","수","목","금","토"][d.getUTCDay()];
+    return { iso: d.toISOString().slice(0, 10), label: (d.getUTCMonth() + 1) + "/" + d.getUTCDate() + " (" + wd + ")" };
+  }
+  function hhmm(iso){
+    if(!iso) return "";
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return String(iso);
+    var k = new Date(d.getTime() + 9 * 3600 * 1000);
+    function p(n){ return (n < 10 ? "0" : "") + n; }
+    return (k.getUTCMonth() + 1) + "/" + k.getUTCDate() + " " + p(k.getUTCHours()) + ":" + p(k.getUTCMinutes());
+  }
+
+  function setLive(on, txt){
+    state.live = on;
+    var el = $("live");
+    el.classList.toggle("off", !on);
+    $("liveTxt").textContent = txt;
+  }
+
+  function items(){ return arrOf(objOf(state.data).items); }
+
+  function render(){
+    var d = objOf(state.data);
+    var all = items();
+    var t = todayKST();
+    var counts = { AI:0, "개발":0, GitHub:0 };
+    all.forEach(function(it){ if(counts[it.tag] != null) counts[it.tag]++; });
+
+    $("cAll").textContent = all.length;
+    $("subTitle").textContent = "오늘의 AI · 개발 · GitHub";
+    $("dayTxt").textContent = (d.date || t.iso);
+    var shown = (state.cat === "all") ? all : all.filter(function(it){ return it.tag === state.cat; });
+    $("daySub").textContent = shown.length + "건" + (state.cat === "all" ? "" : " · " + state.cat);
+    $("dayN").textContent = "UPDATED " + hhmm(d.updated_at || "");
+    $("upd").textContent = d.updated_at ? ("갱신 " + hhmm(d.updated_at)) : "갱신 시각 없음";
+
+    if(!shown.length){
+      $("list").innerHTML = '<div class="empty">이 분류의 항목이 아직 없습니다.</div>';
+      return;
+    }
+    $("list").innerHTML = shown.map(function(it, i){
+      var u = safeUrl(it.url);
+      return '<button class="nrow" type="button" data-i="' + all.indexOf(it) + '">' +
+        '<span class="nrow-tag ' + catClass(it.tag) + '">' + esc(it.tag || "기타") + '</span>' +
+        '<span class="nrow-body">' +
+          '<span class="nrow-title">' + esc(it.text || it.title || "") + '</span>' +
+          (it.sub ? '<span class="nrow-sub">' + esc(it.sub) + '</span>' : '') +
+          '<span class="nrow-src"><em>' + esc(it.src || "출처") + '</em>' + (it.at ? '<em>·</em><em>' + esc(it.at) + '</em>' : '') + '</span>' +
+        '</span>' +
+        '<span class="nrow-go' + (u ? "" : " off") + '" aria-hidden="true">↗</span>' +
+      '</button>';
+    }).join("");
+  }
+
+  function openSheet(it){
+    if(!it) return;
+    var u = safeUrl(it.url);
+    $("sheetTitle").textContent = it.text || "항목";
+    $("sheetBody").innerHTML =
+      '<div class="sheet-tags"><span class="badge ' + catClass(it.tag) + '">' + esc(it.tag || "기타") + '</span>' +
+        (it.at ? '<span class="badge">' + esc(it.at) + '</span>' : '') +
+        (it.src ? '<span class="badge">' + esc(it.src) + '</span>' : '') + '</div>' +
+      '<p class="sheet-p">' + esc(it.sum || it.sub || "") + '</p>' +
+      (it.sub && it.sum ? '<p class="sheet-p">' + esc(it.sub) + '</p>' : '') +
+      '<dl class="sheet-meta">' +
+        '<dt>출처</dt><dd>' + esc(it.src || "-") + '</dd>' +
+        '<dt>게시</dt><dd>' + esc(it.at || "-") + '</dd>' +
+        '<dt>링크</dt><dd>' + esc(u || "원문 링크 없음") + '</dd>' +
+      '</dl>' +
+      (u ? '<a class="openbtn" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a>'
+         : '<a class="openbtn off">원문 링크 없음</a>');
+    $("sheetWrap").hidden = false;
+  }
+  function closeSheet(){ $("sheetWrap").hidden = true; }
+
+  /* ---- 데이터 ---- */
+  function applyPayload(raw){
+    if(!raw || typeof raw !== "object") return false;
+    var d = (raw.data !== undefined && raw.path !== undefined) ? raw.data : raw;
+    if(!d || typeof d !== "object" || !Array.isArray(d.items)) return false;
+    state.data = d;
+    return true;
+  }
+
+  function startStream(){
+    if(!window.EventSource) return false;
+    try { es = new EventSource(DB); } catch(e){ return false; }
+    es.onopen = function(){ tries = 0; setLive(true, "LIVE · Firebase"); };
+    es.onmessage = function(ev){
+      try {
+        var msg = JSON.parse(ev.data);
+        if(applyPayload(msg)){ setLive(true, "LIVE · Firebase"); render(); }
+      } catch(e){}
+    };
+    es.onerror = function(){
+      if(es){ try { es.close(); } catch(e){} es = null; }
+      tries++;
+      if(tries === 1){ setLive(false, "불러오는 중"); fetchOnce(); }
+      if(tries <= 3) setTimeout(startStream, 3000 * tries);
+      else if(!state.live){ setLive(false, "내장 데이터"); render(); }
+    };
+    return true;
+  }
+
+  function fetchOnce(){
+    fetch(DB, { cache:"no-store" }).then(function(r){
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function(j){
+      if(applyPayload(j)){ setLive(true, "LIVE · Firebase"); render(); }
+      else throw new Error("빈 노드");
+    }).catch(function(){
+      if(!state.data){ state.data = SEED; }
+      setLive(false, state.data === SEED ? "내장 데이터" : "오프라인 캐시");
+      render();
+    });
+  }
+
+  /* ---- 이벤트 ---- */
+  $("list").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".nrow") : null;
+    if(!b) return;
+    openSheet(items()[parseInt(b.getAttribute("data-i"), 10)]);
+  });
+  $("sheetX").addEventListener("click", closeSheet);
+  $("sheetWrap").addEventListener("click", function(e){
+    if(e.target === $("sheetWrap")) closeSheet();
+  });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeSheet(); });
+  $("chips").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".chip") : null;
+    if(!b) return;
+    state.cat = b.getAttribute("data-cat");
+    Array.prototype.forEach.call($("chips").querySelectorAll(".chip"), function(x){ x.classList.toggle("on", x === b); });
+    render();
+  });
+  $("refresh").addEventListener("click", function(){
+    var btn = $("refresh");
+    btn.classList.add("spin");
+    setTimeout(function(){ btn.classList.remove("spin"); }, 900);
+    if(es){ try { es.close(); } catch(e){} es = null; }
+    tries = 0;
+    setLive(false, "새로고침 중");
+    fetchOnce();
+    setTimeout(startStream, 800);
+  });
+
+  /* ---- 시작 ---- */
+  state.data = SEED;
+  render();
+  setLive(false, "연결 중");
+  if(!startStream()) fetchOnce();
+  setTimeout(function(){ if(!state.live) fetchOnce(); }, 2500);
+})();
+</script>
+</body>
+</html>

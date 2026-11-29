@@ -1783,9 +1783,9 @@ a.lrow .chev{color:#64748b}
     });
   }
 
-  function dpDelete(key){
+  function dpDelete(key, shownLabel){
     var st = dpSource()[key] || {};
-    var label = st.label || key;
+    var label = shownLabel || st.label || key;
     if (!window.confirm("‘" + label + "’ 항목을 재고에서 삭제할까요?")) return;
     fbWrite("/office_state/diaper_stock/" + encodeURIComponent(key), "DELETE", null).then(function(){
       if (isObj(state.diaper_stock)) delete state.diaper_stock[key];
@@ -2113,7 +2113,11 @@ a.lrow .chev{color:#64748b}
       inp.value = Math.max(0, Math.min(9999, v));
     });
     delegate("infoBody", "#dpSave", function(){ dpSaveStock(); });
-    delegate("infoBody", "[data-dpd]", function(t){ dpDelete(t.getAttribute("data-dpd")); });
+    delegate("infoBody", "[data-dpd]", function(t){
+      var row = t.closest ? t.closest(".dp-edit-row") : null;
+      var h = row ? row.querySelector(".dp-edit-h b") : null;
+      dpDelete(t.getAttribute("data-dpd"), h ? h.textContent.trim() : "");
+    });
     delegate("mktBox", "[data-grp]", function(t){ openMarket(+t.getAttribute("data-grp"), +t.getAttribute("data-item")); });
     delegate("dealBox", "[data-deal]", function(t){ openDeal(+t.getAttribute("data-deal")); });
 

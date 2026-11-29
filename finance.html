@@ -660,7 +660,6 @@ body:not(.locked) .lock{display:none}
       var n = arr.filter(function(x){ return x.cat === c; }).length;
       if (n) chips.push('<span class="chip">' + c + " " + n + "</span>");
     });
-    if (noAmt) chips.push('<span class="chip warn">금액 미입력 ' + noAmt + "</span>");
     $("chips").innerHTML = chips.join("");
 
     renderDday(arr);

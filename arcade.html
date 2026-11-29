@@ -336,6 +336,129 @@ body::before{
   .portal.has-notice .cards{gap:5px}
   .portal.has-notice .card{padding:6px 11px}
 }
+
+/* ============================================================
+   2000년대 오락실 캐비닛 스킨 — 오락실 포털
+   네오지오·KOF 오락실 캐비닛 감성 / 가독성·대비 최우선
+   ============================================================ */
+:root{
+  --arc-c:#00e5ff; --arc-p:#ff3b6b; --arc-y:#ffd60a; --arc-g:#2ee59d;
+}
+body{
+  background:
+    radial-gradient(120% 62% at 50% -12%, rgba(0,229,255,.14), rgba(0,0,0,0) 58%),
+    radial-gradient(96% 54% at 50% 112%, rgba(255,59,107,.13), rgba(0,0,0,0) 58%),
+    linear-gradient(180deg,#111524 0%,#090b12 50%,#06070c 100%) !important;
+  background-attachment:fixed !important;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(rgba(130,180,255,.16) 1px, rgba(0,0,0,0) 1.35px);
+  background-size:18px 18px;opacity:.32;
+}
+body::after{
+  content:"";position:fixed;left:0;right:0;bottom:0;height:180px;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,59,107,0),rgba(255,59,107,.07));
+}
+
+/* ---------- 상단 베젤 ---------- */
+.top{
+  background:linear-gradient(180deg,rgba(27,36,58,.97),rgba(11,16,27,.97)) !important;
+  border:1px solid rgba(0,229,255,.24) !important;
+  box-shadow:0 3px 0 rgba(0,0,0,.6), 0 10px 22px rgba(0,0,0,.45),
+             inset 0 1px 0 rgba(255,255,255,.10), inset 0 0 22px rgba(0,229,255,.06) !important;
+  position:relative;
+}
+.top::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,229,255,0),rgba(0,229,255,.75),rgba(255,59,107,.65),rgba(0,229,255,0));
+}
+.mark{
+  background:radial-gradient(circle at 30% 25%,#2a2410,#10131c) !important;
+  border:1px solid rgba(255,214,10,.38) !important;color:var(--arc-y) !important;
+  box-shadow:0 0 16px rgba(255,214,10,.22), inset 0 0 12px rgba(255,214,10,.12);
+}
+.brand h1{color:#fff;text-shadow:0 0 18px rgba(0,229,255,.30), 0 2px 0 rgba(0,0,0,.55)}
+.brand p b{color:#ffe07a !important}
+.rbtn{
+  background:linear-gradient(180deg,#2a3855,#151d2e) !important;
+  border:1px solid rgba(255,255,255,.16) !important;
+  box-shadow:0 2px 0 rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.15) !important;
+  transition:transform .06s ease, box-shadow .06s ease !important;
+}
+.rbtn:active{transform:translateY(2px) !important;box-shadow:0 0 0 rgba(0,0,0,.5) !important}
+
+/* ---------- GAMES 머리줄 + INSERT COIN 칩 ---------- */
+.shead .lb{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:10.5px;letter-spacing:.2em;color:#8ea6c8 !important;
+}
+.cab-chip{
+  display:inline-flex;align-items:center;gap:4px;height:15px;padding:0 6px;border-radius:4px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:#ffe3a6;background:linear-gradient(180deg,rgba(255,59,107,.20),rgba(255,59,107,.07));
+  border:1px solid rgba(255,59,107,.34);
+}
+.cab-chip i{
+  width:4px;height:4px;border-radius:50%;background:var(--arc-y);
+  box-shadow:0 0 5px var(--arc-y);animation:cabblink 1.15s steps(1,end) infinite;
+}
+@keyframes cabblink{0%,49%{opacity:1}50%,100%{opacity:.18}}
+.shead .cnt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;letter-spacing:.06em;color:#7f93b5 !important}
+
+/* ---------- 게임 카드 = 미니 캐비닛 ---------- */
+.card{
+  background:linear-gradient(180deg,#151d2e 0%,#0e1421 100%) !important;
+  border:1px solid rgba(255,255,255,.10) !important;
+  box-shadow:inset 3px 0 0 rgba(var(--ac),.9),
+             0 3px 0 rgba(0,0,0,.55), 0 10px 20px rgba(0,0,0,.32),
+             inset 0 1px 0 rgba(255,255,255,.07) !important;
+  transition:transform .06s ease, box-shadow .06s ease, background .15s ease !important;
+}
+.card:active{
+  transform:translateY(3px) !important;
+  box-shadow:inset 3px 0 0 rgba(var(--ac),.9), 0 0 0 rgba(0,0,0,.5),
+             0 4px 10px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05) !important;
+}
+.ic{
+  background:radial-gradient(circle at 30% 25%, rgba(var(--ac),.30), rgba(var(--ac),.10)) !important;
+  border:1px solid rgba(var(--ac),.45) !important;
+  box-shadow:0 0 14px rgba(var(--ac),.22), inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+.nm{text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.bdg.new{
+  background:linear-gradient(180deg,#ffe45c,#ffc400) !important;color:#241800 !important;
+  box-shadow:0 0 10px rgba(255,214,10,.35), 0 1px 0 rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.bdg.hot{background:linear-gradient(180deg,#7fe3ff,#00c8e0) !important;color:#03202a !important}
+.go{color:rgba(var(--ac),.95) !important}
+
+/* ---------- 하단 사이드 버튼 ---------- */
+.rst{
+  background:linear-gradient(180deg,rgba(42,56,85,.9),rgba(19,26,41,.9)) !important;
+  border:1px solid rgba(255,255,255,.16) !important;color:#dbe7fb !important;
+  box-shadow:0 2px 0 rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12) !important;
+  transition:transform .06s ease, box-shadow .06s ease !important;
+}
+.rst:active{transform:translateY(2px) !important;box-shadow:0 0 0 rgba(0,0,0,.4) !important}
+.rst.hbtn{
+  border-color:rgba(0,229,255,.40) !important;color:#c8f4ff !important;
+  background:linear-gradient(180deg,rgba(0,229,255,.16),rgba(0,150,180,.10)) !important;
+}
+/* 공지 배너 */
+.notice{
+  background:linear-gradient(180deg,rgba(255,214,10,.14),rgba(255,214,10,.05)) !important;
+  border:1px solid rgba(255,214,10,.38) !important;color:#ffe9b0 !important;
+}
+.notice i{background:var(--arc-y) !important}
+/* 기록 모달 */
+.hsheet{background:linear-gradient(180deg,#161f31,#0b101b) !important;border-color:rgba(0,229,255,.20) !important}
+.htabs{background:rgba(255,255,255,.04) !important}
+.htabs .tab.on{background:linear-gradient(180deg,#4df0ff,#00c8e0) !important;color:#03202a !important}
+.hrow{border-color:rgba(255,255,255,.08) !important}
+.cs{background:linear-gradient(180deg,#161f31,#0b101b) !important}
+
 </style>
 </head>
 <body>
@@ -362,7 +485,7 @@ body::before{
 
   <div class="stage">
     <section aria-label="게임">
-      <div class="shead"><span class="lb">GAMES</span><span class="cnt"><span id="gamesCount">7 TITLES</span> · <span id="statPillTxt">READY</span></span></div>
+      <div class="shead"><span class="lb">GAMES<span class="cab-chip"><i></i>INSERT COIN</span></span><span class="cnt"><span id="gamesCount">7 TITLES</span> · <span id="statPillTxt">READY</span></span></div>
       <div class="cards" id="aCards"></div>
     </section>
   </div>

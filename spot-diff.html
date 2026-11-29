@@ -481,6 +481,243 @@
     .foundrow{min-height:32px}
     .gfoot .hintbtn{height:42px}
   }
+/* ============================================================
+   2000년대 오락실 캐비닛 스킨 (RETRO ARCADE CABINET)
+   - 네오지오·KOF·철권 오락실 캐비닛 감성
+   - 원칙: 스캔라인·블러 없음, 글자 대비는 오히려 강화
+   - 공통 규격: ‹ 홈(좌) · ♪ 🔊 ↻(우) · 하단 엄지존 푸시버튼
+   ============================================================ */
+:root{
+  --arc-c:#00e5ff;      /* 시안 네온 */
+  --arc-p:#ff3b6b;      /* 핫핑크 */
+  --arc-y:#ffd60a;      /* 아케이드 옐로 */
+  --arc-g:#2ee59d;      /* 에메랄드 */
+  --cab-hi:#141b2b; --cab-lo:#06070c;
+}
+html{background:#090b12}
+body{
+  background:
+    radial-gradient(120% 62% at 50% -12%, rgba(0,229,255,.13), rgba(0,0,0,0) 58%),
+    radial-gradient(96% 52% at 50% 112%, rgba(255,59,107,.12), rgba(0,0,0,0) 58%),
+    linear-gradient(180deg,#111524 0%,#090b12 50%,#06070c 100%) !important;
+  background-attachment:fixed !important;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(rgba(130,180,255,.16) 1px, rgba(0,0,0,0) 1.35px);
+  background-size:18px 18px;opacity:.32;
+}
+#app,.screen,.lobby-scroll{background:transparent !important}
+
+/* ---------- 상단 베젤 바 (전 게임 동일 규격) ---------- */
+.portal-dock{
+  display:flex !important;align-items:center !important;justify-content:flex-start !important;gap:6px !important;
+  top:calc(env(safe-area-inset-top,0px) + 16px) !important;
+  left:9px !important;right:9px !important;max-width:412px !important;
+  height:48px !important;padding:0 9px !important;border-radius:14px !important;
+  background:linear-gradient(180deg,rgba(27,36,58,.97),rgba(11,16,27,.97)) !important;
+  border:1px solid rgba(0,229,255,.22) !important;
+  box-shadow:0 3px 0 rgba(0,0,0,.6), 0 10px 22px rgba(0,0,0,.45),
+             inset 0 1px 0 rgba(255,255,255,.10), inset 0 0 22px rgba(0,229,255,.06) !important;
+}
+.portal-dock::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,229,255,0),rgba(0,229,255,.75),rgba(255,59,107,.65),rgba(0,229,255,0));
+}
+.portal-dock .portal-pill{margin-right:auto !important}
+.portal-pill{
+  width:54px !important;height:32px !important;border-radius:10px !important;
+  background:linear-gradient(180deg,#2a3855,#151d2e) !important;
+  border:1px solid rgba(255,255,255,.16) !important;color:#eaf2ff !important;
+  box-shadow:0 2px 0 rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.15) !important;
+  transition:transform .06s ease, box-shadow .06s ease !important;
+}
+.portal-pill .chev{color:var(--arc-c) !important;font-size:15px !important}
+.portal-pill:active{transform:translateY(2px) !important;box-shadow:0 0 0 rgba(0,0,0,.5) !important}
+.aa-seg{
+  height:32px !important;border-radius:9px !important;
+  background:linear-gradient(180deg,#111a2b,#0b1220) !important;
+  border:1px solid rgba(255,255,255,.14) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 2px 0 rgba(0,0,0,.5) !important;
+}
+.aa-btn{width:26px !important;height:30px !important}
+.cab-rf{
+  flex:0 0 auto;width:32px;height:32px;padding:0;border-radius:10px;line-height:1;
+  display:flex;align-items:center;justify-content:center;pointer-events:auto;
+  font-size:14px;font-weight:900;color:#dbe7fb;
+  background:linear-gradient(180deg,#2a3855,#151d2e);border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 2px 0 rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.15);
+  -webkit-appearance:none;appearance:none;
+}
+.cab-rf:active{transform:translateY(2px);box-shadow:0 0 0 rgba(0,0,0,.5)}
+.cab-rf.spin{animation:cabspin .7s linear}
+@keyframes cabspin{to{transform:rotate(360deg)}}
+
+/* ---------- 캐비닛 마퀴 (INSERT COIN · 1P vs 2P · 1 CREDIT) ---------- */
+.cab-marq{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;max-width:315px;height:24px;margin:0 auto 9px;padding:0 9px;
+  border-radius:7px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:8.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:#ffd0dc;background:linear-gradient(180deg,rgba(255,59,107,.18),rgba(255,59,107,.06));
+  border:1px solid rgba(255,59,107,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+.cab-marq .cm-coin{display:inline-flex;align-items:center;gap:4px;color:#ffe3a6}
+.cab-marq .cm-coin i{
+  width:5px;height:5px;border-radius:50%;background:var(--arc-y);
+  box-shadow:0 0 6px var(--arc-y);animation:cabblink 1.15s steps(1,end) infinite;
+}
+@keyframes cabblink{0%,49%{opacity:1}50%,100%{opacity:.18}}
+.cab-marq .cm-vs b{color:#fff;font-weight:900;padding:0 1px}
+.cab-marq .cm-stg{color:#9de9ff}
+
+/* ---------- 브랜드 · 캐비닛 패널 ---------- */
+.brand h1{color:#fff !important;text-shadow:0 0 20px rgba(0,229,255,.32), 0 2px 0 rgba(0,0,0,.55)}
+.brand .sub{color:#9fb0cb !important}
+.brand .crown{
+  background:radial-gradient(circle at 30% 25%,#1b2b47,#0b1120) !important;
+  border:1px solid rgba(0,229,255,.32) !important;
+  box-shadow:0 0 18px rgba(0,229,255,.18), inset 0 0 14px rgba(0,229,255,.10) !important;
+}
+.card{
+  position:relative;
+  background:linear-gradient(180deg,#151d2e 0%,#0e1421 100%) !important;
+  border:1px solid rgba(255,255,255,.10) !important;
+  box-shadow:0 3px 0 rgba(0,0,0,.5), 0 12px 26px rgba(0,0,0,.35),
+             inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+
+/* ---------- 세그먼트 = 슬롯 + 점등 버튼 ---------- */
+.seg{
+  background:linear-gradient(180deg,#080d16,#111a29) !important;
+  border:1px solid rgba(255,255,255,.10) !important;
+  box-shadow:inset 0 2px 7px rgba(0,0,0,.65), inset 0 -1px 0 rgba(255,255,255,.05) !important;
+}
+.seg button{color:#a9b9d2 !important}
+.seg button.on{
+  background:linear-gradient(180deg,#4df0ff 0%,#00d5ef 55%,#00b6cf 100%) !important;
+  color:#03202a !important;font-weight:900 !important;
+  box-shadow:0 0 0 1px rgba(0,229,255,.85) inset, 0 0 15px rgba(0,229,255,.40),
+             inset 0 1px 0 rgba(255,255,255,.75) !important;
+}
+
+/* ---------- 아케이드 푸시 버튼 (하단 엄지존) ---------- */
+.primary,.quick{
+  border-radius:12px !important;
+  background:linear-gradient(180deg,#ffe45c 0%,#ffc400 52%,#efa300 100%) !important;
+  border:1px solid #6d4500 !important;color:#231700 !important;
+  box-shadow:0 4px 0 #7d4e00, 0 9px 18px rgba(255,196,0,.22),
+             inset 0 1px 0 rgba(255,255,255,.8), inset 0 -2px 0 rgba(120,70,0,.22) !important;
+  text-shadow:0 1px 0 rgba(255,255,255,.35);
+  transition:transform .06s ease, box-shadow .06s ease !important;
+}
+.primary:active,.quick:active{
+  transform:translateY(4px) !important;
+  box-shadow:0 0 0 #7d4e00, 0 2px 6px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.55) !important;
+}
+.primary:disabled,.quick:disabled{
+  background:linear-gradient(180deg,#242f45,#161d2b) !important;
+  border-color:rgba(255,255,255,.12) !important;color:#8fa0ba !important;text-shadow:none;
+  box-shadow:0 3px 0 #0a0e16, inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+.primary:disabled em,.quick:disabled em{color:#7f8ea8 !important}
+.quick em{color:#5a4104 !important}
+
+/* 보조 버튼(규칙·초기화) = 캐비닛 사이드 버튼 */
+.ghost,.rls-open{
+  border-radius:10px !important;
+  background:linear-gradient(180deg,rgba(42,56,85,.9),rgba(19,26,41,.9)) !important;
+  border:1px solid rgba(255,255,255,.16) !important;color:#e3ecfa !important;
+  box-shadow:0 2px 0 rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12) !important;
+  transition:transform .06s ease, box-shadow .06s ease !important;
+}
+.ghost:active,.rls-open:active{transform:translateY(2px) !important;box-shadow:0 0 0 rgba(0,0,0,.4) !important}
+
+/* ---------- 입력 필드 = 캐비닛 화면 ---------- */
+.npick .ninput,.roomrow input,.invite .link{
+  background:#070c14 !important;border:1px solid rgba(0,229,255,.22) !important;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.7) !important;color:#f2f8ff !important;
+}
+.npick .ninput:focus,.roomrow input:focus{
+  border-color:rgba(0,229,255,.7) !important;box-shadow:0 0 0 3px rgba(0,229,255,.14), inset 0 2px 8px rgba(0,0,0,.7) !important;
+}
+
+/* ---------- 게임 화면 크롬 ---------- */
+.ghead .gtitle{color:#eef5ff !important}
+.pill{
+  background:rgba(0,229,255,.10) !important;border:1px solid rgba(0,229,255,.30) !important;
+  color:#a6eeff !important;
+}
+.status{
+  background:linear-gradient(180deg,rgba(9,14,23,.92),rgba(15,22,35,.92)) !important;
+  border:1px solid rgba(255,255,255,.10) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05) !important;
+}
+.status .tbar{height:4px !important;background:rgba(255,255,255,.08) !important;border-radius:0 0 10px 10px}
+.status .tbar i{background:linear-gradient(90deg,var(--arc-c),var(--arc-y) 65%,var(--arc-p)) !important;
+  box-shadow:0 0 8px rgba(0,229,255,.45)}
+.status .clock{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.banner.show{
+  background:linear-gradient(100deg,rgba(255,214,10,.13),rgba(0,229,255,.10)) !important;
+  border-color:rgba(255,214,10,.34) !important;color:#fff5e3 !important;
+}
+.gfoot .primary,.gfoot .quick{height:48px !important}
+
+/* ---------- 모달 · 시트 = 캐비닛 패널 ---------- */
+.rls-box,.modal,.cs,.res-sheet,.msheet{
+  background:linear-gradient(180deg,#161f31,#0c1220) !important;
+  border:1px solid rgba(255,255,255,.13) !important;
+  box-shadow:0 18px 42px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+.rls-list .n{background:linear-gradient(180deg,#4df0ff,#00b6cf) !important;color:#03202a !important;font-weight:900}
+#toast,.toast{
+  background:linear-gradient(180deg,#1b2437,#0e1522) !important;
+  border:1px solid rgba(0,229,255,.30) !important;color:#eaf4ff !important;
+  box-shadow:0 10px 24px rgba(0,0,0,.55), 0 0 14px rgba(0,229,255,.14) !important;
+}
+
+/* ---------- 하단 엄지존 CTA 도크 (7종 공통) ---------- */
+.cab-dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  display:flex;flex-direction:column;gap:8px;
+  padding:12px 14px calc(env(safe-area-inset-bottom,0px) + 10px);
+  background:linear-gradient(180deg,rgba(9,13,20,0),rgba(9,13,20,.88) 26%,rgba(6,9,14,.98));
+  pointer-events:none;
+}
+.cab-dock > *{pointer-events:auto;width:100%;max-width:402px;margin-left:auto !important;margin-right:auto !important}
+.cab-dock .quick{margin-top:0 !important;height:56px !important}
+.cab-dock .primary{margin-top:0 !important;height:52px !important}
+.cab-dock .rls-open{margin-top:0 !important;height:44px !important}
+.cab-dock .qmsg{margin:2px 0 0 !important;text-align:center !important}
+.cab-dock .roomclose{margin:0 !important}
+.lobby-inner{padding-bottom:166px !important}
+@media (max-height:700px){
+  .cab-dock{padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 8px);gap:6px}
+  .cab-dock .quick{height:50px !important}
+  .cab-dock .primary{height:46px !important}
+  .cab-dock .rls-open{height:40px !important}
+  .lobby-inner{padding-bottom:146px !important}
+}
+
+/* 로비 상단 여백 — 베젤 바(48px)에 맞춤 */
+.lobby-inner{padding-top:66px !important}
+@media (max-height:700px){
+  .lobby-inner{padding-top:60px !important;gap:7px !important}
+  .cab-marq{display:none}
+  .fld{margin-top:6px !important}
+  .card{padding:10px 11px !important}
+  .primary,.quick{height:46px !important;margin-top:8px !important}
+  .primary{font-size:15.5px !important}
+  .brand h1{font-size:21px !important;margin-top:5px !important}
+  .brand .crown{width:44px !important;height:44px !important}
+  .brand .crown svg{width:25px !important;height:25px !important}
+  .brand .sub{margin-top:5px !important;font-size:11px !important}
+  .qmsg{margin-top:6px !important;font-size:11px !important}
+}
+@media (max-height:640px){
+  .cab-marq{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -531,7 +768,7 @@
         <div class="pane hide" id="paneLocal">
           <div class="fld"><span>P1 닉네임</span><div class="npick"><input id="nameA" maxlength="10" value="" placeholder="닉네임 직접 입력" autocomplete="off" class="ninput"></div></div>
           <div class="fld"><span>P2 닉네임</span><div class="npick"><input id="nameB" maxlength="10" value="" placeholder="닉네임 직접 입력" autocomplete="off" class="ninput"></div></div>
-          <p class="tiny">같은 그림을 번갈아 <b>60초</b>씩 플레이합니다. 먼저 할 사람을 정하고, 차례마다 화면을 넘겨주세요.</p>
+          <p class="tiny">같은 그림을 번갈아 <b>제한 시간</b>만큼씩 플레이합니다. 먼저 할 사람을 정하고, 차례마다 화면을 넘겨주세요.</p>
         </div>
 
         <div class="pane hide" id="paneOnline">
@@ -565,6 +802,14 @@
           <div class="seg" id="fmtSeg">
             <button data-val="3" type="button">3라운드</button>
             <button class="on" data-val="5" type="button">5라운드</button>
+          </div>
+        </div>
+        <div class="fld"><span>제한 시간</span>
+          <div class="seg" id="secSeg">
+            <button data-val="45" type="button">45초</button>
+            <button class="on" data-val="60" type="button">60초</button>
+            <button data-val="90" type="button">90초</button>
+            <button data-val="0" type="button">무제한</button>
           </div>
         </div>
 
@@ -652,10 +897,10 @@
         <li><span class="n">1</span><span>위쪽 <b>원본</b>과 아래쪽 <b>틀린 그림</b>은 <b>정확히 5곳</b>이 다릅니다. 색이 바뀌었거나, 사라졌거나, 개수가 달라졌거나, 방향이 뒤집힌 곳입니다.</span></li>
         <li><span class="n">2</span><span>다른 곳을 <b>탭</b>하면 금색 동그라미로 표시되고 점수가 오릅니다. 어느 그림을 눌러도 됩니다 — 양쪽에 함께 표시됩니다.</span></li>
         <li><span class="n">3</span><span>엉뚱한 곳을 누르면 화면이 흔들리고 <b>−3초</b>. 라운드마다 <b>힌트 1회</b>로 아직 못 찾은 곳 하나를 반짝여 줍니다.</span></li>
-        <li><span class="n">4</span><span>라운드는 <b>60초</b>. 5곳을 다 찾으면 즉시 종료되고, 정해진 라운드가 끝나면 <b>더 많이 찾은 쪽</b>이 승리합니다. 동점이면 연장 라운드.</span></li>
+        <li><span class="n">4</span><span>라운드는 <b>45·60·90초·무제한</b> 중 선택. 5곳을 다 찾으면 즉시 종료되고, 정해진 라운드가 끝나면 <b>더 많이 찾은 쪽</b>이 승리합니다. 동점이면 연장 라운드.</span></li>
       </ol>
       <p class="rls-more">
-        <b>혼자</b>는 AI와 같은 그림에서 동시에 찾습니다. <b>한 기기</b>는 같은 그림을 번갈아 60초씩 플레이해 찾은 개수로 겨룹니다.
+        <b>혼자</b>는 AI와 같은 그림에서 동시에 찾습니다. <b>한 기기</b>는 같은 그림을 번갈아 제한 시간만큼 플레이해 찾은 개수로 겨룹니다.
         <b>온라인</b>은 같은 그림을 받아 실시간으로 먼저 찾는 사람이 그곳을 가져갑니다.
       </p>
       <button class="rls-btn" type="button" data-close>알겠습니다</button>
@@ -2426,7 +2671,7 @@ window.ARC = window.ARC || {
      ========================================================= */
   var DEF_A = window.DP ? DP.rnd() : 'P1';
   var DEF_B = window.DP ? DP.rnd(DEF_A) : 'P2';
-  var ROUND_SEC = 60, PENALTY = 3000, NDIFF = 5;
+  var ROUND_SEC = 60, ROUND_SEC_DEF = 60, PENALTY = 3000, NDIFF = 5;
   var VW = 340, VH = 230, PADTOP = 20;
 
   var S = {
@@ -2435,7 +2680,7 @@ window.ARC = window.ARC || {
     round: 0, stage: 0, score: [0, 0],
     phase: 'idle',                 // idle | play | break | over
     found: [],                     // [{i:diffIdx, s:seat}]
-    deadline: 0, total: ROUND_SEC * 1000,
+    deadline: 0, total: ROUND_SEC * 1000, roundSec: ROUND_SEC_DEF,
     wrong: [0, 0], hintUsed: [0, 0], hintIdx: -1, hintUntil: 0,
     turnSeat: 0, turnsDone: 0, turnScore: [0, 0], turnMiss: [[], []],
     history: [], queue: [],
@@ -2626,6 +2871,11 @@ window.ARC = window.ARC || {
       return;
     }
     var r = remainNow();
+    if (!S.deadline) {
+      if (el) { el.textContent = '∞'; el.classList.remove('warn'); }
+      if (bar) bar.style.width = '100%';
+      return;
+    }
     if (el) {
       el.textContent = fmtClock(r);
       el.classList.toggle('warn', r <= 10000);
@@ -2682,8 +2932,8 @@ window.ARC = window.ARC || {
   function startPlay(seat) {
     S.turnSeat = seat;
     S.phase = 'play';
-    S.total = ROUND_SEC * 1000;
-    S.deadline = Date.now() + S.total;
+    S.total = (S.roundSec || ROUND_SEC) * 1000;
+    S.deadline = S.roundSec ? Date.now() + S.total : 0;
     S._lastSec = -1;
     startTimer();
     renderHud();
@@ -2729,7 +2979,7 @@ window.ARC = window.ARC || {
 
   function penalize(seat) {
     S.wrong[seat] = (S.wrong[seat] || 0) + 1;
-    S.deadline = Math.max(Date.now() + 400, S.deadline - PENALTY);
+    S.deadline = S.deadline ? Math.max(Date.now() + 400, S.deadline - PENALTY) : 0;
     S.total = Math.max(1200, S.total - PENALTY);
     var card = $('#card' + (Math.random() < 0.5 ? 'A' : 'B'));
     if (card) {
@@ -3230,7 +3480,8 @@ window.ARC = window.ARC || {
       ph: S.phase, r: S.round, st: S.stage, rn: S.rounds,
       sc: S.score.slice(),
       f: S.found.map(function (x) { return [x.i, x.s]; }),
-      dl: Math.max(0, S.deadline - Date.now()),
+      dl: S.deadline ? Math.max(0, S.deadline - Date.now()) : 0,
+      rs: S.roundSec,
       names: S.names.slice(),
       hist: (S.phase === 'over') ? S.history : null
     };
@@ -3248,9 +3499,12 @@ window.ARC = window.ARC || {
     S.found = (s.f || []).map(function (a) { return { i: a[0], s: a[1] }; });
     S.phase = s.ph;
     if (s.hist) S.history = s.hist;
+    if (s.rs != null) S.roundSec = Number(s.rs) || 0;
     if (s.ph === 'play') {
-      S.total = Math.max(2000, s.dl);
-      S.deadline = Date.now() + s.dl;
+      if (S.roundSec) {
+        S.total = (S.roundSec || ROUND_SEC) * 1000;
+        S.deadline = Date.now() + s.dl;
+      } else { S.total = 0; S.deadline = 0; }
       startTimer();
     } else {
       stopTimer();
@@ -3562,6 +3816,8 @@ window.ARC = window.ARC || {
   function startPressed() {
     hideEnd();
     S.rounds = +($('#fmtSeg .on').dataset.val) || 5;
+    var _sb = $('#secSeg .on');
+    S.roundSec = _sb ? (+_sb.dataset.val || 0) : ROUND_SEC_DEF;
     S.score = [0, 0];
     S.round = 0;
     S.history = [];
@@ -3618,6 +3874,12 @@ window.ARC = window.ARC || {
     if (!b) return;
     S.rounds = +b.dataset.val;
     $$('#fmtSeg button').forEach(function (x) { x.classList.toggle('on', x === b); });
+  });
+  $('#secSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-val]');
+    if (!b) return;
+    S.roundSec = +b.dataset.val || 0;
+    $$('#secSeg button').forEach(function (x) { x.classList.toggle('on', x === b); });
   });
   $('#startBtn').addEventListener('click', startPressed);
   $('#quickBtn').addEventListener('click', quickStart);
@@ -3742,6 +4004,89 @@ window.ARC = window.ARC || {
     bind();
   }
   window.addEventListener("pageshow", function () { bind(); });
+})();
+</script>
+
+
+
+
+
+
+<script>
+/* ============================================================
+   CAB-SKIN 부트
+   1) 캐비닛 마퀴(INSERT COIN · 1P vs 2P · 1 CREDIT)
+   2) 헤더 ↻ (캐시 우회 새로고침)
+   3) 하단 엄지존 CTA 도크 — 주 버튼을 화면 아래 같은 자리로 모은다
+   ============================================================ */
+(function () {
+  function boot() {
+    var dock = document.querySelector('.portal-dock');
+    if (dock && !dock.querySelector('.cab-rf')) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cab-rf';
+      b.setAttribute('aria-label', '새로고침');
+      b.title = '새로고침';
+      b.textContent = '↻';
+      b.addEventListener('click', function () {
+        b.classList.add('spin');
+        var u = new URL(location.href);
+        u.searchParams.set('v', Date.now());
+        setTimeout(function () { location.replace(u.toString()); }, 110);
+      });
+      dock.appendChild(b);
+    }
+    var brand = document.querySelector('header.brand');
+    if (brand && !brand.querySelector('.cab-marq')) {
+      var m = document.createElement('div');
+      m.className = 'cab-marq';
+      m.setAttribute('aria-hidden', 'true');
+      m.innerHTML = '<span class="cm-coin"><i></i>INSERT COIN</span>' +
+                    '<span class="cm-vs">1P <b>VS</b> 2P</span>' +
+                    '<span class="cm-stg">1 CREDIT</span>';
+      brand.insertBefore(m, brand.firstChild);
+    }
+    /* 하단 CTA 도크 — 주 버튼(방 만들기/입장 · 대국 시작)과 게임 규칙을
+       화면 아래 엄지존 한 자리로 모은다. 이벤트는 노드를 옮겨도 유지된다. */
+    try {
+      var lobby = document.querySelector('#lobby') || document.querySelector('#home');
+      if (lobby && !lobby.querySelector('.cab-dock')) {
+        var quick = document.getElementById('quickBtn');
+        var qmsg = document.getElementById('quickMsg');
+        var roomClose = document.getElementById('roomClose');
+        var start = document.getElementById('startBtn');
+        var rules = document.querySelector('#lobby .card .rls-open, #home .card .rls-open');
+        if (quick || start) {
+          var cd = document.createElement('div');
+          cd.className = 'cab-dock';
+          [quick, qmsg, roomClose, start, rules].forEach(function (el) {
+            if (el) cd.appendChild(el);
+          });
+          lobby.appendChild(cd);
+          /* 도크 높이에 맞춰 스크롤 여백을 정확히 잡는다 (모드 전환 시에도) */
+          var syncPad = function () {
+            var inner = lobby.querySelector('.lobby-inner');
+            if (inner) inner.style.paddingBottom = (cd.offsetHeight + 12) + 'px';
+          };
+          if (window.ResizeObserver) { new ResizeObserver(syncPad).observe(cd); }
+          setTimeout(syncPad, 0);
+        }
+        /* 온라인 pane 이 숨겨지면 그 안에 있던 주 버튼도 함께 숨긴다 */
+        var pane = document.getElementById('paneOnline');
+        if (pane && quick && window.MutationObserver) {
+          var sync = function () {
+            quick.classList.toggle('hide', pane.classList.contains('hide'));
+            if (qmsg) qmsg.classList.toggle('hide', pane.classList.contains('hide'));
+          };
+          new MutationObserver(sync).observe(pane, { attributes: true, attributeFilter: ['class'] });
+          sync();
+        }
+      }
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
 </script>
 </body>

@@ -1,1 +1,180 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title></title></head><body></body></html>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="DEV TOOLS">
+<meta name="description" content="DEV TOOLS — 개발자 도구 6종.">
+<title>DEV TOOLS</title>
+<style>
+:root{
+  --bg:#0f172a;
+  --card:#162032;
+  --card-hover:#1b2740;
+  --line:rgba(148,163,184,.16);
+  --line-hover:rgba(148,163,184,.34);
+  --txt:#f8fafc;
+  --txt2:#cbd5e1;
+  --muted:#94a3b8;
+  --blue:#93c5fd;
+  --indigo:#a5b4fc;
+  --mint:#86efac;
+  --amber:#fde68a;
+  --rose:#fda4af;
+  --sky:#7dd3fc;
+  --mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono","D2Coding",monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{
+  color:var(--txt);background:var(--bg);font-size:15px;line-height:1.5;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",system-ui,"Malgun Gothic",sans-serif;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:inherit;text-decoration:none}
+
+/* ---------- 상단 ---------- */
+.top{border-bottom:1px solid var(--line);background:rgba(15,23,42,.96)}
+.top-in{max-width:1040px;margin:0 auto;height:60px;display:flex;align-items:center;gap:11px;padding:0 16px}
+.mark{flex:0 0 auto;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  background:rgba(147,197,253,.12);border:1px solid rgba(147,197,253,.28);color:var(--blue);
+  font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:-.04em}
+.brand h1{margin:0;font-size:17px;line-height:1.2;font-weight:650;letter-spacing:.02em}
+
+/* ---------- 목록 / 그리드 ---------- */
+.wrap{max-width:1040px;margin:0 auto;padding:14px 16px 40px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+
+.tool{
+  position:relative;display:flex;align-items:center;gap:12px;
+  background:var(--card);border:1px solid var(--line);border-radius:13px;
+  padding:13px 34px 13px 14px;
+  transition:background .15s,border-color .15s,transform .1s;
+}
+.tool:hover,.tool:focus-visible{background:var(--card-hover);border-color:var(--line-hover);outline:none}
+.tool:active{transform:scale(.99)}
+.tool::after{
+  content:"›";position:absolute;top:50%;right:13px;transform:translateY(-50%);
+  font-size:17px;line-height:1;color:rgba(148,163,184,.5);
+}
+.tool:hover::after{color:var(--muted)}
+
+.mk{flex:0 0 auto;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:-.03em;
+  color:var(--a);background:color-mix(in srgb,var(--a) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--a) 30%,transparent)}
+@supports not (color:color-mix(in srgb,#fff 10%,transparent)){
+  .mk{background:rgba(147,197,253,.12);border-color:rgba(147,197,253,.28)}
+}
+.tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tt{font-size:15.5px;line-height:1.25;font-weight:650;letter-spacing:-.01em}
+.tool:hover .tt{color:var(--a)}
+.ds{font-size:13px;line-height:1.4;font-weight:500;color:var(--muted)}
+
+.t1{--a:var(--blue)}
+.t2{--a:var(--indigo)}
+.t3{--a:var(--mint)}
+.t4{--a:var(--amber)}
+.t5{--a:var(--rose)}
+.t6{--a:var(--sky)}
+
+/* ---------- 데스크탑: 3열 카드 ---------- */
+@media (min-width:720px){
+  .top-in{padding:0 24px}
+  .wrap{min-height:calc(100dvh - 61px);padding:32px 24px;display:flex;flex-direction:column;justify-content:center}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .tool{flex-direction:column;align-items:stretch;gap:9px;padding:16px 16px 18px;min-height:134px;border-radius:14px}
+  .tool::after{top:14px;transform:none}
+  .tt{font-size:16.5px}
+  .ds{font-size:13.5px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="mark">&lt;/&gt;</div>
+    <div class="brand">
+      <h1>DEV TOOLS</h1>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="grid" aria-label="Dev tools">
+
+    <a class="tool t1" href="sql-tool.html">
+      <span class="mk" aria-hidden="true">SQL</span>
+      <span class="tx">
+        <span class="tt">SQL TOOL</span>
+        <span class="ds">MyBatis 로그 → 실행 SQL</span>
+      </span>
+    </a>
+
+    <a class="tool t2" href="dev-utils.html">
+      <span class="mk" aria-hidden="true">JSON</span>
+      <span class="tx">
+        <span class="tt">DEV UTILS</span>
+        <span class="ds">JSON · JWT · Base64 · 정규식</span>
+      </span>
+    </a>
+
+    <a class="tool t3" href="dev-radar.html">
+      <span class="mk" aria-hidden="true">AI</span>
+      <span class="tx">
+        <span class="tt">DEV RADAR</span>
+        <span class="ds">매일 아침 개발 트렌드</span>
+      </span>
+    </a>
+
+    <a class="tool t4" href="vo-gen.html">
+      <span class="mk" aria-hidden="true">VO</span>
+      <span class="tx">
+        <span class="tt">VO GEN</span>
+        <span class="ds">DDL → Java VO · MyBatis XML</span>
+      </span>
+    </a>
+
+    <a class="tool t5" href="data-conv.html">
+      <span class="mk" aria-hidden="true">DATA</span>
+      <span class="tx">
+        <span class="tt">DATA CONV</span>
+        <span class="ds">엑셀 · DB → INSERT · JSON</span>
+      </span>
+    </a>
+
+    <a class="tool t6" href="cron-gen.html">
+      <span class="mk" aria-hidden="true">CRON</span>
+      <span class="tx">
+        <span class="tt">CRON GEN</span>
+        <span class="ds">Cron 해석 · UUID · 해시</span>
+      </span>
+    </a>
+
+  </nav>
+</main>
+
+<script>
+/* iOS 홈 화면(PWA)에서 일반 <a> 이동이 SFSafariViewController(상단 X·주소창)로 열리는 것을 막고
+   같은 창에서 이동시킨다. */
+(function(){
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest && ev.target.closest('a[href]');
+    if(!a) return;
+    if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||a.target==='_blank') return;
+    var href=a.getAttribute('href');
+    if(!href||href.charAt(0)==='#') return;
+    if(!/\.html(\?|#|$)/.test(href)) return;
+    ev.preventDefault();
+    window.location.assign(href);
+  },false);
+})();
+</script>
+</body>
+</html>

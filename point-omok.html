@@ -3657,7 +3657,7 @@ window.ARC = window.ARC || {
       el.addEventListener('input', function () { syncMyName(el); });
       /* 기본 이름이 그대로면 탭할 때 전체 선택 — 바로 덮어쓰기 */
       el.addEventListener('focus', function () {
-        if (el.value === '플레이어1' || el.value === '플레이어2' || el.value === mine) {
+        if (el.value === '플레이어1' || el.value === '플레이어2') {
           try { el.select(); } catch (e) {}
         }
       });

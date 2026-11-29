@@ -4,7 +4,7 @@
  */
 const ICON = '/hq-icon-192.png';
 const DEFAULT_URL = '/hq.html';
-const APP_URLS = ['/hq.html', '/office.html'];
+const APP_URLS = ['/hq.html'];
 
 self.addEventListener('install', () => {
   self.skipWaiting();

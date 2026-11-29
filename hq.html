@@ -391,7 +391,7 @@ body{
       </button>
 
       <div class="sec">
-        <div class="sec-h"><h2>비서실 실적</h2><span class="hint">이번 달 누적</span></div>
+        <div class="sec-h"><h2>활동 실적</h2><span class="hint">이번 달 누적</span></div>
         <div class="card">
           <div id="perfBox"></div>
           <div id="goalBox"></div>
@@ -403,10 +403,6 @@ body{
         <div class="card" id="schedBox"><div class="empty">일정을 불러오는 중입니다.</div></div>
       </div>
 
-      <div class="sec">
-        <div class="sec-h"><h2>이달의 혜택</h2><span class="hint" id="benefitHint"></span></div>
-        <div class="card" id="benefitBox"><div class="empty">혜택을 불러오는 중입니다.</div></div>
-      </div>
     </section>
 
     <!-- ========== 뉴스 ========== -->
@@ -863,32 +859,54 @@ body{
     openInfo("실적 상세", h);
   }
 
-  /* ---------- 일정 ---------- */
-  function buildSchedule(){
-    var items = arrOf(state.schedule);
+  /* ---------- 일정(주요 일정 + 혜택 통합) ---------- */
+  function buildAgenda(){
     var today = todayKST();
-    var dated = [], recurring = [];
-    items.forEach(function(it){
-      if (!isObj(it)) return;
-      if (it.date) dated.push(it); else recurring.push(it);
-    });
-    dated.sort(function(a, b){ return String(a.date + (a.time || "")) < String(b.date + (b.time || "")) ? -1 : 1; });
-    recurring.sort(function(a, b){ return String(a.time || "") < String(b.time || "") ? -1 : 1; });
     var rows = [];
-    dated.forEach(function(it){
-      var dd = dayDiff(today, it.date);
-      var badge;
-      if (dd == null) badge = { cls: "", text: MD(it.date) };
-      else if (dd <= 0) badge = { cls: "solid", text: "오늘" };
-      else if (dd <= 3) badge = { cls: "amber", text: "D-" + dd };
-      else badge = { cls: "blue", text: "D-" + dd };
-      rows.push({ kind: "dated", it: it, dd: dd, badge: badge });
+    arrOf(state.schedule).forEach(function(it){
+      if (!isObj(it)) return;
+      if (it.date){
+        var dd = dayDiff(today, it.date);
+        rows.push({ kind: "dated", it: it, dd: dd, sortKey: (dd == null ? 999 : dd) });
+      } else {
+        var p = String(it.time || "99:99").split(":");
+        rows.push({ kind: "recurring", it: it, dd: null, sortKey: 500 + (+p[0] || 0) + (+p[1] || 0) / 60 });
+      }
     });
-    recurring.forEach(function(it){ rows.push({ kind: "recurring", it: it, badge: { cls: "", text: "정기" } }); });
+    arrOf(state.monthly_benefits).forEach(function(b){
+      if (!isObj(b)) return;
+      var dd = (b.dday != null && b.dday !== "") ? +b.dday : null;
+      var lab = String(b.label || "");
+      /* 같은 날짜의 일정에 이미 들어 있는 항목은 메모만 합쳐 중복 행을 만들지 않는다 */
+      var host = null;
+      for (var i = 0; i < rows.length; i++){
+        var r = rows[i];
+        if (r.kind === "dated" && r.dd === dd && lab && String(r.it.label || "").indexOf(lab) >= 0){ host = r; break; }
+      }
+      if (host){
+        var nt = String(b.note || "").replace(/^\d{1,2}:\d{2}\s*(·\s*)?/, "");
+        host.extra = [host.extra, nt].filter(Boolean).join(" · ");
+        return;
+      }
+      rows.push({ kind: "benefit", it: b, dd: dd, sortKey: (dd == null ? 400 : dd) });
+    });
+    rows.sort(function(a, b){ return a.sortKey - b.sortKey; });
     return rows;
   }
+  function rowBadge(r){
+    if (r.kind === "benefit"){
+      if (r.dd === 0) return { cls: "solid", text: "오늘" };
+      if (r.dd === 1) return { cls: "amber", text: "내일" };
+      if (r.dd != null && r.dd > 1) return { cls: r.dd <= 3 ? "amber" : "blue", text: "D-" + r.dd };
+      return { cls: "", text: "이달" };
+    }
+    if (r.kind === "recurring") return { cls: "", text: "정기" };
+    if (r.dd == null) return { cls: "", text: MD(r.it.date) };
+    if (r.dd <= 0) return { cls: "solid", text: "오늘" };
+    return { cls: r.dd <= 3 ? "amber" : "blue", text: "D-" + r.dd };
+  }
   function renderSchedule(){
-    var rows = buildSchedule();
+    var rows = buildAgenda();
     cur.sched = rows;
     $("schedHint").textContent = rows.length ? rows.length + "건 · D-day 순" : "";
     if (!rows.length){
@@ -896,65 +914,40 @@ body{
       return;
     }
     $("schedBox").innerHTML = rows.map(function(r, i){
-      var it = r.it;
-      var meta = [];
-      if (it.tag) meta.push(esc(it.tag));
-      if (r.kind === "dated" && it.date && !it.tag) meta.push(esc(MD(it.date)));
-      if (it.time) meta.push(esc(it.time));
+      var it = r.it, meta = [];
+      if (r.kind === "benefit"){
+        if (it.note) meta.push(esc(it.note));
+      } else {
+        if (it.tag) meta.push(esc(it.tag));
+        if (r.kind === "dated" && it.date && !it.tag) meta.push(esc(MD(it.date)));
+        if (it.time) meta.push(esc(it.time));
+        if (r.extra) meta.push(esc(r.extra));
+      }
+      var b = rowBadge(r);
       return '<button type="button" class="lrow" data-sched="' + i + '">' +
         '<span class="lrow-body">' +
           '<span class="lrow-title one">' + esc(it.label || "-") + '</span>' +
-          '<span class="lrow-meta">' + (meta.length ? meta.join(" · ") : esc(it.time || "")) + '</span>' +
+          (meta.length ? '<span class="lrow-meta"><span>' + meta.join(" · ") + '</span></span>' : '') +
         '</span>' +
-        '<span class="badge ' + r.badge.cls + '">' + esc(r.badge.text) + '</span>' +
+        '<span class="badge ' + b.cls + '">' + esc(b.text) + '</span>' +
         CHEV + '</button>';
     }).join("");
   }
   function openSchedule(i){
     var r = cur.sched[i];
     if (!r) return;
-    var it = r.it;
-    var h = '<div class="sheet-tags">' +
-      '<span class="badge ' + r.badge.cls + '">' + esc(r.badge.text) + '</span>' +
+    var it = r.it, b = rowBadge(r);
+    var h = '<div class="sheet-tags"><span class="badge ' + b.cls + '">' + esc(b.text) + '</span>' +
       (it.tag ? '<span class="badge">' + esc(it.tag) + '</span>' : '') + '</div>' +
-      '<p class="sheet-p">' + esc(it.label || "") + '</p>' +
-      kv("시간", it.time || "-") +
-      (r.kind === "dated" ? kv("날짜", MD(it.date) + (r.dd != null ? " · D-" + r.dd : "")) : kv("반복", "매일 같은 시각")) +
-      kv("구역", it.zone === "work" ? "자동화 작업실" : (it.zone === "office" ? "집무실" : (it.zone === "lounge" ? "라운지" : (it.zone || "-"))));
-    openInfo("일정 상세", h);
-  }
-
-  /* ---------- 혜택 ---------- */
-  function renderBenefits(){
-    var items = arrOf(state.monthly_benefits);
-    cur.benefits = items;
-    $("benefitHint").textContent = items.length ? items.length + "건" : "";
-    if (!items.length){
-      $("benefitBox").innerHTML = '<div class="empty">이달의 혜택이 등록되지 않았습니다.</div>';
-      return;
+      '<p class="sheet-p">' + esc(it.label || "") + '</p>';
+    if (r.kind === "benefit"){
+      if (it.note) h += kv("일정", it.note);
+      if (r.dd != null) h += kv("남은 날", r.dd === 0 ? "오늘" : r.dd + "일");
+    } else {
+      h += kv("시간", it.time || "-") +
+        (r.kind === "dated" ? kv("날짜", MD(it.date) + (r.dd != null ? " · D-" + r.dd : "")) : kv("반복", "매일 같은 시각"));
     }
-    $("benefitBox").innerHTML = items.map(function(b, i){
-      var dd = (b.dday != null && b.dday !== "") ? +b.dday : null;
-      var cls = "", text = "이달";
-      if (dd === 0){ cls = "solid"; text = "오늘"; }
-      else if (dd === 1){ cls = "amber"; text = "내일"; }
-      else if (dd != null && dd > 1){ cls = "blue"; text = "D-" + dd; }
-      return '<button type="button" class="lrow" data-benefit="' + i + '">' +
-        '<span class="lrow-body">' +
-          '<span class="lrow-title one">' + esc(b.label || "-") + '</span>' +
-          '<span class="lrow-meta">' + esc(b.note || "상세 보기") + '</span>' +
-        '</span>' +
-        '<span class="badge ' + cls + '">' + esc(text) + '</span>' + CHEV + '</button>';
-    }).join("");
-  }
-  function openBenefit(i){
-    var b = cur.benefits[i] || {};
-    var dd = (b.dday != null && b.dday !== "") ? +b.dday : null;
-    var h = '<div class="sheet-tags">' + (dd != null ? '<span class="badge amber">D-' + dd + '</span>' : '<span class="badge">이달</span>') + '</div>' +
-      '<p class="sheet-p">' + esc(b.label || "") + '</p>' +
-      kv("일정", b.note || "-") +
-      (dd != null ? kv("남은 날", dd === 0 ? "오늘" : dd + "일") : "");
-    openInfo("혜택 상세", h);
+    openInfo("일정 상세", h);
   }
 
   /* ---------- 뉴스 ---------- */
@@ -1604,7 +1597,6 @@ body{
 
     delegate("perfBox", "[data-metric]", function(t){ openMetric(+t.getAttribute("data-metric")); });
     delegate("schedBox", "[data-sched]", function(t){ openSchedule(+t.getAttribute("data-sched")); });
-    delegate("benefitBox", "[data-benefit]", function(t){ openBenefit(+t.getAttribute("data-benefit")); });
     delegate("hlBox", "[data-news]", function(t){ openNews(+t.getAttribute("data-news"), cur.news, "news"); });
     delegate("spBox", "[data-sport]", function(t){ openNews(+t.getAttribute("data-sport"), cur.sports, "sports"); });
     delegate("ddBox", "[data-ufcevent]", function(){ openUfcEvent(); });
@@ -1664,7 +1656,6 @@ body{
     renderWeather();
     renderMetrics();
     renderSchedule();
-    renderBenefits();
     renderHeadlines();
     renderSports();
     renderUfcNext();

@@ -2154,18 +2154,28 @@ a.mkt-go:active{background:rgba(88,166,255,.16)}
       return;
     }
     btn.classList.add("on");
-    navigator.serviceWorker.register(SW_URL, { scope: SW_SCOPE }).then(function(reg){
-      return reg.pushManager.getSubscription().then(function(old){
-        if (old) return old;
-        return reg.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: b64ToU8(VAPID_PUBLIC)
+    /* iOS는 클릭(사용자 제스처) 안에서 권한 요청 → 구독 순서여야 알림 창이 뜬다. */
+    var ask = (typeof Notification.requestPermission === "function")
+      ? Notification.requestPermission() : Promise.resolve("granted");
+    ask.then(function(perm){
+      if (perm !== "granted"){
+        paint(false);
+        toast("알림 권한이 필요합니다. 다시 눌러 '허용'을 선택해 주세요.", 4600);
+        return null;
+      }
+      return navigator.serviceWorker.register(SW_URL, { scope: SW_SCOPE }).then(function(reg){
+        return reg.pushManager.getSubscription().then(function(existing){
+          if (existing) return existing;
+          return reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: b64ToU8(VAPID_PUBLIC)
+          });
         });
-      });
-    }).then(function(sub){
-      return saveSub(sub).then(function(){
-        paint(true);
-        toast("🔔 알림 켜짐 · 행동대장에게 테스트 알림을 요청하세요.", 3600);
+      }).then(function(sub){
+        return saveSub(sub).then(function(){
+          paint(true);
+          toast("🔔 알림 켜짐 · 행동대장에게 테스트 알림을 요청하세요.", 3600);
+        });
       });
     }).catch(function(err){
       paint(false);

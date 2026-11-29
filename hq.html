@@ -186,6 +186,35 @@ a.lrow .chev{color:#64748b}
 .lrow-text{flex:1 1 auto;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lrow-text.one{-webkit-line-clamp:1}
 
+/* 기사 행 — [말머리 58px 고정] + [제목·요약] + [↗] 3단 칼정렬
+   뉴스 탭(주요 뉴스·스포츠) · UFC 이슈 · 지난 호 상세 모달 공통 규격 */
+.nrow{
+  display:flex;align-items:flex-start;gap:8px;width:100%;box-sizing:border-box;
+  margin:0;padding:14px 0;border:0;border-top:1px solid var(--line-soft);
+  background:none;color:inherit;text-decoration:none;cursor:pointer;
+  appearance:none;font-family:inherit;text-align:left;
+  -webkit-tap-highlight-color:transparent;
+}
+.nrow:first-child{border-top:0}
+.nrow:active{background:rgba(148,163,184,.07)}
+.nrow-tag{
+  flex:0 0 58px;width:58px;min-width:58px;max-width:58px;height:24px;margin-top:-1px;
+  box-sizing:border-box;display:inline-block;
+  padding:2px 4px;text-align:center;line-height:18px;
+  font-size:12px;letter-spacing:-.01em;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.nrow-tag.num{font-size:10.5px;padding:2px 2px;font-variant-numeric:tabular-nums;letter-spacing:0}
+.nrow-tag-none{flex:0 0 58px;width:58px;max-width:58px;display:block;visibility:hidden}
+.nrow-body{flex:1 1 auto;min-width:0;display:block}
+.nrow-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  font-size:15px;font-weight:600;line-height:1.45;letter-spacing:-.01em;color:var(--txt)}
+.nrow-sub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  margin-top:5px;font-size:13px;font-weight:500;line-height:1.5;color:var(--muted)}
+.nrow-go{flex:0 0 12px;width:12px;height:22px;display:flex;align-items:center;justify-content:flex-end;
+  font-size:13px;line-height:1;color:#64748b}
+.nrow-go.off{opacity:.22}
+
 /* 날씨(슬림 2줄) */
 .wx{display:block;width:100%;text-align:left;cursor:pointer;appearance:none;font-family:inherit;color:inherit;
   background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
@@ -254,7 +283,24 @@ a.lrow .chev{color:#64748b}
 .dp-edit-row:first-child{border-top:0;padding-top:0}
 .dp-edit-h{display:flex;align-items:baseline;gap:8px;margin-bottom:9px}
 .dp-edit-h b{font-size:14.5px;font-weight:600;color:var(--txt)}
-.dp-edit-h span{font-size:12.5px;font-weight:500;color:var(--muted)}
+.dp-edit-h span{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:500;color:var(--muted)}
+.dp-del{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+  appearance:none;font-family:inherit;cursor:pointer;
+  padding:3px 8px;border-radius:7px;font-size:12px;font-weight:600;line-height:1.3;
+  color:#fecdd3;background:rgba(253,164,175,.10);border:1px solid rgba(253,164,175,.26)}
+.dp-del:active{background:rgba(253,164,175,.20)}
+.dp-rate{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.dprate-kind{flex:0 0 auto;width:64px;height:40px;padding:0 8px;border-radius:9px;
+  font-family:inherit;font-size:14.5px;font-weight:600;color:var(--txt);text-align:center;
+  background:var(--card2);border:1px solid var(--line);appearance:none;cursor:pointer}
+.dprate-num{flex:1 1 auto;min-width:0;height:40px;text-align:center;box-sizing:border-box;
+  font-family:inherit;font-size:15px;font-weight:650;color:var(--txt);
+  background:var(--card);border:1px solid var(--line);border-radius:9px;
+  font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.dprate-num::-webkit-outer-spin-button,.dprate-num::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.dp-rate u{flex:0 0 auto;font-size:13px;font-weight:600;color:var(--muted);text-decoration:none}
+.dp-sub{display:block;margin-top:9px;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--muted)}
+.dp-sub + .stepper{margin-top:5px}
 .stepper{display:flex;align-items:center;gap:8px}
 .stepbtn{flex:0 0 auto;width:40px;height:40px;border-radius:9px;cursor:pointer;
   background:var(--card2);border:1px solid var(--line);color:var(--txt);
@@ -791,6 +837,23 @@ a.lrow .chev{color:#64748b}
     try { var v = localStorage.getItem("hq_tab"); return TABS.indexOf(v) >= 0 ? v : "sched"; }
     catch (e){ return "sched"; }
   }
+  /* 푸시·링크 이동 주소(?tab=news / #news / market)에서 탭 이름을 뽑는다 */
+  function tabOfUrl(raw){
+    var s = String(raw == null ? "" : raw);
+    if (!s) return "";
+    var m = /[?&]tab=([^&#]+)/i.exec(s);
+    var t = m ? decodeURIComponent(m[1]) : "";
+    if (!t){
+      var h = /#\/?([^?&#]+)/.exec(s);
+      t = h ? h[1] : "";
+    }
+    t = String(t || "").toLowerCase().replace(/\/+$/, "");
+    if (t === "market" || t === "price") return "price";
+    return TABS.indexOf(t) >= 0 ? t : "";
+  }
+  function urlTab(){
+    return tabOfUrl(location.search + location.hash);
+  }
   function setTab(name, remember){
     if (TABS.indexOf(name) < 0) name = "sched";
     if (remember !== false){ try { localStorage.setItem("hq_tab", name); } catch (e){} }
@@ -1044,7 +1107,22 @@ a.lrow .chev{color:#64748b}
   }
 
   /* ---------- 뉴스 ---------- */
-  function tagOf(t){ return t ? '<span class="badge blue">' + esc(t) + '</span>' : ""; }
+  /* 기사 행 공통 빌더 — 말머리 고정폭 + 제목·요약 + ↗ (뉴스·스포츠·UFC 이슈·지난 호 공통) */
+  function nrow(o){
+    o = o || {};
+    var u = safeUrl(o.url);
+    var tag = o.tag
+      ? '<span class="badge nrow-tag ' + (o.tone || "blue") + '">' + esc(o.tag) + '</span>'
+      : '<span class="nrow-tag-none" aria-hidden="true"></span>';
+    var body = '<span class="nrow-body">' +
+        '<span class="nrow-title">' + esc(o.text || "") + '</span>' +
+        (o.sub ? '<span class="nrow-sub">' + esc(o.sub) + '</span>' : '') +
+      '</span>';
+    var go = '<span class="nrow-go' + (u ? "" : " off") + '" aria-hidden="true">↗</span>';
+    return u
+      ? '<a class="nrow" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" aria-label="원문 기사 열기">' + tag + body + go + '</a>'
+      : '<div class="nrow">' + tag + body + go + '</div>';
+  }
   function renderHeadlines(){
     var h = objOf(state.briefing_headlines);
     var items = arrOf(h.items).slice(0, 6);
@@ -1055,15 +1133,7 @@ a.lrow .chev{color:#64748b}
       return;
     }
     $("hlBox").innerHTML = items.map(function(x){
-      var inner = '<span class="lrow-body">' +
-          '<span class="lrow-title tflex">' +
-            (x.tag ? '<span class="badge inline">' + esc(x.tag) + '</span>' : '') +
-            '<span class="lrow-text">' + esc(x.text || x.title || "") + '</span></span>' +
-        '</span>';
-      var u = safeUrl(x.url);
-      return u
-        ? '<a class="lrow" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" aria-label="원문 기사 열기">' + inner + EXT + '</a>'
-        : '<div class="lrow">' + inner + '</div>';
+      return nrow({ tag: x.tag || "뉴스", text: x.text || x.title || "", sub: x.sub, url: x.url, tone: "blue" });
     }).join("");
   }
   function renderSports(){
@@ -1074,7 +1144,7 @@ a.lrow .chev{color:#64748b}
       rows.push({ tag: (it.icon ? it.icon + " " : "") + (it.label || "스포츠"), text: it.text, sub: it.sub, url: it.url, kind: "sports" });
     });
     arrOf(lol.items).forEach(function(it){
-      rows.push({ tag: "LoL", text: it.text, sub: it.sub, url: it.url, kind: "sports" });
+      rows.push({ tag: it.label || "LoL", text: it.text, sub: it.sub, url: it.url, kind: "sports" });
     });
     rows = rows.slice(0, 8);
     cur.sports = rows;
@@ -1083,15 +1153,7 @@ a.lrow .chev{color:#64748b}
       return;
     }
     $("spBox").innerHTML = rows.map(function(r){
-      var inner = '<span class="lrow-body">' +
-          '<span class="lrow-title tflex">' +
-            (r.tag ? '<span class="badge inline">' + esc(r.tag) + '</span>' : '') +
-            '<span class="lrow-text">' + esc(r.text || "") + '</span></span>' +
-        '</span>';
-      var u = safeUrl(r.url);
-      return u
-        ? '<a class="lrow" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" aria-label="원문 기사 열기">' + inner + EXT + '</a>'
-        : '<div class="lrow">' + inner + '</div>';
+      return nrow({ tag: r.tag, text: r.text || "", sub: r.sub, url: r.url, tone: "" });
     }).join("");
   }
 
@@ -1198,15 +1260,7 @@ a.lrow .chev{color:#64748b}
       return;
     }
     $("ufcNewsBox").innerHTML = items.map(function(x){
-      var inner = '<span class="lrow-body">' +
-          '<span class="lrow-title tflex">' +
-            (x.tag ? '<span class="badge inline">' + esc(x.tag) + '</span>' : '') +
-            '<span class="lrow-text">' + esc(x.text || "") + '</span></span>' +
-        '</span>';
-      var u = safeUrl(x.url);
-      return u
-        ? '<a class="lrow" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" aria-label="원문 기사 열기">' + inner + EXT + '</a>'
-        : '<div class="lrow">' + inner + '</div>';
+      return nrow({ tag: x.tag || "UFC", text: x.text || "", sub: x.sub, url: x.url, tone: "" });
     }).join("");
   }
   var UFC_DIVS = [
@@ -1495,6 +1549,44 @@ a.lrow .chev{color:#64748b}
     return { base: base, perDay: perDay, rem: rem, left: left, pct: pct,
       warnDays: warnDays, urgentDays: urgentDays, runout: runout };
   }
+  /* 소비량 단위 — 하루(day) / 주(week) */
+  function numTxt(n){
+    var v = +n;
+    if (!isFinite(v)) return "0";
+    return String(v.toFixed(2).replace(/\.?0+$/, "")) || "0";
+  }
+  function dpUnitOf(st){
+    st = st || {};
+    if (st.unit === "week" || st.unit === "day") return st.unit;
+    if (+st.perWeek > 0) return "week";
+    if (/^\s*주/.test(String(st.rateLabel || ""))) return "week";
+    return "day";
+  }
+  function dpRateOf(st){
+    st = st || {};
+    var perDay = +st.perDay > 0 ? +st.perDay : 0;
+    var unit = dpUnitOf(st);
+    var qty;
+    if (unit === "week") qty = +st.perWeek > 0 ? +st.perWeek : perDay * 7;
+    else qty = perDay;
+    return { unit: unit, qty: Math.round(qty * 100) / 100, perDay: perDay };
+  }
+  function dpRateText(st){
+    var r = dpRateOf(st);
+    if (!(r.perDay > 0)) return "사용량 미등록";
+    return (r.unit === "week" ? "주 " : "하루 ") + numTxt(r.qty) + "개";
+  }
+  function dpRateFields(unit, qty){
+    var q = +qty;
+    var perDay = unit === "week" ? q / 7 : q;
+    var out = {
+      perDay: Math.round(perDay * 10000) / 10000,
+      unit: unit,
+      rateLabel: (unit === "week" ? "주 " : "하루 ") + numTxt(q) + "개"
+    };
+    if (unit === "week") out.perWeek = Math.round(q * 100) / 100;
+    return out;
+  }
   function dpState(st){
     var c = dpCalc(st);
     var level = "", badge = null;
@@ -1521,28 +1613,43 @@ a.lrow .chev{color:#64748b}
     el.__t = setTimeout(function(){ el.classList.remove("on"); }, ms || 2600);
   }
   function fbWrite(path, method, obj){
-    return fetch(FB_BASE + path + ".json", {
-      method: method,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(obj)
-    }).then(function(r){
+    var opt = { method: method, headers: { "Content-Type": "application/json" } };
+    if (obj !== undefined && obj !== null) opt.body = JSON.stringify(obj);
+    return fetch(FB_BASE + path + ".json", opt).then(function(r){
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     });
   }
 
+  var DP_DEL_ICON = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>';
+
+  function dpUnitSelect(attr, unit, label){
+    return '<select class="dprate-kind" ' + attr + ' aria-label="' + esc(label) + ' 소비량 단위">' +
+        '<option value="day"' + (unit === "week" ? "" : " selected") + '>하루</option>' +
+        '<option value="week"' + (unit === "week" ? " selected" : "") + '>주</option>' +
+      '</select>';
+  }
+
   function openDpEdit(){
     var src = dpSource();
     var keys = dpKeys(src);
-    var rows = keys.map(function(k, i){
+    var rows = keys.map(function(k){
       var st = src[k] || {};
       var c = dpCalc(st);
-      var rate = st.rateLabel || (c.perDay > 0 ? "하루 " + (+c.perDay).toFixed(2).replace(/\.?0+$/, "") + "개" : "사용량 미등록");
+      var r = dpRateOf(st);
+      var nm = esc(st.label || k);
+      var meta = "현재 " + c.rem + "개" + (c.left === null ? "" : " · " + c.runout + " 소진 · " + c.left + "일");
       return '<div class="dp-edit-row">' +
-        '<div class="dp-edit-h"><b>' + esc(st.label || k) + '</b><span>' + esc(rate) + '</span></div>' +
+        '<div class="dp-edit-h"><b>' + nm + '</b><span>' + esc(meta) + '</span>' +
+          '<button type="button" class="dp-del" data-dpd="' + esc(k) + '" aria-label="' + nm + ' 삭제">' + DP_DEL_ICON + '삭제</button></div>' +
+        '<div class="dp-sub">소비량</div>' +
+        '<div class="dp-rate">' + dpUnitSelect('data-dpun="' + esc(k) + '"', r.unit, st.label || k) +
+          '<input class="dprate-num" data-dpr="' + esc(k) + '" type="number" inputmode="decimal" min="0" max="999" step="0.1" value="' + esc(numTxt(r.qty)) + '" aria-label="' + nm + ' 소비량">' +
+          '<u>개</u></div>' +
+        '<div class="dp-sub">현재 수량</div>' +
         '<div class="stepper">' +
           '<button type="button" class="stepbtn" data-step="-1" aria-label="줄이기">−</button>' +
-          '<input class="dpnum" data-dpkey="' + esc(k) + '" type="number" inputmode="numeric" min="0" max="9999" step="1" value="' + c.rem + '" aria-label="' + esc(st.label || k) + ' 수량">' +
+          '<input class="dpnum" data-dpkey="' + esc(k) + '" type="number" inputmode="numeric" min="0" max="9999" step="1" value="' + c.rem + '" aria-label="' + nm + ' 수량">' +
           '<button type="button" class="stepbtn" data-step="1" aria-label="늘리기">+</button>' +
         '</div>' +
       '</div>';
@@ -1552,8 +1659,10 @@ a.lrow .chev{color:#64748b}
         '<div class="dp-add-h">새 소모품 추가</div>' +
         '<div class="field"><label for="dpAddName">이름</label>' +
           '<input id="dpAddName" type="text" maxlength="20" placeholder="예: 물티슈 72매" autocomplete="off"></div>' +
-        '<div class="field"><label for="dpAddPer">하루 사용량(개)</label>' +
-          '<input id="dpAddPer" type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="예: 2"></div>' +
+        '<div class="field"><label for="dpAddPer">소비량</label>' +
+          '<div class="dp-rate">' + dpUnitSelect('id="dpAddUnit"', "day", "새 소모품") +
+            '<input id="dpAddPer" class="dprate-num" type="number" inputmode="decimal" min="0" max="999" step="0.1" placeholder="예: 2">' +
+            '<u>개</u></div></div>' +
         '<div class="field"><label for="dpAddQty">현재 수량(개)</label>' +
           '<input id="dpAddQty" type="number" inputmode="numeric" min="0" max="9999" step="1" placeholder="예: 40"></div>' +
       '</div>' +
@@ -1566,50 +1675,85 @@ a.lrow .chev{color:#64748b}
     var msg = $("dpMsg");
     var today = todayKST();
     var src = dpSource();
-    var jobs = Array.prototype.slice.call(document.querySelectorAll("#infoBody .dpnum")).map(function(inp){
+    var qtyMap = {}, rateMap = {};
+    function slot(k){ return rateMap[k] || (rateMap[k] = { qty: NaN, unit: "" }); }
+    Array.prototype.forEach.call(document.querySelectorAll("#infoBody .dpnum"), function(inp){
       var v = parseInt(inp.value, 10);
       if (isNaN(v) || v < 0) v = 0;
-      v = Math.min(9999, v);
-      var k = inp.getAttribute("data-dpkey");
-      /* 값이 그대로면 쓰지 않는다(불필요한 중복 저장 방지) */
-      return { key: k, val: v, changed: v !== dpCalc(src[k] || {}).rem };
-    }).filter(function(j){ return j.changed; });
-    var nameEl = $("dpAddName"), perEl = $("dpAddPer"), qtyEl = $("dpAddQty");
+      qtyMap[inp.getAttribute("data-dpkey")] = Math.min(9999, v);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#infoBody [data-dpr]"), function(inp){
+      slot(inp.getAttribute("data-dpr")).qty = parseFloat(inp.value);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#infoBody [data-dpun]"), function(sel){
+      slot(sel.getAttribute("data-dpun")).unit = sel.value;
+    });
+    /* 기존 항목 — 수량·소비량이 바뀐 것만 PATCH (바꿀 땐 오늘 잔량을 새 기준으로 삼는다) */
+    var jobs = dpKeys(src).map(function(k){
+      var st = src[k] || {};
+      var c = dpCalc(st);
+      var old = dpRateOf(st);
+      var base = qtyMap.hasOwnProperty(k) ? qtyMap[k] : c.rem;
+      var r = rateMap[k] || {};
+      var unit = r.unit === "week" ? "week" : "day";
+      var qty = r.qty;
+      var body = null;
+      if (!isNaN(qty) && qty > 0){
+        var f = dpRateFields(unit, qty);
+        if (unit !== old.unit || Math.abs(qty - old.qty) > 0.005){
+          body = { perDay: f.perDay, unit: f.unit, rateLabel: f.rateLabel,
+            perWeek: f.perWeek != null ? f.perWeek : null };
+        }
+      }
+      if (base !== c.rem || body){
+        body = body || {};
+        body.base = base;
+        body.baseDate = today;
+      }
+      return body ? { key: k, body: body } : null;
+    }).filter(Boolean);
+
+    var nameEl = $("dpAddName"), perEl = $("dpAddPer"), qtyEl = $("dpAddQty"), unitEl = $("dpAddUnit");
     var addName = nameEl ? nameEl.value.trim() : "";
+    var addUnit = unitEl && unitEl.value === "week" ? "week" : "day";
     var addPer = perEl ? parseFloat(perEl.value) : NaN;
     var addQty = qtyEl ? parseInt(qtyEl.value, 10) : NaN;
     var add = null;
     if (addName){
       if (isNaN(addPer) || addPer <= 0 || isNaN(addQty) || addQty < 0){
-        if (msg){ msg.className = "dp-msg err"; msg.textContent = "새 소모품은 사용량과 수량을 숫자로 입력해 주세요."; }
+        if (msg){ msg.className = "dp-msg err"; msg.textContent = "새 소모품은 소비량과 수량을 숫자로 입력해 주세요."; }
         return;
       }
+      var f = dpRateFields(addUnit, addPer);
       add = {
         key: "custom_" + Date.now().toString(36),
         body: {
           label: addName.slice(0, 20),
           base: Math.min(9999, addQty),
           baseDate: today,
-          perDay: Math.round(addPer * 10000) / 10000,
-          rateLabel: "하루 " + (+addPer.toFixed(2).replace(/\.?0+$/, "")) + "개"
+          perDay: f.perDay,
+          unit: f.unit,
+          rateLabel: f.rateLabel
         }
       };
+      if (f.perWeek != null) add.body.perWeek = f.perWeek;
     }
     if (!jobs.length && !add){
-      if (msg){ msg.className = "dp-msg"; msg.textContent = "변경된 수량이 없습니다."; }
+      if (msg){ msg.className = "dp-msg"; msg.textContent = "변경된 내용이 없습니다."; }
       return;
     }
     if (msg){ msg.className = "dp-msg"; msg.textContent = "저장 중…"; }
     var chain = Promise.resolve();
     jobs.forEach(function(j){
       chain = chain.then(function(){
-        return fbWrite("/office_state/diaper_stock/" + encodeURIComponent(j.key), "PATCH",
-          { base: j.val, baseDate: today }).then(function(){
-            if (!isObj(state.diaper_stock)) state.diaper_stock = {};
-            if (!isObj(state.diaper_stock[j.key])) state.diaper_stock[j.key] = {};
-            state.diaper_stock[j.key].base = j.val;
-            state.diaper_stock[j.key].baseDate = today;
+        return fbWrite("/office_state/diaper_stock/" + encodeURIComponent(j.key), "PATCH", j.body).then(function(){
+          if (!isObj(state.diaper_stock)) state.diaper_stock = {};
+          if (!isObj(state.diaper_stock[j.key])) state.diaper_stock[j.key] = {};
+          Object.keys(j.body).forEach(function(kk){
+            if (j.body[kk] === null) delete state.diaper_stock[j.key][kk];
+            else state.diaper_stock[j.key][kk] = j.body[kk];
           });
+        });
       });
     });
     if (add){
@@ -1629,6 +1773,20 @@ a.lrow .chev{color:#64748b}
     });
   }
 
+  function dpDelete(key){
+    var st = dpSource()[key] || {};
+    var label = st.label || key;
+    if (!window.confirm("‘" + label + "’ 항목을 재고에서 삭제할까요?")) return;
+    fbWrite("/office_state/diaper_stock/" + encodeURIComponent(key), "DELETE", null).then(function(){
+      if (isObj(state.diaper_stock)) delete state.diaper_stock[key];
+      renderDiaper();
+      openDpEdit();
+      toast("‘" + label + "’ 항목을 삭제했습니다");
+    }).catch(function(err){
+      toast("삭제 실패 · " + String(err && err.message || err));
+    });
+  }
+
   function renderDiaper(){
     var src = dpSource();
     var keys = dpKeys(src);
@@ -1645,10 +1803,12 @@ a.lrow .chev{color:#64748b}
       var s = dpState(st);
       var b = MD(st.baseDate);
       if (b && !basis) basis = b;
+      var rateTxt = dpRateText(st);
+      var metaTxt = s.c.left === null ? rateTxt : rateTxt + " · " + s.c.runout + " 소진 · " + s.c.left + "일";
       return '<button type="button" class="lrow" data-dp="' + esc(k) + '">' +
         '<span class="lrow-body">' +
           '<span class="lrow-title one">' + esc(st.label || k) + '</span>' +
-          '<span class="lrow-meta">' + esc(s.c.left === null ? "사용량 미등록" : s.c.runout + " 소진 · " + s.c.left + "일") + '</span>' +
+          '<span class="lrow-meta">' + esc(metaTxt) + '</span>' +
         '</span>' +
         '<span class="lrow-val"><big>' + esc(String(s.c.rem)) + '</big>개</span>' +
         '<span class="badge ' + s.badge.cls + '">' + esc(s.badge.text) + '</span>' + CHEV + '</button>';
@@ -1659,10 +1819,10 @@ a.lrow .chev{color:#64748b}
     var st = (cur.diaper || {})[k] || {};
     var s = dpState(st);
     var h = '<div class="sheet-tags"><span class="badge ' + s.badge.cls + '">' + esc(s.badge.text) + '</span>' +
-      (st.rateLabel ? '<span class="badge">' + esc(st.rateLabel) + '</span>' : '') + '</div>' +
+      '<span class="badge">' + esc(dpRateText(st)) + '</span></div>' +
       '<p class="sheet-p">' + esc(st.label || k) + '</p>' +
       kv("남은 수량", s.c.rem + "개") +
-      kv("사용량", s.c.perDay > 0 ? "하루 " + (+s.c.perDay.toFixed(2)) + "개" : "미등록") +
+      kv("사용량", dpRateText(st)) +
       kv("기준일", st.baseDate ? MD(st.baseDate) : "-") +
       (s.c.left !== null ? kv("소진 예정", s.c.runout + " · " + s.c.left + "일") : "") +
       '<div class="sheet-h2">잔여</div>' +
@@ -1783,11 +1943,6 @@ a.lrow .chev{color:#64748b}
       var dt = new Date(day + "T00:00:00+09:00");
       return (+p[1]) + "/" + (+p[2]) + " (" + WD[dt.getDay()] + ")";
     }
-    function linkTag(url, inner){
-      var u = safeUrl(url);
-      return u ? '<a class="ar-li" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>'
-               : '<div class="ar-li">' + inner + '</div>';
-    }
     function open(){
       mask.hidden = false;
       document.body.style.overflow = "hidden";
@@ -1870,36 +2025,30 @@ a.lrow .chev{color:#64748b}
       var hl = arrOf(d.headlines);
       if (hl.length){
         html += '<div class="ar-h">핵심 헤드라인</div>' + hl.map(function(x){
-          var t = '<span class="ar-line">' + (x.tag ? '<span class="badge blue">' + esc(x.tag) + '</span>' : '') +
-            '<span class="ar-txt">' + esc(x.text || x.title || "") + '</span></span>';
-          return linkTag(x.url, t + '<span class="ar-go">↗</span>');
+          return nrow({ tag: x.tag || "뉴스", text: x.text || x.title || "", sub: x.sub, url: x.url, tone: "blue" });
         }).join("");
       }
-      var sp = arrOf(d.sports_news).concat(arrOf(d.sports_lol));
+      var sp = arrOf(d.sports_news).map(function(x){
+          return { tag: (x.icon ? x.icon + " " : "") + (x.label || "스포츠"), text: x.text || x.title || "", sub: x.sub, url: x.url };
+        }).concat(arrOf(d.sports_lol).map(function(x){
+          return { tag: x.label || "LoL", text: x.text || x.title || "", sub: x.sub, url: x.url };
+        }));
       if (sp.length){
         html += '<div class="ar-h">스포츠</div>' + sp.map(function(x){
-          var t = '<span class="ar-line">' + (x.label ? '<span class="badge">' + esc(x.label) + '</span>' : '') +
-            '<span class="ar-txt">' + esc(x.text || x.title || "") + '</span></span>' +
-            (x.sub ? '<span class="ar-sub">' + esc(x.sub) + '</span>' : "");
-          return linkTag(x.url, t);
+          return nrow({ tag: x.tag, text: x.text, sub: x.sub, url: x.url, tone: "" });
         }).join("");
       }
       var ufcn = arrOf(d.ufc_news);
       if (ufcn.length){
         html += '<div class="ar-h">UFC · MMA</div>' + ufcn.map(function(x){
-          var t = '<span class="ar-line">' + (x.tag ? '<span class="badge">' + esc(x.tag) + '</span>' : '') +
-            '<span class="ar-txt">' + esc(x.text || x.title || "") + '</span></span>' +
-            (x.sub ? '<span class="ar-sub">' + esc(x.sub) + '</span>' : "");
-          return linkTag(x.url, t);
+          return nrow({ tag: x.tag || "UFC", text: x.text || x.title || "", sub: x.sub, url: x.url, tone: "" });
         }).join("");
       }
       var deals = arrOf(d.deals).slice(0, 8);
       if (deals.length){
         html += '<div class="ar-h">핫딜</div>' + deals.map(function(x){
-          var px = x.price != null ? '<span class="ar-px">' + esc(fmt(x.price)) + '원</span>' : "";
-          var t = px + esc(x.title || "") +
-            (x.unit ? '<span class="ar-sub">' + esc(x.vendor || "") + (x.vendor ? " · " : "") + esc(x.unit) + '</span>' : "");
-          return linkTag(x.url, t);
+          return nrow({ tag: x.price != null ? fmt(x.price) + "원" : "핫딜",
+            text: x.title || "", sub: [x.vendor, x.unit].filter(Boolean).join(" · "), url: x.url, tone: "num" });
         }).join("");
       }
       body.innerHTML = html || '<div class="empty">이 날짜의 기록이 비어 있습니다.</div>';
@@ -1954,6 +2103,7 @@ a.lrow .chev{color:#64748b}
       inp.value = Math.max(0, Math.min(9999, v));
     });
     delegate("infoBody", "#dpSave", function(){ dpSaveStock(); });
+    delegate("infoBody", "[data-dpd]", function(t){ dpDelete(t.getAttribute("data-dpd")); });
     delegate("mktBox", "[data-grp]", function(t){ openMarket(+t.getAttribute("data-grp"), +t.getAttribute("data-item")); });
     delegate("dealBox", "[data-deal]", function(t){ openDeal(+t.getAttribute("data-deal")); });
 
@@ -1998,7 +2148,26 @@ a.lrow .chev{color:#64748b}
     });
     window.addEventListener("online", function(){ loadState(); loadMarket(); });
 
-    setTab(savedTab(), false);
+    setTab(urlTab() || savedTab(), false);
+    /* 푸시 알림을 누를 때 띄운 이동 주소의 탭으로 바로 전환 (앱이 이미 열려 있는 경우) */
+    if ("serviceWorker" in navigator){
+      navigator.serviceWorker.addEventListener("message", function(ev){
+        var d = ev && ev.data;
+        if (!d || d.type !== "push-click") return;
+        var t = tabOfUrl(d.url);
+        if (t) setTab(t);
+      });
+      window.addEventListener("message", function(ev){
+        var d = ev && ev.data;
+        if (!d || d.type !== "push-click") return;
+        var t = tabOfUrl(d.url);
+        if (t) setTab(t);
+      });
+    }
+    window.addEventListener("hashchange", function(){
+      var t = urlTab();
+      if (t) setTab(t);
+    });
     renderUfcLb();
     loadState();
     loadMarket();

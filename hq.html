@@ -229,6 +229,9 @@ a.lrow .chev{color:#64748b}
   background:var(--card);border:1px solid var(--line);
 }
 .pill.on{color:#e0e7ff;background:rgba(165,180,252,.16);border-color:rgba(165,180,252,.34)}
+/* UFC 체급 필 — 정확히 5개 × 2줄 대칭 */
+#ufcPills{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 12px}
+#ufcPills .pill{padding:8px 2px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rkpos{flex:0 0 26px;font-size:13px;font-weight:600;color:var(--muted);
   font-variant-numeric:tabular-nums;text-align:left}
 .rkpos.c{color:var(--amber)}
@@ -407,6 +410,10 @@ a.lrow .chev{color:#64748b}
 
       <div class="sec">
         <div class="sec-h"><h2>다가오는 일정</h2><span class="hint" id="schedHint"></span></div>
+        <div class="pills" id="schedTabs" role="tablist" aria-label="일정 구분">
+          <button class="pill on" type="button" role="tab" aria-selected="true" data-skind="once">비정기</button>
+          <button class="pill" type="button" role="tab" aria-selected="false" data-skind="daily">정기</button>
+        </div>
         <div class="card" id="schedBox"><div class="empty">일정을 불러오는 중입니다.</div></div>
       </div>
 
@@ -439,15 +446,15 @@ a.lrow .chev{color:#64748b}
       </div>
 
       <div class="sec">
-        <div class="sec-h"><h2>UFC 이슈</h2><span class="hint" id="ufcNewsAt"></span></div>
-        <div class="card" id="ufcNewsBox"><div class="empty">UFC 소식을 불러오는 중입니다.</div></div>
-      </div>
-
-      <div class="sec">
         <div class="sec-h"><h2>공식 랭킹</h2><span class="hint" id="lbAt"></span></div>
         <div class="pills" id="ufcPills"></div>
         <div class="card" style="padding:14px 16px" id="ufcList"><div class="empty">랭킹을 불러오는 중입니다.</div></div>
         <div class="foot-note" id="lbFt"></div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><h2>UFC 이슈</h2><span class="hint" id="ufcNewsAt"></span></div>
+        <div class="card" id="ufcNewsBox"><div class="empty">UFC 소식을 불러오는 중입니다.</div></div>
       </div>
     </section>
 
@@ -881,15 +888,29 @@ a.lrow .chev{color:#64748b}
         rows.push({ kind: "recurring", it: it, dd: null, sortKey: 500 + (+p[0] || 0) + (+p[1] || 0) / 60 });
       }
     });
+    var recurringLabels = rows.filter(function(r){ return r.kind === "recurring"; })
+      .map(function(r){ return String(r.it.label || ""); });
+    function sameSubject(b){
+      var lab = String(b.label || "").replace(/\s*[\d,]+\s*(건|점|개|원|명|일)?\s*$/, "").trim();
+      if (!lab) return false;
+      var toks = lab.split(/[\s·]+/).filter(function(t){ return t.length >= 2; });
+      if (!toks.length) return false;
+      return recurringLabels.some(function(rl){
+        return toks.every(function(t){ return rl.indexOf(t) >= 0; });
+      });
+    }
     arrOf(state.monthly_benefits).forEach(function(b){
       if (!isObj(b)) return;
       var dd = (b.dday != null && b.dday !== "") ? +b.dday : null;
+      if (dd == null && sameSubject(b)) return;
       var lab = String(b.label || "");
       /* 같은 날짜의 일정에 이미 들어 있는 항목은 메모만 합쳐 중복 행을 만들지 않는다 */
       var host = null;
       for (var i = 0; i < rows.length; i++){
         var r = rows[i];
-        if (r.kind === "dated" && r.dd === dd && lab && String(r.it.label || "").indexOf(lab) >= 0){ host = r; break; }
+        if (r.kind !== "dated") continue;
+        var rl = String(r.it.label || "");
+        if (lab && (rl.indexOf(lab) >= 0 || lab.indexOf(rl) >= 0)){ host = r; break; }
       }
       if (host){
         var nt = String(b.note || "").replace(/^\d{1,2}:\d{2}\s*(·\s*)?/, "");
@@ -913,12 +934,28 @@ a.lrow .chev{color:#64748b}
     if (r.dd <= 0) return { cls: "solid", text: "오늘" };
     return { cls: r.dd <= 3 ? "amber" : "blue", text: "D-" + r.dd };
   }
+  var schedKind = "once";
+  try { if (localStorage.getItem("hq_sched_kind") === "daily") schedKind = "daily"; } catch (e){}
+  function paintSchedTabs(){
+    Array.prototype.forEach.call(document.querySelectorAll("#schedTabs .pill"), function(b){
+      var on = b.getAttribute("data-skind") === schedKind;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+  }
   function renderSchedule(){
-    var rows = buildAgenda();
+    var all = buildAgenda();
+    var rows = all.filter(function(r){
+      return schedKind === "daily" ? r.kind === "recurring" : r.kind !== "recurring";
+    });
     cur.sched = rows;
-    $("schedHint").textContent = rows.length ? rows.length + "건 · D-day 순" : "";
+    paintSchedTabs();
+    $("schedHint").textContent = rows.length
+      ? rows.length + "건 · " + (schedKind === "daily" ? "매일/매주" : "D-day 순")
+      : "";
     if (!rows.length){
-      $("schedBox").innerHTML = '<div class="empty">등록된 일정이 없습니다.</div>';
+      $("schedBox").innerHTML = '<div class="empty">' +
+        (schedKind === "daily" ? "등록된 정기 일정이 없습니다." : "예정된 비정기 일정이 없습니다.") + '</div>';
       return;
     }
     $("schedBox").innerHTML = rows.map(function(r, i){
@@ -1075,10 +1112,11 @@ a.lrow .chev{color:#64748b}
     }).join("");
   }
   var UFC_DIVS = [
+    /* 5×2 그리드 배치: 1행 P4P·HW·LHW·MW·WW / 2행 ★관심·LW·FW·BW·FLW */
     { k: "p4p", label: "P4P" }, { k: "헤비", label: "HW" }, { k: "라헤", label: "LHW" },
-    { k: "미들", label: "MW" }, { k: "웰터", label: "WW" }, { k: "라이트", label: "LW" },
-    { k: "페더", label: "FW" }, { k: "밴텀", label: "BW" }, { k: "플라이", label: "FLW" },
-    { k: "★", label: "★ 관심" }
+    { k: "미들", label: "MW" }, { k: "웰터", label: "WW" }, { k: "★", label: "★ 관심" },
+    { k: "라이트", label: "LW" }, { k: "페더", label: "FW" }, { k: "밴텀", label: "BW" },
+    { k: "플라이", label: "FLW" }
   ];
   var DIV_ABBR = { "헤비": "HW", "라헤": "LHW", "미들": "MW", "웰터": "WW",
     "라이트": "LW", "페더": "FW", "밴텀": "BW", "플라이": "FLW" };
@@ -1633,6 +1671,15 @@ a.lrow .chev{color:#64748b}
         ufcPick = b.getAttribute("data-div") || "p4p";
         try { localStorage.setItem("hq_ufc_div", ufcPick); } catch (e){}
         renderUfcLb();
+      });
+    }
+    if ($("schedTabs")){
+      $("schedTabs").addEventListener("click", function(ev){
+        var b = ev.target.closest ? ev.target.closest(".pill") : null;
+        if (!b) return;
+        schedKind = b.getAttribute("data-skind") || "once";
+        try { localStorage.setItem("hq_sched_kind", schedKind); } catch (e){}
+        renderSchedule();
       });
     }
     if ($("wxBtn")) $("wxBtn").addEventListener("click", openWeather);

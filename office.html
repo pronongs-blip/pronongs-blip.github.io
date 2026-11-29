@@ -323,7 +323,8 @@ body::before{
 .mkt-nm span{margin-left:4px;font-size:7.5px;font-weight:700;color:#7f90a8;font-variant-numeric:tabular-nums}
 .mkt-nm span::before{content:"· ";color:#55657e}
 .mkt-px{flex:0 0 auto;text-align:right;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:2px;
-  color:#fff;text-decoration:none;border-bottom:none;padding:6px 2px 6px 5px;margin:-8px -2px -8px 0;border-radius:6px;align-self:center}
+  color:#fff;text-decoration:none;border-bottom:none;padding:0 0 0 5px;margin:0;border-radius:6px;position:relative}
+.mkt-px::after{content:"";position:absolute;left:0;right:-4px;top:-4px;bottom:-4px;border-radius:6px}
 .mkt-px b{font-size:11.5px;font-weight:900;letter-spacing:-.02em;color:#fff;text-decoration:none;border-bottom:none}
 .mkt-px span{font-size:8px;font-weight:800;color:var(--dim2);text-decoration:none;border-bottom:none}
 a.mkt-go{color:#58a6ff;text-decoration:none;border-bottom:none}

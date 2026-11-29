@@ -167,6 +167,7 @@ a.lrow .chev{color:#64748b}
 .lrow-val{flex:0 0 auto;font-size:15px;font-weight:650;color:var(--txt2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lrow-val big{font-size:19px;font-weight:700;color:var(--txt)}
 .chev{flex:0 0 auto;width:16px;height:16px;color:#64748b}
+.ext{flex:0 0 auto;width:13px;height:13px;color:#64748b;opacity:.85}
 
 /* 배지 */
 .badge{
@@ -604,6 +605,7 @@ a.lrow .chev{color:#64748b}
     return same ? hm : ((t.getUTCMonth() + 1) + "/" + t.getUTCDate() + " " + hm);
   }
   var CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>';
+  var EXT = '<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
 
   /* ---------- 데이터 ---------- */
@@ -974,7 +976,7 @@ a.lrow .chev{color:#64748b}
         '</span>';
       var u = safeUrl(x.url);
       return u
-        ? '<a class="lrow" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" aria-label="원문 기사 열기">' + inner + ARROW + '</a>'
+        ? '<a class="lrow" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" aria-label="원문 기사 열기">' + inner + EXT + '</a>'
         : '<div class="lrow">' + inner + '</div>';
     }).join("");
   }
@@ -1004,7 +1006,7 @@ a.lrow .chev{color:#64748b}
         '</span>';
       var u = safeUrl(r.url);
       return u
-        ? '<a class="lrow" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" aria-label="원문 기사 열기">' + inner + ARROW + '</a>'
+        ? '<a class="lrow" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" aria-label="원문 기사 열기">' + inner + EXT + '</a>'
         : '<div class="lrow">' + inner + '</div>';
     }).join("");
   }
@@ -1068,7 +1070,7 @@ a.lrow .chev{color:#64748b}
         '</span>';
       var u = safeUrl(x.url);
       return u
-        ? '<a class="lrow" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" aria-label="원문 기사 열기">' + inner + ARROW + '</a>'
+        ? '<a class="lrow" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" aria-label="원문 기사 열기">' + inner + EXT + '</a>'
         : '<div class="lrow">' + inner + '</div>';
     }).join("");
   }

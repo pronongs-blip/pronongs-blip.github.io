@@ -424,7 +424,7 @@
     background:#141b28;border:1px solid rgba(255,255,255,.14);
   }
   .ghead .hbtn:active{background:rgba(255,255,255,.12)}
-  .ghead .pill.r{color:#b6ccff;background:rgba(122,164,255,.10);border-color:rgba(122,164,255,.30)}
+  .ghead .pill.r{color:#9fe6ff;background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.34)}
 
   /* 포인트 현황 */
   .ptbar{
@@ -436,41 +436,58 @@
   .ptbar em{font-style:normal;font-size:9px;font-weight:900;letter-spacing:.04em;color:#8c9ab2}
   .ptbar b{font-size:13px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;line-height:1}
   .ptbar .pi.p b{color:var(--acc)}
-  .ptbar .pi.f b{color:#b6ccff}
+  .ptbar .pi.f b{color:#8fe3ff}
 
   /* 대진 표시 */
-  .vsbar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px}
-  .vsbar .side{display:flex;align-items:center;gap:5px;min-width:0;font-size:12px;font-weight:900;color:#9fb0cb}
-  .vsbar .side b{color:#e9effb;font-weight:900;max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .vsbar .side em{font-style:normal;font-size:11px;font-weight:900;color:#8c9ab2;font-variant-numeric:tabular-nums}
+  .vsbar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:0 1px}
+  .vsbar .side{display:flex;align-items:center;gap:4px;flex:1 1 0;min-width:0;padding:2px 5px;border-radius:8px;
+    border:1px solid transparent;font-size:12px;font-weight:900;color:#9fb0cb}
+  .vsbar .side.op{justify-content:flex-end}
+  .vsbar .side b{color:#eaf2ff;font-weight:900;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vsbar .side em{font-style:normal;font-size:11px;font-weight:900;color:#8c9ab2;font-variant-numeric:tabular-nums;flex:0 0 auto}
+  .vsbar .side.on{border-color:rgba(255,194,71,.44);background:rgba(255,194,71,.10)}
   .vsbar .side.on b{color:#fff}
   .vsbar .side.on em{color:#ffd88a}
   .vsbar .side .dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
-  .vsbar .dot.p1{background:radial-gradient(circle at 34% 28%,#fff0c4,#ffc247 55%,#b8800d);box-shadow:0 0 0 1px rgba(255,194,71,.35)}
-  .vsbar .dot.p2{background:radial-gradient(circle at 34% 28%,#f2f7ff,#a9c6ff 55%,#4a6fb8);box-shadow:0 0 0 1px rgba(122,164,255,.35)}
-  .vsbar .mid{font-size:9.5px;font-weight:900;letter-spacing:.10em;color:#5f6d85}
+  .vsbar .dot.p1{background:radial-gradient(circle at 34% 28%,#ffc978,#ff8a1f 55%,#c24a00);box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+  .vsbar .dot.p2{background:radial-gradient(circle at 34% 28%,#a9ecff,#38bdf8 55%,#076ba8);box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+  .vsbar .mid{flex:0 0 auto;font-size:9.5px;font-weight:900;letter-spacing:.10em;color:#5f6d85}
+
+  /* 선(선택자) / 동점 획득 배지 — 매 라운드 교대 */
+  .vsbar .tag{flex:0 0 auto;display:none;font-style:normal;font-size:8.5px;font-weight:900;line-height:1;
+    letter-spacing:-.02em;padding:3px 4px;border-radius:5px;white-space:nowrap}
+  .vsbar .tag.on{display:inline-block}
+  .vsbar .tag.sel{color:#241703;background:linear-gradient(180deg,#ffe08a,#ffae1a);box-shadow:0 0 7px rgba(255,174,26,.45)}
+  .vsbar .tag.tie{color:#c4f2ff;background:rgba(56,189,248,.20);border:1px solid rgba(56,189,248,.6)}
+  .status .mini{display:inline-block;vertical-align:1px;margin:0 4px 0 2px;font-style:normal;font-size:9px;
+    font-weight:900;line-height:1;padding:3px 5px;border-radius:5px;letter-spacing:0;white-space:nowrap}
+  .status .mini.sel{color:#241703;background:linear-gradient(180deg,#ffe08a,#ffae1a)}
+  .status .mini.tie{color:#c4f2ff;background:rgba(56,189,248,.20);border:1px solid rgba(56,189,248,.6)}
+  .status .sub{font-size:11px;color:#a9b8cf}
+  .status .sub b{color:#fff;font-weight:900}
+  .status .tbar i{background:linear-gradient(90deg,#38bdf8,#ffae1a)}
 
   /* 오목판 */
   .boardWrap{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .omok{
     position:relative;width:var(--sz,320px);height:var(--sz,320px);
     border-radius:12px;overflow:hidden;flex:0 0 auto;
-    background:radial-gradient(120% 120% at 30% 10%,#1a2230,#0e131d 70%);
-    border:1px solid rgba(255,255,255,.11);
-    box-shadow:inset 0 0 26px rgba(0,0,0,.55);
+    background:radial-gradient(125% 125% at 28% 6%,#2b3650 0%,#1b2232 52%,#121a28 100%);
+    border:1px solid rgba(255,255,255,.17);
+    box-shadow:inset 0 0 22px rgba(0,0,0,.42),0 4px 16px rgba(0,0,0,.4);
   }
   .omok .lines{
     position:absolute;left:calc(var(--cell) / 2);top:calc(var(--cell) / 2);
     width:calc(var(--cell) * 14 + 1px);height:calc(var(--cell) * 14 + 1px);
     background-image:
-      repeating-linear-gradient(to right,rgba(255,255,255,.155) 0 1px,transparent 1px var(--cell)),
-      repeating-linear-gradient(to bottom,rgba(255,255,255,.155) 0 1px,transparent 1px var(--cell));
+      repeating-linear-gradient(to right,rgba(255,255,255,.20) 0 1px,transparent 1px var(--cell)),
+      repeating-linear-gradient(to bottom,rgba(255,255,255,.20) 0 1px,transparent 1px var(--cell));
     pointer-events:none;
   }
   .omok .stars{position:absolute;inset:0;pointer-events:none}
   .omok .stars i{
-    position:absolute;width:calc(var(--cell) * .18);height:calc(var(--cell) * .18);border-radius:50%;
-    background:rgba(255,255,255,.34);transform:translate(-50%,-50%);
+    position:absolute;width:calc(var(--cell) * .20);height:calc(var(--cell) * .20);border-radius:50%;
+    background:rgba(255,255,255,.52);transform:translate(-50%,-50%);
     left:calc((var(--x) + .5) * var(--cell));top:calc((var(--y) + .5) * var(--cell));
   }
   .omok .hit{position:absolute;inset:0;cursor:pointer}
@@ -478,39 +495,42 @@
   .stones,.marks{position:absolute;inset:0;pointer-events:none}
 
   .stn{
-    position:absolute;width:calc(var(--cell) * .88);height:calc(var(--cell) * .88);border-radius:50%;
+    position:absolute;width:calc(var(--cell) * .94);height:calc(var(--cell) * .94);border-radius:50%;
     left:calc((var(--x) + .5) * var(--cell));top:calc((var(--y) + .5) * var(--cell));
     transform:translate(-50%,-50%);
   }
+  /* 고대비 흑백 대신 — 선명한 오렌지-골드(P1) vs 선명한 시안(P2) */
   .stn.p1{
-    background:radial-gradient(circle at 34% 28%,#fff0c4,#ffc247 52%,#b8800d 100%);
-    box-shadow:0 1px 4px rgba(0,0,0,.55),inset 0 -1px 2px rgba(120,70,0,.45);
+    background:radial-gradient(circle at 32% 26%,#ffcd85 0%,#ff8a1f 42%,#e35a00 76%,#b03c00 100%);
+    box-shadow:0 0 0 1.2px rgba(0,0,0,.62),0 2px 5px rgba(0,0,0,.55),inset 0 -2px 3px rgba(120,40,0,.38);
   }
   .stn.p2{
-    background:radial-gradient(circle at 34% 28%,#f2f7ff,#a9c6ff 52%,#4a6fb8 100%);
-    box-shadow:0 1px 4px rgba(0,0,0,.55),inset 0 -1px 2px rgba(10,30,80,.45);
+    background:radial-gradient(circle at 32% 26%,#b8f1ff 0%,#38bdf8 42%,#0a86c9 76%,#05507e 100%);
+    box-shadow:0 0 0 1.2px rgba(0,0,0,.62),0 2px 5px rgba(0,0,0,.55),inset 0 -2px 3px rgba(0,40,70,.38);
   }
   .stn.drop{animation:omdrop .26s cubic-bezier(.28,.8,.36,1) both}
   @keyframes omdrop{from{transform:translate(-50%,-50%) scale(.42);opacity:.35}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
   .stn.last::after{
-    content:"";position:absolute;inset:14%;border-radius:50%;
-    border:1.5px solid rgba(255,255,255,.55);
+    content:"";position:absolute;inset:15%;border-radius:50%;
+    border:2px solid #ffffff;box-shadow:0 0 0 1px rgba(0,0,0,.65),0 0 7px rgba(255,255,255,.45);
   }
   .stn.win{animation:omwin .8s ease-in-out infinite alternate}
-  @keyframes omwin{from{box-shadow:0 0 0 0 rgba(255,227,150,.0),0 1px 4px rgba(0,0,0,.55)}
-                   to{box-shadow:0 0 9px 2px rgba(255,227,150,.85),0 1px 4px rgba(0,0,0,.55)}}
+  @keyframes omwin{from{box-shadow:0 0 0 1.2px rgba(0,0,0,.62),0 2px 5px rgba(0,0,0,.55)}
+                   to{box-shadow:0 0 10px 3px rgba(255,255,255,.92),0 0 0 1.2px rgba(0,0,0,.62)}}
 
   .mk{position:absolute;width:calc(var(--cell) * .94);height:calc(var(--cell) * .94);border-radius:50%;
     left:calc((var(--x) + .5) * var(--cell));top:calc((var(--y) + .5) * var(--cell));
-    transform:translate(-50%,-50%);border:1.6px dashed rgba(255,194,71,.85);
-    background:rgba(255,194,71,.10);}
-  .mk.anchor{border-style:solid;border-color:#ffd88a;background:rgba(255,194,71,.20);
-    box-shadow:0 0 0 2px rgba(255,194,71,.18)}
-  .mk.bad{border-color:#ff9db8;background:rgba(255,120,150,.12)}
+    transform:translate(-50%,-50%);border:2px dashed rgba(255,255,255,.92);
+    background:rgba(10,16,26,.42);box-shadow:0 0 0 1px rgba(0,0,0,.45);}
+  .mk.anchor{border-style:solid;border-color:#ffffff;background:rgba(255,255,255,.20);
+    box-shadow:0 0 0 2px rgba(255,255,255,.16),0 0 10px rgba(255,255,255,.25)}
+  .mk.bad{border-color:#ff9db8;background:rgba(255,120,150,.14)}
   .mk .no{
-    position:absolute;right:-2px;top:-2px;width:calc(var(--cell) * .42);height:calc(var(--cell) * .42);
-    min-width:13px;min-height:13px;border-radius:50%;background:var(--acc);color:#1a1204;
-    font-size:9px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:calc(var(--cell) * .46);height:calc(var(--cell) * .46);
+    min-width:15px;min-height:15px;border-radius:50%;background:#f4f8ff;color:#0a0d14;
+    box-shadow:0 0 0 1px rgba(0,0,0,.6);
+    font-size:10px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;
     font-style:normal;
   }
 
@@ -518,8 +538,8 @@
   .selbar{flex:0 0 auto}
   .selbar .hint{
     display:flex;align-items:center;justify-content:center;gap:6px;
-    min-height:30px;padding:4px 8px;border-radius:10px;text-align:center;
-    font-size:11px;font-weight:800;line-height:1.35;color:#9fb0cb;
+    min-height:28px;padding:3px 8px;border-radius:10px;text-align:center;
+    font-size:11.5px;font-weight:800;line-height:1.3;color:#a9b8cf;
     border:1px solid var(--line2);background:rgba(255,255,255,.022);
   }
   .selbar .hint b{color:#ffd88a;font-weight:900}
@@ -536,19 +556,19 @@
 
   /* 배팅 */
   .betbox{flex:0 0 auto;border-radius:12px;border:1px solid rgba(255,194,71,.30);
-    background:rgba(255,194,71,.065);padding:7px 8px 8px}
+    background:rgba(255,194,71,.065);padding:5px 8px 6px}
   .betbox .bh{display:flex;align-items:center;justify-content:space-between;gap:8px;
     font-size:10.5px;font-weight:900;color:#c9b78c;letter-spacing:-.01em}
   .betbox .bh b{font-size:11.5px;color:#ffd88a;font-variant-numeric:tabular-nums}
-  .betrow{display:flex;align-items:center;gap:5px;margin-top:5px}
+  .betrow{display:flex;align-items:center;gap:5px;margin-top:4px}
   .betrow .no{
-    flex:0 0 auto;width:15px;height:15px;border-radius:50%;background:rgba(255,255,255,.12);
-    font-size:9px;font-weight:900;color:#e9effb;display:flex;align-items:center;justify-content:center;
+    flex:0 0 auto;width:15px;height:15px;border-radius:50%;background:rgba(255,255,255,.16);
+    font-size:9px;font-weight:900;color:#f2f7ff;display:flex;align-items:center;justify-content:center;
   }
   .betrow .co{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#a9b7cc;letter-spacing:.02em}
   .betrow .bd{flex:0 0 auto;display:flex;align-items:center;gap:4px;margin-left:auto}
   .betrow button{
-    flex:0 0 auto;height:30px;border-radius:8px;font-size:13px;font-weight:900;line-height:1;
+    flex:0 0 auto;height:28px;border-radius:8px;font-size:13px;font-weight:900;line-height:1;
     color:#e6edf9;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);
     display:flex;align-items:center;justify-content:center;
   }
@@ -560,10 +580,10 @@
     flex:0 0 auto;min-width:30px;text-align:center;font-size:15px;font-weight:900;color:#fff;
     font-variant-numeric:tabular-nums;
   }
-  .betfoot{display:flex;gap:6px;margin-top:7px}
+  .betfoot{display:flex;gap:6px;margin-top:6px}
   .betfoot button{
-    flex:1 1 0;height:28px;border-radius:8px;font-size:10.5px;font-weight:900;
-    color:#9fb0cb;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+    flex:1 1 0;height:26px;border-radius:8px;font-size:10.5px;font-weight:900;
+    color:#a9b8cf;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
   }
   .betfoot button:active{background:rgba(255,255,255,.12)}
 
@@ -571,25 +591,25 @@
   .curtain-inner .who{font-size:12.5px;font-weight:900;color:#ffd88a;letter-spacing:.02em}
 
   /* 공개 카드 */
-  .revbox{flex:0 0 auto;border-radius:12px;border:1px solid rgba(122,164,255,.32);
-    background:rgba(122,164,255,.08);padding:7px 9px}
+  .revbox{flex:0 0 auto;border-radius:12px;border:1px solid rgba(56,189,248,.34);
+    background:rgba(56,189,248,.08);padding:6px 9px}
   .revbox .rh{display:flex;align-items:center;justify-content:space-between;
-    font-size:10.5px;font-weight:900;color:#b6ccff}
+    font-size:10.5px;font-weight:900;color:#9fe6ff}
   .revline{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:11px;font-weight:800;color:#c7d2e4}
   .revline .co{flex:0 0 34px;font-size:10.5px;color:#8c9ab2;font-weight:900}
   .revline .nb{font-variant-numeric:tabular-nums}
-  .revline .nb.me{color:#ffd88a}
-  .revline .nb.op{color:#b6ccff}
+  .revline .nb.me{color:#ffc48a}
+  .revline .nb.op{color:#8fe3ff}
   .revline .who{margin-left:auto;font-size:10px;font-weight:900;padding:1px 6px;border-radius:6px}
-  .revline .who.p1{color:#1a1204;background:var(--acc);max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .revline .who.p2{color:#0b1220;background:#9fc0ff;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .revline .who.p1{color:#2a1200;background:linear-gradient(180deg,#ffc978,#ff8a1f);max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .revline .who.p2{color:#04202f;background:linear-gradient(180deg,#a9ecff,#38bdf8);max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .revline .who.tie{color:#8ff0c8;background:rgba(90,214,178,.16)}
 
   /* 결과: 라운드 로그 */
   .pmrow .sdots{display:flex;align-items:center;gap:3px;margin-left:auto}
-  .pmrow .sdots i{width:9px;height:9px;border-radius:50%;display:block}
-  .pmrow .sdots i.p1{background:radial-gradient(circle at 34% 28%,#fff0c4,#ffc247 55%,#b8800d)}
-  .pmrow .sdots i.p2{background:radial-gradient(circle at 34% 28%,#f2f7ff,#a9c6ff 55%,#4a6fb8)}
+  .pmrow .sdots i{width:9px;height:9px;border-radius:50%;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+  .pmrow .sdots i.p1{background:radial-gradient(circle at 34% 28%,#ffc978,#ff8a1f 55%,#c24a00)}
+  .pmrow .sdots i.p2{background:radial-gradient(circle at 34% 28%,#a9ecff,#38bdf8 55%,#076ba8)}
   .pmrow{padding:8px 9px;border-radius:11px;background:var(--panel);border:1px solid rgba(255,255,255,.09)}
   .pmrow+.pmrow{margin-top:5px}
   .pmrow .t1{display:flex;align-items:center;gap:6px}
@@ -605,21 +625,22 @@
     font-size:10px;font-weight:900;padding:2px 6px;border-radius:6px;font-variant-numeric:tabular-nums;
     background:rgba(255,255,255,.055);color:#9fb0cb;
   }
-  .pmrow .b.me{background:rgba(255,194,71,.14);color:#ffd88a}
-  .pmrow .b.op{background:rgba(122,164,255,.14);color:#b6ccff}
+  .pmrow .b.me{background:rgba(255,138,31,.16);color:#ffc48a}
+  .pmrow .b.op{background:rgba(56,189,248,.16);color:#8fe3ff}
   .pmrow .b.tie{background:rgba(90,214,178,.12);color:#8ff0c8}
 
   @media (max-width:360px){
     .dp button{height:29px;font-size:13px}
     .betrow button.minus,.betrow button.plus{width:29px}
     .betrow button.max{width:36px}
+    .vsbar .side{font-size:11px;padding:2px 4px}
   }
   @media (max-height:700px){
     .ptbar{padding:3px 4px}
-    .selbar .hint{min-height:26px;font-size:10.5px}
+    .selbar .hint{min-height:24px;font-size:10.5px}
     .dp button{height:28px}
-    .betrow button{height:27px}
-    .betbox{padding:6px 7px 7px}
+    .betrow button{height:26px}
+    .betbox{padding:4px 7px 5px}
   }
 
   /* 규칙 모달 — 5단계가 한 화면에 */
@@ -653,7 +674,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
             <path d="M4 6h16M4 10.5h16M4 15h16M4 19.5h16M6 4v16M10.5 4v16M15 4v16M19.5 4v16" opacity=".5"/>
             <circle cx="10.5" cy="10.5" r="2.1" fill="currentColor" stroke="none"/>
-            <circle cx="15" cy="15" r="2.1" fill="#7aa4ff" stroke="none"/>
+            <circle cx="15" cy="15" r="2.1" fill="#38bdf8" stroke="none"/>
           </svg>
         </div>
         <h1>포인트 오목</h1>
@@ -727,7 +748,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <path d="M4 6h16M4 10.5h16M4 15h16M4 19.5h16M6 4v16M10.5 4v16M15 4v16M19.5 4v16" opacity=".55"/>
             <circle cx="10.5" cy="10.5" r="1.9" fill="currentColor" stroke="none"/>
-            <circle cx="15" cy="15" r="1.9" fill="#7aa4ff" stroke="none"/>
+            <circle cx="15" cy="15" r="1.9" fill="#38bdf8" stroke="none"/>
           </svg><span>포인트 오목</span>
         </div>
       </div>
@@ -744,8 +765,8 @@
 
     <div class="status">
       <span class="ph" id="stPhase">R1</span>
-      <span class="sub" id="stSub">3점을 고르세요</span>
-      <span class="clock" id="stClock">45</span>
+      <span class="sub" id="stSub"><i class="mini sel">선</i> 3점을 고르세요</span>
+      <span class="clock" id="stClock">60</span>
       <div class="tbar"><i id="stBar"></i></div>
     </div>
 
@@ -757,9 +778,9 @@
       </div>
 
       <div class="vsbar">
-        <span class="side me" id="vsMe"><i class="dot p1"></i><b id="vsMeName">나</b><em id="vsMeStones">0</em></span>
+        <span class="side me" id="vsMe"><i class="dot p1"></i><b id="vsMeName">나</b><i class="tag on sel" id="vsMeTag">선</i><em id="vsMeStones">0</em></span>
         <span class="mid">VS</span>
-        <span class="side op" id="vsOp"><em id="vsOpStones">0</em><b id="vsOpName">상대</b><i class="dot p2"></i></span>
+        <span class="side op" id="vsOp"><em id="vsOpStones">0</em><b id="vsOpName">상대</b><i class="tag tie" id="vsOpTag">동점</i><i class="dot p2"></i></span>
       </div>
 
       <div class="boardWrap" id="boardWrap">
@@ -818,14 +839,15 @@
       <h2 id="rulesTitle">포인트 오목 규칙</h2>
       <p class="rls-sub">《데블스 플랜: 데드 어게인》 6일차 유배지 최종전 방식</p>
       <ol class="rls-list">
-        <li><span class="n">1</span><span><b>3점 선택</b> — 선택자가 가로·세로·대각선으로 바로 이웃한 <b>빈 점 3개</b>를 고릅니다. <b>45초</b>가 지나면 자동 선택.</span></li>
-        <li><span class="n">2</span><span><b>비밀 배팅</b> — 세 점에 <b>각각 1P 이상</b>, 합계는 <b>보유 포인트 이하</b>. 상대 배팅은 공개 전까지 비공개.</span></li>
-        <li><span class="n">3</span><span><b>동시 공개·착수</b> — 점마다 <b>더 많이 건 쪽</b>의 돌이 놓입니다. <b>동점이면 점을 고르지 않은 쪽</b> 몫. 세 돌이 한꺼번에.</span></li>
+        <li><span class="n">1</span><span><b>3점 선택</b> — 이번 라운드 <b>선(선택자)</b>이 가로·세로·대각선으로 바로 이웃한 <b>빈 점 3개</b>를 고릅니다. <b>60초</b>가 지나면 자동 선택.</span></li>
+        <li><span class="n">2</span><span><b>비밀 배팅</b> — 세 점에 <b>각각 1P 이상</b>, 합계는 <b>보유 포인트 이하</b>. 상대 배팅은 공개 전까지 비공개. <b>60초</b> 후 자동 확정.</span></li>
+        <li><span class="n">3</span><span><b>동시 공개·착수</b> — 점마다 <b>더 많이 건 쪽</b>의 돌이 놓입니다. <b>동점이면 점을 고르지 않은 쪽(동점 획득)</b> 몫. 세 돌이 한꺼번에.</span></li>
         <li><span class="n">4</span><span><b>포인트</b> — 매 라운드 <b>10P</b> + 지난 라운드에 쓰고 남은 포인트의 <b>절반(버림)</b>. 최대 <b>16P</b>.</span></li>
         <li><span class="n">5</span><span><b>승리</b> — 정확히 <b>5목</b>만 인정(6목 이상 불인정). 5목이 나오면 즉시 종료, 양쪽 다면 <b>개수가 많은 쪽</b>, 더 놓을 3점이 없으면 무승부.</span></li>
       </ol>
       <p class="rls-more">
-        선택자는 <b>매 라운드 교대</b>합니다. 상대가 반드시 원하는 점엔 적게, 내가 반드시 원하는 점엔 많이 거는 것이 핵심입니다.<br>
+        선택자는 <b>매 라운드 교대</b>합니다. 대진 바의 <b>금색 `선` 배지</b>가 이번 라운드 3점 선택자, <b>하늘색 `동점` 배지</b>가 동점일 때 그 점을 가져가는 쪽입니다.<br>
+        상대가 반드시 원하는 점엔 적게, 내가 반드시 원하는 점엔 많이 거는 것이 핵심입니다.<br>
         <b>혼자</b>는 AI가 판세를 읽어 3점과 배팅을 정하고, <b>한 기기</b>는 번갈아 비밀 배팅, <b>온라인</b>은 두 기기의 배팅이 모인 뒤 함께 공개됩니다.
       </p>
       <button class="rls-btn" type="button" data-close>알겠습니다</button>
@@ -1997,7 +2019,7 @@ window.ARC = window.ARC || {
 
   var DEF_A = window.DP ? DP.rnd() : 'P1';
   var DEF_B = window.DP ? DP.rnd(DEF_A) : 'P2';
-  var N = 15, SEL_SEC = 45, BET_SEC = 30, BASE_PTS = 10, CAP_PTS = 16, REVEAL_MS = 1900;
+  var N = 15, SEL_SEC = 60, BET_SEC = 60, BASE_PTS = 10, CAP_PTS = 16, REVEAL_MS = 1900;
   var COLS = 'ABCDEFGHIJKLMNO';
 
   /* =========================================================
@@ -2074,6 +2096,24 @@ window.ARC = window.ARC || {
     if (S.mode === 'ai') return S.selector === 0;
     if (S.mode === 'local') return true;
     return S.selector === S.mySeat;
+  }
+
+  /* 내 닉네임 칸 — 온라인·혼자·한 기기 P1은 같은 사람이라 한 값으로 묶는다 */
+  var MY_FIELDS = ['#myName', '#nameSolo', '#nameA'];
+  function syncMyName(from) {
+    var v = from ? String(from.value == null ? '' : from.value).slice(0, 10) : '';
+    MY_FIELDS.forEach(function (s) {
+      var el = $(s);
+      if (el && el !== from && el.value !== v) el.value = v;
+    });
+    try { if (window.AN) AN.set(v); } catch (e) {}
+  }
+  function myNameValue(sel, dflt) {
+    var el = $(sel);
+    var v = el ? clampName(el.value, '') : '';
+    if (v) return v;
+    try { v = window.AN ? clampName(AN.get(), '') : ''; } catch (e) { v = ''; }
+    return v || dflt;
   }
 
   /* =========================================================
@@ -2583,17 +2623,22 @@ window.ARC = window.ARC || {
     wrap.innerHTML = html;
   }
 
+  function chip(kind) {
+    return '<i class="mini ' + kind + '">' + (kind === 'sel' ? '선' : '동점') + '</i>';
+  }
   function phaseText() {
     var selName = nameOf(S.selector);
+    var tieName = nameOf(1 - S.selector);
     if (S.phase === 'select') {
-      if (S.mode === 'online' && S.selector !== S.mySeat) return selName + ' 님이 3점을 고르는 중…';
-      return selName + ' 님 선택 차례입니다';
+      if (S.mode === 'online' && S.selector !== S.mySeat) return chip('sel') + ' ' + selName + ' 님이 3점을 고르는 중…';
+      return chip('sel') + ' <b>' + selName + '</b> 님 선택 차례';
     }
     if (S.phase === 'bet') {
-      if (S.mode === 'ai') return '비밀 배팅 · 상대 몫은 숨겨집니다';
-      if (S.mode === 'local') return nameOf(S.betSeat) + ' 님 비밀 배팅';
-      if (S.betDone[S.mySeat]) return '내 배팅 완료 · 상대 배팅 대기';
-      return '내 비밀 배팅 차례입니다';
+      var head = chip('tie') + ' 동점 <b>' + tieName + '</b> · ';
+      if (S.mode === 'ai') return head + '비밀 배팅 (상대 몫 숨김)';
+      if (S.mode === 'local') return head + nameOf(S.betSeat) + ' 님 비밀 배팅';
+      if (S.betDone[S.mySeat]) return head + '내 배팅 완료 · 상대 대기';
+      return head + '내 비밀 배팅 차례';
     }
     if (S.phase === 'reveal') return '동시 공개 · 착수';
     if (S.phase === 'over') return '판 종료';
@@ -2676,6 +2721,11 @@ window.ARC = window.ARC || {
     $('#vsOpName').textContent = S.names[op] || '상대';
     $('#vsMeStones').textContent = S.stats.stones[me];
     $('#vsOpStones').textContent = S.stats.stones[op];
+    /* 이번 라운드 선(선택자) / 동점 획득 배지 */
+    var meSel = (S.selector === me);
+    var tagMe = $('#vsMeTag'), tagOp = $('#vsOpTag');
+    if (tagMe) { tagMe.textContent = meSel ? '선' : '동점'; tagMe.className = 'tag on ' + (meSel ? 'sel' : 'tie'); }
+    if (tagOp) { tagOp.textContent = meSel ? '동점' : '선'; tagOp.className = 'tag on ' + (meSel ? 'tie' : 'sel'); }
     var actorSeat = (S.phase === 'select') ? S.selector : (S.phase === 'bet' ? betActor() : -1);
     $('#vsMe').classList.toggle('on', actorSeat === me);
     $('#vsOp').classList.toggle('on', actorSeat === op);
@@ -2687,7 +2737,7 @@ window.ARC = window.ARC || {
 
     $('#stPhase').textContent = S.phase === 'over' ? 'END' : 'R' + Math.max(1, S.round);
     var sub = $('#stSub');
-    sub.textContent = phaseText();
+    sub.innerHTML = phaseText();
 
     var banner = $('#banner');
     banner.className = 'banner';
@@ -2709,6 +2759,8 @@ window.ARC = window.ARC || {
       banner.classList.add('idle');
     }
     banner.innerHTML = bt;
+    /* 배팅 입력 중에는 배팅 박스가 같은 안내를 하므로 배너를 접어 보드를 넓힌다 */
+    banner.classList.toggle('hide', S.phase === 'bet' && canBetInput());
 
     $('#selBar').classList.toggle('hide', S.phase !== 'select');
     $('#selHint').innerHTML = selHint();
@@ -3375,7 +3427,7 @@ window.ARC = window.ARC || {
     if (room) roomJoin(room); else roomCreate();
   }
   function roomCreate() {
-    var name = clampName($('#myName').value, DEF_A);
+    var name = myNameValue('#myName', DEF_A);
     AN.set(name); $('#myName').value = name;
     S.names[0] = name; S.names[1] = S.names[1] || DEF_B;
     S.role = 'host'; S.mySeat = 0; S.mode = 'online';
@@ -3402,7 +3454,7 @@ window.ARC = window.ARC || {
     });
   }
   function roomJoin(room) {
-    var name = clampName($('#myName').value, DEF_B);
+    var name = myNameValue('#myName', DEF_B);
     AN.set(name); $('#myName').value = name;
     S.role = 'guest'; S.mySeat = 1; S.mode = 'online';
     S.names[1] = name;
@@ -3434,7 +3486,7 @@ window.ARC = window.ARC || {
     if (Net.role === 'host') {
       setTimeout(function () {
         if (Net.peer && S.phase === 'idle') {
-          S.names[0] = clampName($('#myName').value, DEF_A);
+          S.names[0] = myNameValue('#myName', DEF_A);
           S.mySeat = 0; S.role = 'host';
           startMatch();
         }
@@ -3513,7 +3565,7 @@ window.ARC = window.ARC || {
   function makeRoom() {
     var code = (($('#roomInput').value || '').replace(/\D/g, '').slice(0, 4)) || String(1000 + Math.floor(Math.random() * 9000));
     if (code.length !== 4) { toast('방 코드는 숫자 4자리입니다'); return; }
-    S.names[0] = clampName($('#myName').value, DEF_A);
+    S.names[0] = myNameValue('#myName', DEF_A);
     S.names[1] = S.names[1] || DEF_B;
     S.role = 'host'; S.mySeat = 0;
     connectAs('host', code);
@@ -3523,7 +3575,7 @@ window.ARC = window.ARC || {
   function joinRoom() {
     var code = ($('#roomInput').value || '').replace(/\D/g, '').slice(0, 4);
     if (code.length !== 4) { toast('방 코드 4자리를 입력해 주세요'); return; }
-    S.names[1] = clampName($('#myName').value, DEF_B);
+    S.names[1] = myNameValue('#myName', DEF_B);
     S.role = 'guest'; S.mySeat = 1;
     connectAs('guest', code);
     toast('방 ' + code + ' 참가 중…');
@@ -3537,19 +3589,19 @@ window.ARC = window.ARC || {
         return;
       }
       if (!Net.peer) { toast('아직 상대가 입장하지 않았습니다 · ⚡ 바로 입장을 눌러 주세요'); return; }
-      S.names[0] = clampName($('#myName').value, DEF_A);
+      S.names[0] = myNameValue('#myName', DEF_A);
       S.mySeat = 0; S.role = 'host';
       startMatch();
       return;
     }
     if (S.mode === 'local') {
-      S.names[0] = clampName($('#nameA').value, DEF_A);
+      S.names[0] = myNameValue('#nameA', DEF_A);
       S.names[1] = clampName($('#nameB').value, DEF_B);
       S.role = 'solo'; S.mySeat = 0;
       startMatch();
       return;
     }
-    S.names[0] = clampName($('#nameSolo').value, DEF_A);
+    S.names[0] = myNameValue('#nameSolo', DEF_A);
     S.names[1] = 'AI';
     S.role = 'solo'; S.mySeat = 0;
     startMatch();
@@ -3583,11 +3635,27 @@ window.ARC = window.ARC || {
   }
 
   function initNickFields() {
-    [['#myName', DEF_A], ['#nameA', DEF_A], ['#nameB', DEF_B], ['#nameSolo', DEF_A]].forEach(function (p) {
+    var last = '';
+    try { last = window.AN ? clampName(AN.get(), '') : ''; } catch (e) { last = ''; }
+    var mine = last || DEF_A;
+    var others = (DEF_B === mine) ? '플레이어3' : DEF_B;
+    [['#myName', mine], ['#nameSolo', mine], ['#nameA', mine], ['#nameB', others]].forEach(function (p) {
       var el = $(p[0]);
       if (!el) return;
       el.value = p[1];
-      if (window.dpAttach) dpAttach(el);
+      if (p[0] === '#nameB') {
+        /* 상대 이름 칸은 공용 닉네임 저장기(dpAttach)를 붙이지 않는다 — arcade_my_name 보존 */
+        el.classList.remove('hide', 'nsel');
+        el.classList.add('ninput');
+      } else if (window.dpAttach) dpAttach(el);
+      if (p[0] === '#nameB') return;
+      el.addEventListener('input', function () { syncMyName(el); });
+      /* 기본 이름이 그대로면 탭할 때 전체 선택 — 바로 덮어쓰기 */
+      el.addEventListener('focus', function () {
+        if (el.value === '플레이어1' || el.value === '플레이어2' || el.value === mine) {
+          try { el.select(); } catch (e) {}
+        }
+      });
     });
   }
 
@@ -3686,7 +3754,11 @@ window.ARC = window.ARC || {
     window.addEventListener('resize', fitBoard);
     window.addEventListener('orientationchange', function () { setTimeout(fitBoard, 120); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Backspace') { e.preventDefault(); onUndo(); }
+      if (e.key !== 'Backspace') return;
+      var t = e.target;
+      /* 닉네임 등 글자를 지우는 중엔 가로치지 않는다 */
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+      e.preventDefault(); onUndo();
     });
     window.addEventListener('pagehide', function () { if (AROOM.mine) AROOM.remove(); });
     window.addEventListener('beforeunload', function () { if (AROOM.mine) AROOM.remove(); });
@@ -3706,8 +3778,8 @@ window.ARC = window.ARC || {
     if (rq) {
       $('#roomInput').value = rq;
       setMode('online');
-      if (nm) { $('#myName').value = nm; if (window.dpSync) dpSync($('#myName')); }
-      S.names[1] = clampName($('#myName').value, DEF_B);
+      if (nm) { $('#myName').value = nm; syncMyName($('#myName')); if (window.dpSync) dpSync($('#myName')); }
+      S.names[1] = myNameValue('#myName', DEF_B);
       setTimeout(function () {
         AROOM.read().then(function (r) { if (AROOM.fresh(r)) roomJoin(r); else quickMsg('열린 방이 없습니다 · 상대가 방을 열면 자동으로 바뀝니다', true); });
       }, 80);

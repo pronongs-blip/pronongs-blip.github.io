@@ -194,10 +194,6 @@ body::before{
 .bar-g em{display:block;height:100%;border-radius:99px;
   background:linear-gradient(90deg,#ffd98a,#ffb020);box-shadow:0 0 10px rgba(255,194,71,.45);
   transition:width .8s cubic-bezier(.3,.9,.3,1)}
-.arcade-mini{margin-top:6px;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;
-  background:rgba(111,157,255,.07);border:1px solid rgba(111,157,255,.20);min-width:0}
-.arcade-mini b{font-size:9px;font-weight:900;color:#a8c8ff;white-space:nowrap}
-.arcade-mini span{font-size:9px;font-weight:700;color:#93a5c0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ---------- 탭1 : 스케줄·로그 ---------- */
 .sch{padding:2px 0;overflow:hidden}
@@ -930,15 +926,6 @@ a.mkt-go:active{background:rgba(88,166,255,.16)}
       } else gb.hidden = true;
     }
 
-    var am = $("arcadeMini");
-    var wide = list.filter(function(m){ return m.wide; })[0];
-    if (am){
-      if (wide){
-        am.innerHTML = '<b>' + esc(wide.icon || "🎮") + ' ' + esc(wide.label) + '</b><span>' + esc(wide.value) +
-          (wide.note ? " · " + esc(wide.note) : "") + '</span>';
-        am.hidden = false;
-      } else am.hidden = true;
-    }
   }
 
   /* ---------- 탭 1 : 스케줄 ---------- */

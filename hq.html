@@ -342,8 +342,8 @@ a.lrow .chev{color:#64748b}
 .bout-line b{font-size:14.5px;font-weight:600;line-height:1.4;color:var(--txt)}
 .bout-line i{font-style:normal;font-size:12.5px;font-weight:600;color:var(--muted)}
 .bout-tag{flex:0 0 auto;min-width:46px;font-size:12.5px;font-weight:600;color:#a5b4fc}
-.star-toggle{margin:0 0 14px;color:#fde68a;background:rgba(253,230,138,.08);border-color:rgba(253,230,138,.28)}
-.star-toggle.on{color:#fde68a;background:rgba(253,230,138,.16);border-color:rgba(253,230,138,.42)}
+.star-btn{color:#94a3b8;font-size:16px;line-height:1}
+.star-btn.on{color:#fde68a;background:rgba(253,230,138,.14);border-color:rgba(253,230,138,.34)}
 .fs-en{margin:-4px 0 14px;font-size:13px;font-weight:500;line-height:1.5;color:var(--muted)}
 .fs-rec{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .fs-card{padding:12px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
@@ -567,6 +567,7 @@ a.lrow .chev{color:#64748b}
   <div class="sheet">
     <div class="sheet-h">
       <h3 id="fsName">선수</h3>
+      <button class="iconbtn sm star-btn" id="fsStar" type="button" aria-label="관심선수 등록" title="관심선수 등록">☆</button>
       <button class="iconbtn sm" id="fsClose" type="button" aria-label="닫기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
@@ -1257,7 +1258,7 @@ a.lrow .chev{color:#64748b}
     fbWrite("/ufc_favorites/" + encodeURIComponent(id), "PUT", next)
       .then(function(){
         renderUfcLb();
-        paintStarBtn(id, next);
+        if (!$("fsWrap").hidden) openFighter(id);
         toast(next ? "관심선수로 등록했습니다" : "관심선수에서 해제했습니다");
       })
       .catch(function(err){
@@ -1265,14 +1266,6 @@ a.lrow .chev{color:#64748b}
         toast("저장 실패 · " + String(err && err.message || err));
       });
   }
-  function paintStarBtn(id, on){
-    var b = document.querySelector('#fsBody [data-star]');
-    if (b && b.getAttribute("data-star") === id){
-      b.textContent = on ? "★ 관심선수 해제" : "★ 관심선수 등록";
-      b.classList.toggle("on", !!on);
-    }
-  }
-
   function fighters(){
     return arrOf(objOf(state.ufc_fighters).fighters).filter(function(f){ return f && f.id; });
   }
@@ -1415,8 +1408,15 @@ a.lrow .chev{color:#64748b}
 
     var lab = rankLab(f);
     var fav = isStar(f);
-    var starBtn = '<button type="button" class="btn ghost star-toggle' + (fav ? " on" : "") +
-      '" data-star="' + esc(f.id) + '">' + (fav ? "★ 관심선수 해제" : "★ 관심선수 등록") + '</button>';
+    var starBtn = "";
+    var sb = $("fsStar");
+    if (sb){
+      sb.dataset.id = f.id;
+      sb.textContent = fav ? "★" : "☆";
+      sb.classList.toggle("on", fav);
+      sb.setAttribute("aria-label", fav ? "관심선수 해제" : "관심선수 등록");
+      sb.setAttribute("title", fav ? "관심선수 해제" : "관심선수 등록");
+    }
     var tags = '<span class="badge blue">' + esc(divAbbr(f.div)) + " " +
       (lab === "C" ? "챔피언" : (lab === "NR" ? "NR" : "#" + lab)) + '</span>';
     if (f.p4p) tags += '<span class="badge">P4P #' + esc(f.p4p) + '</span>';
@@ -1939,7 +1939,10 @@ a.lrow .chev{color:#64748b}
     delegate("schedBox", "[data-sched]", function(t){ openSchedule(+t.getAttribute("data-sched")); });
     delegate("ddBox", "[data-ufcevent]", function(){ openUfcEvent(); });
     delegate("ufcList", "[data-fighter]", function(t){ openFighter(t.getAttribute("data-fighter")); });
-    delegate("fsBody", "[data-star]", function(t){ toggleFavorite(t.getAttribute("data-star")); });
+    if ($("fsStar")) $("fsStar").addEventListener("click", function(){
+      var id = this.dataset.id;
+      if (id) toggleFavorite(id);
+    });
     delegate("dpBox", "[data-dp]", function(t){ openDiaper(t.getAttribute("data-dp")); });
     if ($("dpEdit")) $("dpEdit").addEventListener("click", openDpEdit);
     delegate("infoBody", "[data-step]", function(t){

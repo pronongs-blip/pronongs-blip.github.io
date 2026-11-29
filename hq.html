@@ -485,7 +485,7 @@ a.lrow .chev{color:#64748b}
       <div class="card" id="hlBox"><div class="empty">헤드라인을 불러오는 중입니다.</div></div>
 
       <div class="sec">
-        <div class="sec-h"><h2>스포츠</h2><span class="hint" id="spSrc"></span></div>
+        <div class="sec-h"><h2>스포츠</h2><span class="hint"></span></div>
         <div class="card" id="spBox"><div class="empty">스포츠 헤드라인을 불러오는 중입니다.</div></div>
       </div>
     </section>
@@ -1077,9 +1077,6 @@ a.lrow .chev{color:#64748b}
     });
     rows = rows.slice(0, 8);
     cur.sports = rows;
-    var srcs = [];
-    if (sn.src) srcs.push(sn.src);
-    $("spSrc").textContent = srcs.length ? "출처 " + srcs.join(" · ") : "";
     if (!rows.length){
       $("spBox").innerHTML = '<div class="empty">스포츠 헤드라인이 아직 등록되지 않았습니다.</div>';
       return;

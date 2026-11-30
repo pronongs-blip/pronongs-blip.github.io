@@ -101,12 +101,13 @@ body{
   font-size:14px;line-height:1.25;font-weight:600;letter-spacing:-.01em;
   color:var(--muted);background:transparent;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  transition:background .16s,color .16s,border-color .16s;
+  transition:background .16s,color .16s,border-color .16s,box-shadow .16s;
 }
 .tab.on{
-  color:var(--txt);background:var(--card2);
-  border-color:rgba(148,163,184,.24);
-  box-shadow:0 1px 2px rgba(0,0,0,.35);
+  color:#ffffff;font-weight:700;
+  background:#2563eb;
+  border-color:rgba(147,197,253,.65);
+  box-shadow:0 2px 8px rgba(37,99,235,.4);
 }
 
 /* ---------- 상태 줄 ---------- */
@@ -263,11 +264,17 @@ a.lrow .chev{color:#64748b}
 .pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .pill{
   appearance:none;font-family:inherit;cursor:pointer;
-  padding:6px 11px;border-radius:8px;
-  font-size:13px;font-weight:600;line-height:1.3;color:var(--txt2);
-  background:var(--card);border:1px solid var(--line);
+  padding:6px 12px;border-radius:8px;
+  font-size:13px;font-weight:600;line-height:1.3;color:var(--muted);
+  background:var(--surface);border:1px solid var(--line);
+  transition:background .16s,color .16s,border-color .16s,box-shadow .16s;
 }
-.pill.on{color:#e0e7ff;background:rgba(165,180,252,.16);border-color:rgba(165,180,252,.34)}
+.pill.on{
+  color:#ffffff;font-weight:700;
+  background:#2563eb;
+  border-color:rgba(147,197,253,.65);
+  box-shadow:0 2px 8px rgba(37,99,235,.35);
+}
 /* UFC 체급 필 — 정확히 5개 × 2줄 대칭 */
 #ufcPills{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 12px}
 #ufcPills .pill{padding:8px 2px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

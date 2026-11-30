@@ -533,6 +533,11 @@ a.lrow .chev{color:#64748b}
       <div class="card" id="hlBox"><div class="empty">헤드라인을 불러오는 중입니다.</div></div>
 
       <div class="sec">
+        <div class="sec-h"><h2>세종시 이슈</h2><span class="hint" id="sjAt"></span></div>
+        <div class="card" id="sjBox"><div class="empty">세종시 주요 뉴스를 불러오는 중입니다.</div></div>
+      </div>
+
+      <div class="sec">
         <div class="sec-h"><h2>스포츠</h2><span class="hint"></span></div>
         <div class="card" id="spBox"><div class="empty">스포츠 헤드라인을 불러오는 중입니다.</div></div>
       </div>
@@ -1155,6 +1160,18 @@ a.lrow .chev{color:#64748b}
     }
     $("hlBox").innerHTML = items.map(function(x){
       return nrow({ tag: x.tag || "뉴스", text: x.text || x.title || "", sub: x.sub, url: x.url, tone: "blue" });
+    }).join("");
+  }
+  function renderSejong(){
+    var sj = objOf(state.sejong_news);
+    var items = arrOf(sj.items).slice(0, 6);
+    $("sjAt").textContent = sj.at ? String(sj.at) : "";
+    if (!items.length){
+      $("sjBox").innerHTML = '<div class="empty">세종시 주요 이슈가 아직 등록되지 않았습니다.</div>';
+      return;
+    }
+    $("sjBox").innerHTML = items.map(function(x){
+      return nrow({ tag: x.tag || "세종", text: x.text || x.title || "", sub: x.sub, url: x.url, tone: "blue" });
     }).join("");
   }
   function renderSports(){
@@ -2049,6 +2066,12 @@ a.lrow .chev{color:#64748b}
           return nrow({ tag: x.tag || "뉴스", text: x.text || x.title || "", sub: x.sub, url: x.url, tone: "blue" });
         }).join("");
       }
+      var sj = arrOf(d.sejong_news);
+      if (sj.length){
+        html += '<div class="ar-h">세종시 이슈</div>' + sj.map(function(x){
+          return nrow({ tag: x.tag || "세종", text: x.text || x.title || "", sub: x.sub, url: x.url, tone: "blue" });
+        }).join("");
+      }
       var sp = arrOf(d.sports_news).map(function(x){
           return { tag: (x.icon ? x.icon + " " : "") + (x.label || "스포츠"), text: x.text || x.title || "", sub: x.sub, url: x.url };
         }).concat(arrOf(d.sports_lol).map(function(x){
@@ -2212,6 +2235,7 @@ a.lrow .chev{color:#64748b}
     renderMetrics();
     renderSchedule();
     renderHeadlines();
+    renderSejong();
     renderSports();
     renderUfcNext();
     renderUfcNews();

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1120">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="개발공부">
+<meta name="description" content="개발공부 — 하루 한 페이지 질문·답변·실무 설명·용어 사전.">
+<title>개발공부 · DEV STUDY</title>
+<link rel="apple-touch-icon" sizes="180x180" href="./dev-study-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./dev-study-icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./dev-study-icon-512.png">
+<style>
+:root{
+  --bg:#0b1120;
+  --surface:#0f172a;
+  --card:#162032;
+  --card2:#1e293b;
+  --line:rgba(148,163,184,.16);
+  --line-soft:rgba(148,163,184,.10);
+  --txt:#f8fafc;
+  --txt2:#cbd5e1;
+  --muted:#94a3b8;
+  --blue:#93c5fd;
+  --accent:#2563eb;
+  --mint:#86efac;
+  --amber:#fde68a;
+  --r:12px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{
+  color:var(--txt);background:var(--bg);font-size:15px;line-height:1.55;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",system-ui,"Malgun Gothic",sans-serif;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;
+}
+button,input{font-family:inherit;font-size:inherit;color:inherit}
+
+/* 상단 바 — hq.html 규격 통일 */
+.top{
+  position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);
+  background:rgba(11,17,32,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.top-in{max-width:720px;margin:0 auto;height:60px;display:flex;align-items:center;gap:10px;padding:0 16px}
+.mark{
+  flex:0 0 auto;width:32px;height:32px;border-radius:9px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--card2);border:1px solid var(--line);
+}
+.mark img{display:block;width:100%;height:100%;object-fit:cover}
+.brand{flex:1 1 auto;min-width:0}
+.brand h1{margin:0;font-size:17px;line-height:1.2;font-weight:650;letter-spacing:-.01em}
+.brand p{
+  margin:2px 0 0;font-size:12.5px;line-height:1.2;font-weight:500;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.tools{flex:0 0 auto;display:flex;align-items:center;gap:8px}
+.iconbtn{
+  appearance:none;cursor:pointer;padding:0;width:34px;height:34px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;color:var(--txt2);
+  background:var(--card);border:1px solid var(--line);
+  transition:background .16s,transform .16s;
+}
+.iconbtn svg{width:18px;height:18px;display:block}
+.iconbtn:active{transform:scale(.95);background:var(--card2)}
+.iconbtn.spin svg{animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.wrap{max-width:720px;margin:0 auto;padding:14px 16px calc(env(safe-area-inset-bottom,0px) + 44px)}
+
+/* 상태 줄 */
+.status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:0 2px 12px}
+.live{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:#bbf7d0}
+.live i{width:6px;height:6px;border-radius:50%;background:var(--mint);display:block}
+.live.off{color:var(--amber)}
+.live.off i{background:var(--amber)}
+.status .s-right{margin-left:auto;font-size:12px;color:#64748b;font-variant-numeric:tabular-nums}
+
+/* 날짜 바 (하루 1페이지 이동) */
+.day-nav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.day-arrow{
+  appearance:none;cursor:pointer;width:34px;height:34px;border-radius:9px;flex:0 0 auto;
+  background:var(--surface);border:1px solid var(--line);color:var(--txt2);
+  display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;
+}
+.day-arrow:disabled{opacity:.3;cursor:default}
+.day-pills{flex:1 1 auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.day-pills::-webkit-scrollbar{display:none}
+.dpill{
+  flex:0 0 auto;appearance:none;cursor:pointer;height:34px;padding:0 12px;border-radius:9px;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;
+  transition:background .16s,color .16s,border-color .16s;
+}
+.dpill.on{
+  color:#ffffff;font-weight:700;background:var(--accent);
+  border-color:rgba(147,197,253,.65);box-shadow:0 2px 8px rgba(37,99,235,.35);
+}
+
+/* 오늘의 요약 헤더 카드 */
+.hero{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px;margin-bottom:12px;
+}
+.hero-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.hero-date{
+  font-size:12px;font-weight:700;color:var(--blue);
+  background:rgba(37,99,235,.18);border:1px solid rgba(147,197,253,.35);
+  padding:3px 9px;border-radius:6px;font-variant-numeric:tabular-nums;
+}
+.hero-stat{font-size:12px;color:var(--muted);margin-left:auto}
+.hero h2{margin:0 0 8px;font-size:18px;line-height:1.35;font-weight:700;letter-spacing:-.01em}
+.hero p{margin:0;font-size:13.5px;line-height:1.55;color:var(--txt2)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+.tag{
+  font-size:11.5px;font-weight:600;color:var(--txt2);
+  background:var(--surface);border:1px solid var(--line);padding:3px 9px;border-radius:6px;
+}
+
+/* 검색 & 뷰 필터 */
+.controls{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.search-wrap{position:relative}
+.search-ic{
+  position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;color:var(--muted);pointer-events:none;
+}
+.search-in{
+  width:100%;height:38px;padding:0 36px;border-radius:10px;
+  background:var(--surface);border:1px solid var(--line);color:var(--txt);
+  font-size:13.5px;outline:none;
+}
+.search-in::placeholder{color:#64748b}
+.search-in:focus{border-color:rgba(147,197,253,.55);background:var(--card)}
+.search-clr{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  width:26px;height:26px;border:0;border-radius:7px;background:transparent;
+  color:var(--muted);cursor:pointer;display:none;align-items:center;justify-content:center;font-size:13px;
+}
+.search-clr.show{display:flex}
+
+.chips{display:flex;gap:6px}
+.chip{
+  appearance:none;cursor:pointer;height:33px;padding:0 13px;border-radius:9px;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:5px;
+}
+.chip.on{
+  color:#ffffff;font-weight:700;background:var(--accent);
+  border-color:rgba(147,197,253,.65);box-shadow:0 2px 8px rgba(37,99,235,.35);
+}
+.chip .c{font-size:11.5px;color:#64748b;font-variant-numeric:tabular-nums}
+.chip.on .c{color:rgba(255,255,255,.85)}
+
+/* 섹션 라벨 */
+.sec-hd{
+  display:flex;align-items:center;gap:8px;margin:16px 2px 10px;
+  font-size:13.5px;font-weight:700;color:var(--txt);
+}
+.sec-hd span{font-size:12px;font-weight:600;color:var(--muted)}
+
+/* Q&A 카드 */
+.qa-list{display:flex;flex-direction:column;gap:10px}
+.qa-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px 16px;
+}
+.qa-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.qa-badge{
+  font-size:11.5px;font-weight:700;color:#bfdbfe;
+  background:rgba(59,130,246,.16);border:1px solid rgba(147,197,253,.32);
+  padding:2px 8px;border-radius:6px;
+}
+.qa-num{font-size:11.5px;color:#64748b;margin-left:auto;font-variant-numeric:tabular-nums}
+.qa-q{font-size:15.5px;font-weight:700;line-height:1.45;color:var(--txt);margin:0 0 10px}
+.qa-q::before{content:"Q. ";color:var(--blue)}
+.qa-a{font-size:14px;line-height:1.62;color:var(--txt2);margin:0}
+.qa-extra{
+  margin-top:12px;padding:11px 13px;border-radius:9px;
+  background:rgba(15,23,42,.78);border:1px solid var(--line-soft);
+  font-size:13.2px;line-height:1.58;color:#dbeafe;
+}
+.qa-extra b{display:block;font-size:12px;color:var(--mint);margin-bottom:4px;letter-spacing:.01em}
+
+/* 용어 사전 카드 */
+.gl-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:4px 16px}
+.gl-row{padding:13px 0;border-top:1px solid var(--line-soft)}
+.gl-row:first-child{border-top:0}
+.gl-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.gl-term{font-size:14.5px;font-weight:700;color:var(--txt)}
+.gl-cat{
+  font-size:11px;font-weight:650;color:#fde68a;
+  background:rgba(253,230,138,.10);border:1px solid rgba(253,230,138,.26);
+  padding:2px 7px;border-radius:5px;
+}
+.gl-desc{font-size:13.5px;line-height:1.55;color:var(--txt2);margin:0}
+
+.empty{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:30px 14px;text-align:center;font-size:13.5px;color:var(--muted);
+}
+.foot{margin-top:18px;font-size:11.5px;color:#64748b;text-align:center;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="mark" aria-hidden="true"><img src="./dev-study-icon.png" alt=""></div>
+    <div class="brand">
+      <h1>개발공부</h1>
+      <p>질문 · 실무 설명 · 개발 용어 노트</p>
+    </div>
+    <div class="tools">
+      <button class="iconbtn" id="refresh" type="button" aria-label="새로고침" title="새로고침">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="status">
+    <span class="live off" id="live"><i></i><span id="liveTxt">연결 중</span></span>
+    <span id="totalDays">총 1일 차</span>
+    <span class="s-right" id="pageIdx"></span>
+  </div>
+
+  <div class="day-nav">
+    <button class="day-arrow" id="prevDay" type="button" aria-label="이전 날짜">‹</button>
+    <div class="day-pills" id="dayPills"></div>
+    <button class="day-arrow" id="nextDay" type="button" aria-label="다음 날짜">›</button>
+  </div>
+
+  <div id="hero"></div>
+
+  <div class="controls">
+    <div class="search-wrap">
+      <svg class="search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input class="search-in" id="q" type="search" placeholder="질문·용어 검색 (예: 소나큐브, MCP, JEUS)" autocomplete="off">
+      <button class="search-clr" id="qClr" type="button" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="chips" id="chips" role="tablist">
+      <button class="chip on" type="button" data-tab="all">전체</button>
+      <button class="chip" type="button" data-tab="qa">질문·답변 <span class="c" id="cQa">0</span></button>
+      <button class="chip" type="button" data-tab="gl">용어사전 <span class="c" id="cGl">0</span></button>
+    </div>
+  </div>
+
+  <div id="content"></div>
+
+  <p class="foot">하루 한 페이지씩 질문·답변·실무 팁·개발 용어가 누적됩니다</p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var DB = "https://seonongs-hq-default-rtdb.firebaseio.com/dev_study.json";
+
+  var SEED = {
+    "2026-11-30": {
+      date: "2026-11-30",
+      day: "월",
+      title: "전자정부 5.1 · 소나큐브 · Jenkins/JEUS · 웹푸시",
+      summary: "전자정부 표준프레임워크 5.1(MCP 3종·모듈화된 모놀리스)부터 소나큐브 정적 분석, 기존 SVN·Jenkins·JEUS 환경에서의 Spring Boot 배포·SSH 딸깍 자동화, iOS 웹푸시(VAPID)까지 오늘 나눈 핵심 개발 질문을 정리했습니다.",
+      tags: ["전자정부 5.1", "SonarQube", "Jenkins·JEUS", "웹푸시"],
+      qa: [
+        {
+          topic: "전자정부 5.1",
+          q: "요즘 전자정부 새소식 있냐 · 5.1 자세히 얘기해줘",
+          a: "2026년 11월 30일 NIA가 전자정부 표준프레임워크 v5.1(Beta)을 공개했습니다. Java 17·Spring Boot 3·Thymeleaf·Spring Security 기본 탑재에 더해, AI 코딩 에이전트용 공식 MCP 서버 3종(코드생성·지식검색·적용점검)과 소나큐브(SonarQube) 정적 분석, 모듈화된 모놀리스 전환이 핵심입니다.",
+          extra: "실무 포인트: 5.1은 Boot 전용이라 기존 WAR 방식은 4.3 WAR(Java 8·Spring 5.3·JSP)까지만 공식 지원됩니다. 공식 MCP 서버 3종(egovframe-mcp-codegen / search / check)은 실행에 필요한 패키지와 벡터 DB가 tgz 안에 다 들어 있어 공공기관 폐쇄망에서도 인터넷 없이 그대로 쓸 수 있습니다."
+        },
+        {
+          topic: "SonarQube",
+          q: "소나큐브가 뭔데? 스프링부트 짜는 CI/CD 어떻게 하냐",
+          a: "소나큐브(SonarQube)는 프로그램을 실행하지 않고 소스코드만 검사해 보안 취약점(SQL 인젝션·하드코딩 비번), 잠재 버그(NPE), 코드 스멜, 테스트 커버리지를 잡아내는 정적 코드 분석(SAST) 플랫폼입니다. CI/CD에서는 'Git/SVN 푸시 → 빌드·테스트 → mvn sonar:sonar 스캔 → Quality Gate 통과 판정 → 통과 시에만 배포' 흐름으로 엮습니다.",
+          extra: "실무 포인트: 핵심은 'Quality Gate'입니다. 예를 들어 신규 코드에 치명적 취약점이 1건이라도 있으면 Jenkins 파이프라인을 그 자리에서 Fail 처리해 운영 서버 배포를 원천 차단합니다. 공공·금융권 시큐어코딩 감리 대응에 특히 많이 쓰입니다."
+        },
+        {
+          topic: "Jenkins·JEUS",
+          q: "기존은 SVN 커밋 → Jenkins가 WAR 서버 올림 → JEUS 재기동인데, 이거랑 맞춰서 설명해봐 + 리눅스 터미널 딸깍 안 되냐",
+          a: "SVN + Jenkins + JEUS 환경 그대로도 Spring Boot 적용이 가능합니다. SpringBootServletInitializer와 packaging=war 설정을 쓰면 기존처럼 .war로 빌드되어 JEUS에 올릴 수 있고, JEUS를 걷어내는 경우엔 실행 JAR을 systemd 서비스로 띄웁니다. 서버 재기동 역시 Jenkins 'Publish Over SSH'나 SSH 키 스크립트로 완전 딸깍 자동화가 됩니다.",
+          extra: "실무 포인트: 기존 'SVN 체크아웃 → WAR 빌드 → 서버 전송 → JEUS 재기동' 사이에 'mvn sonar:sonar + Quality Gate' 한 블록만 끼워 넣으면 됩니다. 리눅스 서버에 restart.sh 하나만 두고 Jenkins 마지막 단계에서 ssh로 호출하면 터미널에 한 번도 안 들어가고 배포+재기동이 끝납니다. (단, Boot 3/Java 17 WAR 배포 시 JEUS 버전이 Jakarta EE 9+를 지원하는지 사전 확인 필요)"
+        },
+        {
+          topic: "웹푸시",
+          q: "HQ 푸시 원리가 뭐고? 내 메일 주소(VAPID)는 어떤 용도지?",
+          a: "별도 네이티브 앱이나 유료 푸시 서버 없이, iOS PWA 서비스 워커(sw.js)가 Apple 웹푸시 서버에서 발급받은 구독 주소를 DB에 저장하고, 발송 시 Python(pywebpush)이 aes128gcm 암호화와 VAPID 서명을 붙여 Apple 서버로 쏘면 iOS가 sw.js를 깨워 알림 배너를 띄우는 구조입니다.",
+          extra: "실무 포인트: 코드에 들어가는 mailto: 이메일 주소는 웹푸시 표준(VAPID) 규격상 푸시 서비스(Apple/Google)에 발신자 연락처를 식별시키는 헤더 값일 뿐, 실제로 그 메일로 연락이 가거나 사용자 알림 화면에 노출되지 않습니다. 원하면 서비스 도메인 URL로 대체해도 됩니다."
+        }
+      ],
+      glossary: [
+        { term:"MCP (Model Context Protocol)", cat:"AI · 개발", desc:"AI 모델(Claude·Cursor 등)이 외부 도구(코드 생성기·DB·문서 검색)와 정해진 규격으로 대화하게 해주는 개방형 연결 표준. 전자정부 5.1은 코드생성·지식검색·적용점검 3종을 공식 제공." },
+        { term:"SAST (정적 애플리케이션 보안 테스트)", cat:"보안 · 품질", desc:"프로그램을 실제로 실행하지 않고 소스코드 자체를 분석해 보안 약점·버그를 찾는 방식. 소나큐브(SonarQube)가 대표적인 도구." },
+        { term:"Quality Gate (품질 게이트)", cat:"CI/CD", desc:"소나큐브가 정한 통과 기준(예: 신규 버그 0건, 취약점 0건). 이 관문을 통과하지 못하면 CI/CD 파이프라인이 배포 단계로 넘어가지 않고 중단됨." },
+        { term:"모듈화된 모놀리스 (Modular Monolith)", cat:"아키텍처", desc:"배포는 하나의 애플리케이션으로 단순하게 하되, 내부 코드는 기능별 독립 모듈로 깔끔하게 분리해 두는 구조. MSA의 운영 복잡도·인프라 비용을 줄이면서 향후 MSA 전환 여지를 남김." },
+        { term:"SpringBootServletInitializer", cat:"Spring Boot", desc:"내장 톰캣으로 단독 실행(JAR)하는 Spring Boot 앱을 기존 외장 WAS(JEUS·Tomcat)에 WAR 파일로 배포할 수 있게 연결해 주는 상속 클래스." },
+        { term:"Publish Over SSH", cat:"Jenkins", desc:"Jenkins에서 빌드한 산출물(WAR/JAR)을 원격 리눅스 서버로 전송하고, 곧바로 재기동 쉘 스크립트까지 자동 실행해 주는 대표적인 배포 플러그인." },
+        { term:"Service Worker (sw.js)", cat:"웹 · PWA", desc:"브라우저 뒤편에서 독립적으로 돌아가는 백그라운드 스크립트. 웹페이지를 닫아 둔 상태에서도 푸시 알림을 받아 화면에 띄우는 역할을 함." },
+        { term:"VAPID", cat:"웹푸시", desc:"Voluntary Application Server Identification. 웹푸시 발송 서버가 정당한 발신자임을 Apple/Google 푸시 서버에 증명하기 위해 공개키·개인키로 서명하는 표준 규격." }
+      ]
+    }
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var state = { days: {}, keys: [], cur: "", tab: "all", q: "", live: false };
+  var es = null, retryT = null, tries = 0;
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function setLive(on, txt){
+    state.live = on;
+    $("live").classList.toggle("off", !on);
+    $("liveTxt").textContent = txt;
+  }
+
+  function setDays(obj){
+    if(!obj || typeof obj !== "object") return false;
+    var ks = Object.keys(obj).filter(function(k){ return obj[k] && typeof obj[k] === "object"; }).sort().reverse();
+    if(!ks.length) return false;
+    state.days = obj;
+    state.keys = ks;
+    if(!state.cur || !obj[state.cur]) state.cur = ks[0];
+    return true;
+  }
+
+  function render(){
+    var ks = state.keys;
+    var idx = ks.indexOf(state.cur);
+    var page = state.days[state.cur] || {};
+    $("totalDays").textContent = "총 " + ks.length + "일 치";
+    $("pageIdx").textContent = ks.length ? ((idx + 1) + " / " + ks.length + " 페이지") : "";
+
+    $("prevDay").disabled = (idx < 0 || idx >= ks.length - 1);
+    $("nextDay").disabled = (idx <= 0);
+
+    $("dayPills").innerHTML = ks.map(function(k){
+      var d = state.days[k] || {};
+      var label = k.slice(5).replace("-","/") + (d.day ? "(" + d.day + ")" : "");
+      return '<button class="dpill' + (k === state.cur ? ' on' : '') + '" type="button" data-day="' + esc(k) + '">' + esc(label) + '</button>';
+    }).join("");
+
+    var qa = Array.isArray(page.qa) ? page.qa : [];
+    var gl = Array.isArray(page.glossary) ? page.glossary : [];
+    var tags = Array.isArray(page.tags) ? page.tags : [];
+
+    $("cQa").textContent = qa.length;
+    $("cGl").textContent = gl.length;
+
+    $("hero").innerHTML =
+      '<div class="hero">' +
+        '<div class="hero-top">' +
+          '<span class="hero-date">' + esc(page.date || state.cur) + (page.day ? ' (' + esc(page.day) + ')' : '') + '</span>' +
+          '<span class="hero-stat">질문 ' + qa.length + ' · 용어 ' + gl.length + '</span>' +
+        '</div>' +
+        '<h2>' + esc(page.title || "오늘의 개발공부") + '</h2>' +
+        (page.summary ? '<p>' + esc(page.summary) + '</p>' : '') +
+        (tags.length ? '<div class="tags">' + tags.map(function(t){ return '<span class="tag">#' + esc(t) + '</span>'; }).join("") + '</div>' : '') +
+      '</div>';
+
+    var q = state.q.trim().toLowerCase();
+    var fQa = qa.filter(function(item){
+      if(!q) return true;
+      return ((item.topic||"") + " " + (item.q||"") + " " + (item.a||"") + " " + (item.extra||"")).toLowerCase().indexOf(q) !== -1;
+    });
+    var fGl = gl.filter(function(item){
+      if(!q) return true;
+      return ((item.term||"") + " " + (item.cat||"") + " " + (item.desc||"")).toLowerCase().indexOf(q) !== -1;
+    });
+
+    var html = "";
+    if(state.tab === "all" || state.tab === "qa"){
+      html += '<div class="sec-hd">💬 질문 & 실무 설명 <span>' + fQa.length + '건</span></div>';
+      if(fQa.length){
+        html += '<div class="qa-list">' + fQa.map(function(item, i){
+          return '<div class="qa-card">' +
+            '<div class="qa-top"><span class="qa-badge">' + esc(item.topic || "개발") + '</span><span class="qa-num">#' + (i + 1) + '</span></div>' +
+            '<p class="qa-q">' + esc(item.q || "") + '</p>' +
+            '<p class="qa-a">' + esc(item.a || "") + '</p>' +
+            (item.extra ? '<div class="qa-extra"><b>💡 실무 추가 설명</b>' + esc(item.extra) + '</div>' : '') +
+          '</div>';
+        }).join("") + '</div>';
+      } else {
+        html += '<div class="empty">일치하는 질문이 없습니다.</div>';
+      }
+    }
+
+    if(state.tab === "all" || state.tab === "gl"){
+      html += '<div class="sec-hd">📖 오늘의 개발 용어 <span>' + fGl.length + '개</span></div>';
+      if(fGl.length){
+        html += '<div class="gl-card">' + fGl.map(function(item){
+          return '<div class="gl-row">' +
+            '<div class="gl-head"><span class="gl-term">' + esc(item.term || "") + '</span>' +
+              (item.cat ? '<span class="gl-cat">' + esc(item.cat) + '</span>' : '') +
+            '</div>' +
+            '<p class="gl-desc">' + esc(item.desc || "") + '</p>' +
+          '</div>';
+        }).join("") + '</div>';
+      } else {
+        html += '<div class="empty">일치하는 용어가 없습니다.</div>';
+      }
+    }
+
+    $("content").innerHTML = html;
+  }
+
+  function applyPayload(raw){
+    if(!raw || typeof raw !== "object") return false;
+    var d = (raw.data !== undefined && raw.path !== undefined) ? raw.data : raw;
+    return setDays(d);
+  }
+
+  function startStream(){
+    if(!window.EventSource) return false;
+    try { es = new EventSource(DB); } catch(e){ return false; }
+    es.onopen = function(){ tries = 0; setLive(true, "LIVE · Firebase"); };
+    es.onmessage = function(ev){
+      try {
+        var msg = JSON.parse(ev.data);
+        if(applyPayload(msg)){ setLive(true, "LIVE · Firebase"); render(); }
+      } catch(e){}
+    };
+    es.onerror = function(){
+      if(es){ try { es.close(); } catch(e){} es = null; }
+      tries++;
+      if(tries === 1){ setLive(false, "불러오는 중"); fetchOnce(); }
+      if(tries <= 3) retryT = setTimeout(startStream, 3000 * tries);
+      else if(!state.live){ setLive(false, "내장 데이터"); render(); }
+    };
+    return true;
+  }
+
+  function fetchOnce(){
+    fetch(DB, { cache:"no-store" }).then(function(r){
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function(j){
+      if(applyPayload(j)){ setLive(true, "LIVE · Firebase"); render(); }
+      else throw new Error("빈 노드");
+    }).catch(function(){
+      if(!state.keys.length) setDays(SEED);
+      setLive(false, "내장 데이터");
+      render();
+    });
+  }
+
+  $("dayPills").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-day]") : null;
+    if(!b) return;
+    state.cur = b.getAttribute("data-day");
+    render();
+  });
+  $("prevDay").addEventListener("click", function(){
+    var idx = state.keys.indexOf(state.cur);
+    if(idx >= 0 && idx < state.keys.length - 1){ state.cur = state.keys[idx + 1]; render(); }
+  });
+  $("nextDay").addEventListener("click", function(){
+    var idx = state.keys.indexOf(state.cur);
+    if(idx > 0){ state.cur = state.keys[idx - 1]; render(); }
+  });
+
+  $("chips").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".chip") : null;
+    if(!b) return;
+    state.tab = b.getAttribute("data-tab");
+    Array.prototype.forEach.call($("chips").querySelectorAll(".chip"), function(x){ x.classList.toggle("on", x === b); });
+    render();
+  });
+
+  $("q").addEventListener("input", function(){
+    state.q = $("q").value;
+    $("qClr").classList.toggle("show", state.q.length > 0);
+    render();
+  });
+  $("qClr").addEventListener("click", function(){
+    $("q").value = ""; state.q = "";
+    $("qClr").classList.remove("show");
+    $("q").focus();
+    render();
+  });
+
+  $("refresh").addEventListener("click", function(){
+    var btn = $("refresh");
+    btn.classList.add("spin");
+    setTimeout(function(){ btn.classList.remove("spin"); }, 900);
+    if(es){ try { es.close(); } catch(e){} es = null; }
+    if(retryT){ clearTimeout(retryT); retryT = null; }
+    tries = 0;
+    setLive(false, "새로고침 중");
+    fetchOnce();
+    setTimeout(startStream, 800);
+  });
+
+  setDays(SEED);
+  render();
+  setLive(false, "연결 중");
+  if(!startStream()) fetchOnce();
+  setTimeout(function(){ if(!state.live) fetchOnce(); }, 2500);
+})();
+</script>
+</body>
+</html>

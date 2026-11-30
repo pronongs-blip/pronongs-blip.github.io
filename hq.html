@@ -1553,7 +1553,8 @@ a.lrow .chev{color:#64748b}
           wc + '</div>';
       }).join("");
     }
-    html += '<div class="foot-note">출처 · ' + esc(f.src || objOf(state.ufc_fighters).src || "UFC 공식 랭킹 · 선수 전적 대조") + '</div>';
+    html += '<div class="foot-note">출처 · ' + esc(f.src || objOf(state.ufc_fighters).src || "UFC 공식 랭킹 · 선수 전적 대조") +
+      ' · 경기별 체급은 Wikipedia 대회 기록·Sherdog·Tapology 대조</div>';
     $("fsBody").innerHTML = html;
 
     $("fsWrap").hidden = false;

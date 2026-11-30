@@ -392,10 +392,13 @@ a.lrow .chev{color:#64748b}
 .sched-ev-h b{font-size:14px;font-weight:650;color:var(--txt);font-variant-numeric:tabular-nums}
 .sched-ev-h span{font-size:14px;font-weight:600;color:#a5b4fc}
 .sched-ev-p{margin-top:3px;font-size:12.5px;font-weight:500;color:var(--muted)}
-.bout-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 7px;padding:9px 0;border-top:1px solid var(--line-soft)}
+.bout-line{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;padding:9px 0;border-top:1px solid var(--line-soft)}
 .bout-line:first-of-type{border-top:0;padding-top:2px}
 .bout-line b{font-size:14.5px;font-weight:600;line-height:1.4;color:var(--txt)}
 .bout-line i{font-style:normal;font-size:12.5px;font-weight:600;color:var(--muted)}
+.bout-side{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.bout-side b{overflow:hidden;text-overflow:ellipsis}
+.bout-tail{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;max-width:100%}
 .bout-tag{flex:0 0 auto;min-width:46px;font-size:12.5px;font-weight:600;color:#a5b4fc}
 .star-btn{color:#94a3b8;font-size:16px;line-height:1}
 .star-btn.on{color:#fde68a;background:rgba(253,230,138,.14);border-color:rgba(253,230,138,.34)}
@@ -1249,7 +1252,7 @@ a.lrow .chev{color:#64748b}
       addBout(sec, b);
     });
     function side(name, rank){
-      return '<b>' + esc(name || "") + '</b>' + (rank ? '<span class="badge">' + esc(rankText(rank)) + '</span>' : '');
+      return '<span class="bout-side"><b>' + esc(name || "") + '</b>' + (rank ? '<span class="badge">' + esc(rank) + '</span>' : '') + '</span>';
     }
     var html = '<div class="sheet-tags"><span class="badge blue">' + (u.dday != null ? "D-" + esc(u.dday) : "NEXT") + '</span>' +
       (u.date ? '<span class="badge">' + esc(u.date) + '</span>' : '') +
@@ -1261,7 +1264,7 @@ a.lrow .chev{color:#64748b}
       secs.forEach(function(g){
         html += '<div class="sheet-h2">' + esc(g.t) + '</div>';
         g.items.forEach(function(b){
-          html += '<div class="bout-line">' + side(b.a, b.ra) + '<i>vs</i>' + side(b.b, b.rb) + '</div>';
+          html += '<div class="bout-line">' + side(b.a, b.ra ? rankText(b.ra) : "") + '<span class="bout-tail"><i>vs</i>' + side(b.b, b.rb ? rankText(b.rb) : "") + '</span></div>';
         });
       });
     }
@@ -1278,9 +1281,8 @@ a.lrow .chev{color:#64748b}
         arrOf(ev.matchups).forEach(function(m){
           html += '<div class="bout-line">' +
             (m.tag ? '<span class="bout-tag">' + esc(m.tag) + '</span>' : '') +
-            '<b>' + esc(m.a || "") + '</b>' + (m.ra ? '<span class="badge">' + esc(m.ra) + '</span>' : '') +
-            '<i>vs</i>' +
-            '<b>' + esc(m.b || "") + '</b>' + (m.rb ? '<span class="badge">' + esc(m.rb) + '</span>' : '') +
+            side(m.a, m.ra || "") +
+            '<span class="bout-tail"><i>vs</i>' + side(m.b, m.rb || "") + '</span>' +
           '</div>';
         });
         html += '</div>';

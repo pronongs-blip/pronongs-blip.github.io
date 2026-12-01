@@ -488,19 +488,22 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
     }
 
     var ks = state.keys;
-    var idx = ks.indexOf(state.cur);
+    var chrono = ks.slice().reverse();
+    var idx = chrono.indexOf(state.cur);
     var page = state.days[state.cur] || {};
     $("totalDays").textContent = "총 " + ks.length + "일 치";
-    $("pageIdx").textContent = ks.length ? ((idx + 1) + " / " + ks.length + " 페이지") : "";
+    $("pageIdx").textContent = ks.length ? ((ks.length - idx) + " / " + ks.length + " 페이지") : "";
 
-    $("prevDay").disabled = (idx < 0 || idx >= ks.length - 1);
-    $("nextDay").disabled = (idx <= 0);
+    $("prevDay").disabled = (idx <= 0);
+    $("nextDay").disabled = (idx < 0 || idx >= chrono.length - 1);
 
-    $("dayPills").innerHTML = ks.map(function(k){
+    $("dayPills").innerHTML = chrono.map(function(k){
       var d = state.days[k] || {};
       var label = k.slice(5).replace("-","/") + (d.day ? "(" + d.day + ")" : "");
       return '<button class="dpill' + (k === state.cur ? ' on' : '') + '" type="button" data-day="' + esc(k) + '">' + esc(label) + '</button>';
     }).join("");
+    var onPill = $("dayPills").querySelector(".dpill.on");
+    if(onPill && onPill.scrollIntoView) onPill.scrollIntoView({ inline: "nearest", block: "nearest" });
 
     var qa = Array.isArray(page.qa) ? page.qa : [];
     var gl = Array.isArray(page.glossary) ? page.glossary : [];

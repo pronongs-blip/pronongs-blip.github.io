@@ -403,7 +403,7 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
   };
 
   var $ = function(id){ return document.getElementById(id); };
-  var state = { view: "study", days: {}, keys: [], cur: "", tab: "all", q: "", live: false, env: SEED_ENV };
+  var state = { view: "study", days: {}, keys: [], cur: "", picked: false, tab: "all", q: "", live: false, env: SEED_ENV };
   var es = null, esEnv = null, retryT = null, tries = 0;
 
   function esc(s){
@@ -421,7 +421,7 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
     if(!ks.length) return false;
     state.days = obj;
     state.keys = ks;
-    if(!state.cur || !obj[state.cur]) state.cur = ks[0];
+    if(!state.picked || !state.cur || !obj[state.cur]) state.cur = ks[0];
     return true;
   }
 
@@ -632,16 +632,17 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
   $("dayPills").addEventListener("click", function(e){
     var b = e.target.closest ? e.target.closest("[data-day]") : null;
     if(!b) return;
+    state.picked = true;
     state.cur = b.getAttribute("data-day");
     render();
   });
   $("prevDay").addEventListener("click", function(){
     var idx = state.keys.indexOf(state.cur);
-    if(idx >= 0 && idx < state.keys.length - 1){ state.cur = state.keys[idx + 1]; render(); }
+    if(idx >= 0 && idx < state.keys.length - 1){ state.picked = true; state.cur = state.keys[idx + 1]; render(); }
   });
   $("nextDay").addEventListener("click", function(){
     var idx = state.keys.indexOf(state.cur);
-    if(idx > 0){ state.cur = state.keys[idx - 1]; render(); }
+    if(idx > 0){ state.picked = true; state.cur = state.keys[idx - 1]; render(); }
   });
 
   $("chips").addEventListener("click", function(e){
@@ -680,8 +681,8 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
   setDays(SEED);
   render();
   setLive(false, "연결 중");
-  if(!startStream()) fetchOnce();
-  setTimeout(function(){ if(!state.live) fetchOnce(); }, 2500);
+  fetchOnce();
+  startStream();
 })();
 </script>
 </body>

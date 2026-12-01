@@ -669,15 +669,14 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
 
   $("refresh").addEventListener("click", function(){
     var btn = $("refresh");
-    btn.classList.add("spin");
-    setTimeout(function(){ btn.classList.remove("spin"); }, 900);
-    if(es){ try { es.close(); } catch(e){} es = null; }
-    if(esEnv){ try { esEnv.close(); } catch(e){} esEnv = null; }
-    if(retryT){ clearTimeout(retryT); retryT = null; }
-    tries = 0;
-    setLive(false, "새로고침 중");
-    fetchOnce();
-    setTimeout(startStream, 800);
+    btn.classList.remove("spin"); void btn.offsetWidth; btn.classList.add("spin");
+    setTimeout(function(){
+      var u = new URL(location.href);
+      u.searchParams.set("_v", String(Date.now()));
+      if(state.view === "env") u.searchParams.set("tab", "env");
+      else u.searchParams.delete("tab");
+      location.replace(u.toString());
+    }, 200);
   });
 
   if(location.search.indexOf("tab=env") !== -1 || location.hash === "#env") state.view = "env";

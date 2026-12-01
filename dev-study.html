@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="DEV STUDY">
-<meta name="description" content="DEV STUDY — 하루 한 페이지 질문·답변·실무 설명·용어 사전.">
-<title>DEV STUDY</title>
+<meta name="apple-mobile-web-app-title" content="DEV ARCHIVE">
+<meta name="description" content="DEV ARCHIVE — 하루 한 페이지 질문·답변·실무 설명·용어 사전·사내개발환경.">
+<title>DEV ARCHIVE</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./dev-study-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./dev-study-icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./dev-study-icon-512.png">
@@ -251,8 +251,8 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
   <div class="top-in">
     <div class="mark" aria-hidden="true"><img src="./dev-study-icon.png" alt=""></div>
     <div class="brand">
-      <h1>DEV STUDY</h1>
-      <p>질문 · 실무 설명 · 개발 용어 노트</p>
+      <h1>DEV ARCHIVE</h1>
+      <p>질문 · 실무 설명 · 사내개발환경</p>
     </div>
     <div class="tools">
       <button class="iconbtn" id="refresh" type="button" aria-label="새로고침" title="새로고침">
@@ -311,10 +311,9 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
   var DB_ENV = "https://seonongs-hq-default-rtdb.firebaseio.com/dev_study_env.json";
 
   var SEED_ENV = {
-    updatedAt: "2026-12-01 21:33 KST",
+    updatedAt: "2026-12-01 21:40 KST",
     title: "사내개발환경",
     subtitle: "개발·배포·장애 문의 시 기준이 되는 현재 사내 기술 스택",
-    badges: ["폐쇄망", "전자정부 Spring 3.x", "JEUS 8.0", "넥사크로 17", "Oracle"],
     groups: [
       {
         id: "network", icon: "🔒", name: "네트워크 · 보안",
@@ -437,7 +436,6 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
 
   function renderEnv(){
     var env = state.env || SEED_ENV;
-    var badges = Array.isArray(env.badges) ? env.badges : [];
     var groups = Array.isArray(env.groups) ? env.groups : [];
     var hidden = getHiddenNotes();
     var html =
@@ -448,7 +446,6 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
         '</div>' +
         '<h2>' + esc(env.title || "사내개발환경") + '</h2>' +
         (env.subtitle ? '<p>' + esc(env.subtitle) + '</p>' : '') +
-        (badges.length ? '<div class="tags">' + badges.map(function(b){ return '<span class="tag">#' + esc(b) + '</span>'; }).join("") + '</div>' : '') +
       '</div>';
 
     html += '<div class="env-list">' + groups.map(function(g){

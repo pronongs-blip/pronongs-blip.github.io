@@ -305,7 +305,7 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
   var DB_ENV = "https://seonongs-hq-default-rtdb.firebaseio.com/dev_study_env.json";
 
   var SEED_ENV = {
-    updatedAt: "2026-12-01 21:16 KST",
+    updatedAt: "2026-12-01 21:30 KST",
     title: "사내개발환경",
     subtitle: "개발·배포·장애 문의 시 기준이 되는 현재 사내 기술 스택",
     badges: ["폐쇄망", "전자정부 Spring 3.x", "JEUS 8.0", "넥사크로 17", "Oracle"],
@@ -314,7 +314,7 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
         id: "network", icon: "🔒", name: "네트워크 · 보안",
         items: [
           { k: "네트워크 환경", v: "폐쇄망 (외부 인터넷 불가 · 내부망 전용)", note: "외부 CDN·온라인 패키지 설치·외부 API 호출 전제 불가" },
-          { k: "DB 접근제어", v: "디비세이퍼 (DBSAFER)", note: "MyBatis {CALL ...} 구문 차단 정황 (BEGIN ... END; 우회 또는 CALL 권한 요청 대상)" }
+          { k: "DB 접근제어", v: "디비세이퍼 (DBSAFER)" }
         ]
       },
       {
@@ -343,8 +343,8 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
       {
         id: "db", icon: "🗄️", name: "DB · 개발 툴",
         items: [
-          { k: "DBMS", v: "Oracle RAC (kapecp · MIRRSM)" },
-          { k: "DB 클라이언트", v: "DBeaver 26 (Toad for Oracle 병행)", note: "개발(DEV_MIRRSM)·운영(PRD_MIRRSM) 동시 접속 시 운영 오실행 주의" }
+          { k: "DBMS", v: "Oracle RAC" },
+          { k: "DB 클라이언트", v: "DBeaver 26" }
         ]
       }
     ]

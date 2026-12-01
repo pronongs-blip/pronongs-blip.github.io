@@ -81,6 +81,40 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
 .live.off i{background:var(--amber)}
 .status .s-right{margin-left:auto;font-size:12px;color:#64748b;font-variant-numeric:tabular-nums}
 
+/* 메인 탭 (일일 노트 / 사내개발환경) */
+.main-tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  padding:4px;border-radius:11px;margin-bottom:14px;
+  background:var(--surface);border:1px solid var(--line);
+}
+.mtab{
+  appearance:none;cursor:pointer;height:36px;padding:0 10px;border-radius:8px;border:0;
+  background:transparent;color:var(--muted);font-size:13.5px;font-weight:650;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:background .16s,color .16s,box-shadow .16s;
+}
+.mtab.on{
+  background:var(--accent);color:#ffffff;font-weight:700;
+  box-shadow:0 2px 8px rgba(37,99,235,.35);
+}
+
+/* 사내개발환경 뷰 */
+.env-list{display:flex;flex-direction:column;gap:10px}
+.env-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.env-hd{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--txt);margin-bottom:8px}
+.env-rows{display:flex;flex-direction:column}
+.env-row{padding:10px 0;border-top:1px solid var(--line-soft)}
+.env-row:first-child{border-top:0;padding-top:4px}
+.env-row:last-child{padding-bottom:2px}
+.env-kv{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.env-k{font-size:12.5px;font-weight:650;color:var(--muted);flex:0 0 auto}
+.env-v{font-size:14px;font-weight:650;color:var(--txt);text-align:right;flex:1 1 auto}
+.env-note{
+  margin-top:6px;padding:8px 10px;border-radius:8px;
+  background:rgba(15,23,42,.72);border:1px solid var(--line-soft);
+  font-size:12.5px;line-height:1.5;color:#dbeafe;
+}
+
 /* 날짜 바 (하루 1페이지 이동) */
 .day-nav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .day-arrow{
@@ -225,32 +259,41 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
 <div class="wrap">
   <div class="status">
     <span class="live off" id="live"><i></i><span id="liveTxt">연결 중</span></span>
-    <span id="totalDays">총 1일 차</span>
+    <span id="totalDays">총 1일 치</span>
     <span class="s-right" id="pageIdx"></span>
   </div>
 
-  <div class="day-nav">
-    <button class="day-arrow" id="prevDay" type="button" aria-label="이전 날짜">‹</button>
-    <div class="day-pills" id="dayPills"></div>
-    <button class="day-arrow" id="nextDay" type="button" aria-label="다음 날짜">›</button>
+  <div class="main-tabs" id="mainTabs" role="tablist">
+    <button class="mtab on" type="button" data-view="study">📚 일일 노트</button>
+    <button class="mtab" type="button" data-view="env">🏢 사내개발환경</button>
   </div>
 
-  <div id="hero"></div>
+  <div id="studyView">
+    <div class="day-nav">
+      <button class="day-arrow" id="prevDay" type="button" aria-label="이전 날짜">‹</button>
+      <div class="day-pills" id="dayPills"></div>
+      <button class="day-arrow" id="nextDay" type="button" aria-label="다음 날짜">›</button>
+    </div>
 
-  <div class="controls">
-    <div class="search-wrap">
-      <svg class="search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input class="search-in" id="q" type="search" placeholder="질문·용어 검색 (예: 소나큐브, MCP, JEUS)" autocomplete="off">
-      <button class="search-clr" id="qClr" type="button" aria-label="검색어 지우기">✕</button>
+    <div id="hero"></div>
+
+    <div class="controls">
+      <div class="search-wrap">
+        <svg class="search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input class="search-in" id="q" type="search" placeholder="질문·용어 검색 (예: 소나큐브, MCP, JEUS)" autocomplete="off">
+        <button class="search-clr" id="qClr" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
+      <div class="chips" id="chips" role="tablist">
+        <button class="chip on" type="button" data-tab="all">전체</button>
+        <button class="chip" type="button" data-tab="qa">질문·답변 <span class="c" id="cQa">0</span></button>
+        <button class="chip" type="button" data-tab="gl">용어사전 <span class="c" id="cGl">0</span></button>
+      </div>
     </div>
-    <div class="chips" id="chips" role="tablist">
-      <button class="chip on" type="button" data-tab="all">전체</button>
-      <button class="chip" type="button" data-tab="qa">질문·답변 <span class="c" id="cQa">0</span></button>
-      <button class="chip" type="button" data-tab="gl">용어사전 <span class="c" id="cGl">0</span></button>
-    </div>
+
+    <div id="content"></div>
   </div>
 
-  <div id="content"></div>
+  <div id="envView" style="display:none"></div>
 
   <p class="foot">하루 한 페이지씩 질문·답변·실무 팁·개발 용어가 누적됩니다</p>
 </div>
@@ -259,6 +302,53 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
 (function(){
   "use strict";
   var DB = "https://seonongs-hq-default-rtdb.firebaseio.com/dev_study.json";
+  var DB_ENV = "https://seonongs-hq-default-rtdb.firebaseio.com/dev_study_env.json";
+
+  var SEED_ENV = {
+    updatedAt: "2026-12-01 21:16 KST",
+    title: "사내개발환경",
+    subtitle: "개발·배포·장애 문의 시 기준이 되는 현재 사내 기술 스택",
+    badges: ["폐쇄망", "전자정부 Spring 3.x", "JEUS 8.0", "넥사크로 17", "Oracle"],
+    groups: [
+      {
+        id: "network", icon: "🔒", name: "네트워크 · 보안",
+        items: [
+          { k: "네트워크 환경", v: "폐쇄망 (외부 인터넷 불가 · 내부망 전용)", note: "외부 CDN·온라인 패키지 설치·외부 API 호출 전제 불가" },
+          { k: "DB 접근제어", v: "디비세이퍼 (DBSAFER)", note: "MyBatis {CALL ...} 구문 차단 정황 (BEGIN ... END; 우회 또는 CALL 권한 요청 대상)" }
+        ]
+      },
+      {
+        id: "backend", icon: "☕", name: "백엔드 · 빌드",
+        items: [
+          { k: "프레임워크", v: "전자정부프레임워크 3.x (3.9) · Spring 3.x" },
+          { k: "언어 · 뷰", v: "Java 8 · JSP" },
+          { k: "ORM · 빌드", v: "MyBatis · Maven" }
+        ]
+      },
+      {
+        id: "was", icon: "🚀", name: "WAS · CI/CD 배포",
+        items: [
+          { k: "로컬 WAS", v: "Tomcat 9.0" },
+          { k: "빌드 · 배포", v: "Jenkins (WAR 빌드)" },
+          { k: "운영 WAS", v: "JEUS 8.0" }
+        ]
+      },
+      {
+        id: "front", icon: "🖥️", name: "프론트엔드",
+        items: [
+          { k: "UI 플랫폼", v: "넥사크로 17 (Nexacro 17)" },
+          { k: "스크립트", v: "jQuery" }
+        ]
+      },
+      {
+        id: "db", icon: "🗄️", name: "DB · 개발 툴",
+        items: [
+          { k: "DBMS", v: "Oracle RAC (kapecp · MIRRSM)" },
+          { k: "DB 클라이언트", v: "DBeaver 26 (Toad for Oracle 병행)", note: "개발(DEV_MIRRSM)·운영(PRD_MIRRSM) 동시 접속 시 운영 오실행 주의" }
+        ]
+      }
+    ]
+  };
 
   var SEED = {
     "2026-11-30": {
@@ -307,8 +397,8 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
   };
 
   var $ = function(id){ return document.getElementById(id); };
-  var state = { days: {}, keys: [], cur: "", tab: "all", q: "", live: false };
-  var es = null, retryT = null, tries = 0;
+  var state = { view: "study", days: {}, keys: [], cur: "", tab: "all", q: "", live: false, env: SEED_ENV };
+  var es = null, esEnv = null, retryT = null, tries = 0;
 
   function esc(s){
     return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -329,7 +419,51 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
     return true;
   }
 
+  function renderEnv(){
+    var env = state.env || SEED_ENV;
+    var badges = Array.isArray(env.badges) ? env.badges : [];
+    var groups = Array.isArray(env.groups) ? env.groups : [];
+    var html =
+      '<div class="hero">' +
+        '<div class="hero-top">' +
+          '<span class="hero-date">기준 스택</span>' +
+          (env.updatedAt ? '<span class="hero-stat">업데이트 ' + esc(env.updatedAt) + '</span>' : '') +
+        '</div>' +
+        '<h2>' + esc(env.title || "사내개발환경") + '</h2>' +
+        (env.subtitle ? '<p>' + esc(env.subtitle) + '</p>' : '') +
+        (badges.length ? '<div class="tags">' + badges.map(function(b){ return '<span class="tag">#' + esc(b) + '</span>'; }).join("") + '</div>' : '') +
+      '</div>';
+
+    html += '<div class="env-list">' + groups.map(function(g){
+      var items = Array.isArray(g.items) ? g.items : [];
+      return '<div class="env-card">' +
+        '<div class="env-hd"><span>' + esc(g.icon || "⚙️") + '</span><span>' + esc(g.name || "") + '</span></div>' +
+        '<div class="env-rows">' + items.map(function(it){
+          return '<div class="env-row">' +
+            '<div class="env-kv"><span class="env-k">' + esc(it.k || "") + '</span><span class="env-v">' + esc(it.v || "") + '</span></div>' +
+            (it.note ? '<div class="env-note">' + esc(it.note) + '</div>' : '') +
+          '</div>';
+        }).join("") + '</div>' +
+      '</div>';
+    }).join("") + '</div>';
+
+    $("envView").innerHTML = html;
+  }
+
   function render(){
+    var isEnv = (state.view === "env");
+    $("studyView").style.display = isEnv ? "none" : "";
+    $("envView").style.display = isEnv ? "" : "none";
+    Array.prototype.forEach.call($("mainTabs").querySelectorAll(".mtab"), function(b){
+      b.classList.toggle("on", b.getAttribute("data-view") === state.view);
+    });
+    if(isEnv){
+      $("totalDays").textContent = "사내개발환경";
+      $("pageIdx").textContent = (state.env && state.env.updatedAt) ? state.env.updatedAt : "";
+      renderEnv();
+      return;
+    }
+
     var ks = state.keys;
     var idx = ks.indexOf(state.cur);
     var page = state.days[state.cur] || {};
@@ -432,6 +566,16 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
       if(tries <= 3) retryT = setTimeout(startStream, 3000 * tries);
       else if(!state.live){ setLive(false, "내장 데이터"); render(); }
     };
+    try {
+      esEnv = new EventSource(DB_ENV);
+      esEnv.onmessage = function(ev){
+        try {
+          var msg = JSON.parse(ev.data);
+          var d = (msg && msg.data !== undefined && msg.path !== undefined) ? msg.data : msg;
+          if(d && typeof d === "object" && Array.isArray(d.groups)){ state.env = d; if(state.view === "env") render(); }
+        } catch(e){}
+      };
+    } catch(e){}
     return true;
   }
 
@@ -447,7 +591,20 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
       setLive(false, "내장 데이터");
       render();
     });
+    fetch(DB_ENV, { cache:"no-store" }).then(function(r){
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function(j){
+      if(j && typeof j === "object" && Array.isArray(j.groups)){ state.env = j; if(state.view === "env") render(); }
+    }).catch(function(){});
   }
+
+  $("mainTabs").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".mtab") : null;
+    if(!b) return;
+    state.view = b.getAttribute("data-view") || "study";
+    render();
+  });
 
   $("dayPills").addEventListener("click", function(e){
     var b = e.target.closest ? e.target.closest("[data-day]") : null;
@@ -489,6 +646,7 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
     btn.classList.add("spin");
     setTimeout(function(){ btn.classList.remove("spin"); }, 900);
     if(es){ try { es.close(); } catch(e){} es = null; }
+    if(esEnv){ try { esEnv.close(); } catch(e){} esEnv = null; }
     if(retryT){ clearTimeout(retryT); retryT = null; }
     tries = 0;
     setLive(false, "새로고침 중");
@@ -496,6 +654,7 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
     setTimeout(startStream, 800);
   });
 
+  if(location.search.indexOf("tab=env") !== -1 || location.hash === "#env") state.view = "env";
   setDays(SEED);
   render();
   setLive(false, "연결 중");

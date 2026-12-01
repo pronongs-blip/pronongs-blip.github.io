@@ -110,10 +110,16 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
 .env-k{font-size:12.5px;font-weight:650;color:var(--muted);flex:0 0 auto}
 .env-v{font-size:14px;font-weight:650;color:var(--txt);text-align:right;flex:1 1 auto}
 .env-note{
-  margin-top:6px;padding:8px 10px;border-radius:8px;
+  margin-top:6px;padding:8px 30px 8px 10px;border-radius:8px;position:relative;
   background:rgba(15,23,42,.72);border:1px solid var(--line-soft);
   font-size:12.5px;line-height:1.5;color:#dbeafe;
 }
+.env-del{
+  position:absolute;right:4px;top:4px;width:24px;height:24px;border:0;border-radius:6px;
+  background:transparent;color:var(--muted);cursor:pointer;font-size:12px;
+  display:flex;align-items:center;justify-content:center;
+}
+.env-del:active{background:rgba(148,163,184,.18);color:var(--txt)}
 
 /* 날짜 바 (하루 1페이지 이동) */
 .day-nav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
@@ -305,7 +311,7 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
   var DB_ENV = "https://seonongs-hq-default-rtdb.firebaseio.com/dev_study_env.json";
 
   var SEED_ENV = {
-    updatedAt: "2026-12-01 21:30 KST",
+    updatedAt: "2026-12-01 21:33 KST",
     title: "사내개발환경",
     subtitle: "개발·배포·장애 문의 시 기준이 되는 현재 사내 기술 스택",
     badges: ["폐쇄망", "전자정부 Spring 3.x", "JEUS 8.0", "넥사크로 17", "Oracle"],
@@ -313,7 +319,8 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
       {
         id: "network", icon: "🔒", name: "네트워크 · 보안",
         items: [
-          { k: "네트워크 환경", v: "폐쇄망 (외부 인터넷 불가 · 내부망 전용)", note: "외부 CDN·온라인 패키지 설치·외부 API 호출 전제 불가" },
+          { k: "네트워크 환경", v: "폐쇄망 (외부 인터넷 불가 · 내부망 전용)", note: "외부 CDN·온라인 패키지 설치 불가" },
+          { k: "외부 API 연계", v: "방화벽 신청 후 허용 (화이트리스트)", note: "현재 교육청 정보 · 카카오지도 · 주소 API 등 사용 중" },
           { k: "DB 접근제어", v: "디비세이퍼 (DBSAFER)" }
         ]
       },
@@ -419,10 +426,20 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
     return true;
   }
 
+  function getHiddenNotes(){
+    try { return JSON.parse(localStorage.getItem("dev_study_hidden_notes") || "{}") || {}; } catch(e){ return {}; }
+  }
+  function hideNote(key){
+    var m = getHiddenNotes();
+    m[key] = 1;
+    try { localStorage.setItem("dev_study_hidden_notes", JSON.stringify(m)); } catch(e){}
+  }
+
   function renderEnv(){
     var env = state.env || SEED_ENV;
     var badges = Array.isArray(env.badges) ? env.badges : [];
     var groups = Array.isArray(env.groups) ? env.groups : [];
+    var hidden = getHiddenNotes();
     var html =
       '<div class="hero">' +
         '<div class="hero-top">' +
@@ -439,9 +456,11 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
       return '<div class="env-card">' +
         '<div class="env-hd"><span>' + esc(g.icon || "⚙️") + '</span><span>' + esc(g.name || "") + '</span></div>' +
         '<div class="env-rows">' + items.map(function(it){
+          var nkey = (g.id || g.name || "") + "::" + (it.k || "") + "::" + (it.note || "");
+          var showNote = it.note && !hidden[nkey];
           return '<div class="env-row">' +
             '<div class="env-kv"><span class="env-k">' + esc(it.k || "") + '</span><span class="env-v">' + esc(it.v || "") + '</span></div>' +
-            (it.note ? '<div class="env-note">' + esc(it.note) + '</div>' : '') +
+            (showNote ? '<div class="env-note">' + esc(it.note) + '<button class="env-del" type="button" data-nkey="' + esc(nkey) + '" aria-label="삭제" title="삭제">✕</button></div>' : '') +
           '</div>';
         }).join("") + '</div>' +
       '</div>';
@@ -449,6 +468,13 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
 
     $("envView").innerHTML = html;
   }
+
+  $("envView").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".env-del") : null;
+    if(!b) return;
+    var k = b.getAttribute("data-nkey");
+    if(k){ hideNote(k); renderEnv(); }
+  });
 
   function render(){
     var isEnv = (state.view === "env");

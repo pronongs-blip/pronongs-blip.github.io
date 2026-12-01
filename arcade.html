@@ -1644,8 +1644,37 @@ window.ARC = window.ARC || {
     sum.innerHTML = html;
   }
 
+  /* 온라인 대전 시 양쪽 기기(A vs B, B vs A)에서 거의 동시에 올라온 중복 레코드를 1건으로 병합 */
+  function dedupMatches(all) {
+    var me = (window.ARC && window.ARC.dev) ? window.ARC.dev() : "";
+    var out = [];
+    all.forEach(function (e) {
+      if (!e || e.vs === "ai" || String(e.mode || "") === "ai") return;
+      if (String(e.mode || "") === "online" && e.dev && e.peerDev) {
+        var pair = [e.dev, e.peerDev].sort().join("|") + "::" + (e.id || e.game || "");
+        var ts = Number(e.playedAt || 0);
+        var dupIdx = -1;
+        for (var i = 0; i < out.length; i++) {
+          var o = out[i];
+          if (o._pair === pair && Math.abs(Number(o.playedAt || 0) - ts) <= 15000) {
+            dupIdx = i; break;
+          }
+        }
+        if (dupIdx !== -1) {
+          var prev = out[dupIdx];
+          var keepNew = (me && e.dev === me && prev.dev !== me) || (!me && e.result === "win" && prev.result !== "win");
+          if (keepNew) { e._pair = pair; out[dupIdx] = e; }
+          return;
+        }
+        e._pair = pair;
+      }
+      out.push(e);
+    });
+    return out;
+  }
+
   function render() {
-    var all = read();
+    var all = dedupMatches(read());
     renderSum(all);
     var cnt = { all: all.length, local: 0, online: 0 };
     all.forEach(function (e) {

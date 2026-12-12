@@ -546,6 +546,9 @@ body::before{
 .brand h1,.lockcard h1,.sh-head b,.dm-head b,.sc-h b,.sec-h h2{
   font-family:var(--font-title);font-weight:400;letter-spacing:.01em}
 .sec-h h2{font-size:13px}
+/* 섹션 보조 라벨은 칩 박스 없이 평문으로 (미니앱 공통 섹션 머리글과 동일)
+   — 통계 KPI 카드용 .k 규칙이 .sec-h .k에 상속되던 배경·테두리를 제거 */
+.sec-h .k{background:none;border:0;border-radius:0;padding:0}
 /* 숫자 · 날짜 · 기록 — Barlow Condensed */
 .dd,.k strong,.big strong,.afd b,.afd span,.lb-info b,.sc-h span,.albmeta,.scnt,
 .bl span,.who span,.sync,.dm-head span,.sh-head span,.ey-num{

@@ -189,12 +189,12 @@ body::before{
 .cl{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:6px;padding:18px 12px;text-align:center}
 #list>.cl,#stats>.cl{padding:28px 12px 24px}
-.cl-ic{display:block;width:52px;height:52px;filter:drop-shadow(0 7px 14px rgba(16,185,129,.30))}
+.cl-ic{display:block;width:64px;height:64px;filter:drop-shadow(0 7px 14px rgba(16,185,129,.30))}
 .cl-ic svg{display:block;width:100%;height:100%;overflow:visible}
-.cl-t{font-size:10.6px;font-weight:900;letter-spacing:-.01em;color:var(--accent-pale);line-height:1.25}
-.cl-s{font-size:8.8px;font-weight:800;color:var(--dim2)}
-.cl-sk{width:132px;max-width:64%;display:flex;flex-direction:column;gap:5px;margin-top:2px}
-.cl-sk i{display:block;height:6px;border-radius:999px;background-size:220% 100%;
+.cl-t{font-size:11.4px;font-weight:900;letter-spacing:-.01em;color:var(--accent-pale);line-height:1.25}
+.cl-s{font-size:9.4px;font-weight:800;color:var(--dim2)}
+.cl-sk{width:150px;max-width:70%;display:flex;flex-direction:column;gap:5px;margin-top:2px}
+.cl-sk i{display:block;height:7px;border-radius:999px;background-size:220% 100%;
   background:linear-gradient(100deg,rgba(52,211,153,.10) 26%,rgba(110,231,183,.40) 50%,rgba(52,211,153,.10) 74%);
   animation:shimmer 1.4s linear infinite}
 .cl-sk i:nth-child(2){width:78%;animation-delay:.1s}
@@ -248,7 +248,7 @@ body::before{
 /* 대기 중 — 통통 튀는 밥그릇·수저 */
 .aimg .ano{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;
   font-size:15px;line-height:1;opacity:.9;transition:opacity .34s ease,transform .34s ease}
-.aimg .ano svg{width:26px;height:26px;animation:clPulse 1.7s ease-in-out infinite}
+.aimg .ano svg{width:30px;height:30px;animation:clPulse 1.7s ease-in-out infinite}
 .aimg .ano .cl-steam,.aimg .ano .cl-spark{display:none}
 .aimg .ano .cl-bowl,.aimg .ano .cl-spoon{animation:none}
 .aimg.loaded .ano{opacity:0;transform:scale(.86)}
@@ -483,7 +483,7 @@ body::before{
 .traybtn .tload{display:none;position:absolute;inset:0;z-index:2;flex-direction:column;gap:5px;
   align-items:center;justify-content:center}
 .traybtn.sk .tload{display:flex}
-.traybtn .tload svg{width:36px;height:36px}
+.traybtn .tload svg{width:44px;height:44px}
 .traybtn .tload em{font-style:normal;font-size:9.6px;font-weight:900;color:var(--accent-pale);letter-spacing:-.01em}
 .traybtn .zt{position:absolute;right:7px;bottom:7px;font-size:8.6px;font-weight:900;line-height:1.4;
   color:var(--ink);background:rgba(110,231,183,.94);border-radius:6px;padding:2px 6px}
@@ -825,19 +825,22 @@ body:not(.locked) .lock{display:none}
 
   /* ---------- 은우방 전용 귀여운 로딩 (밥그릇·수저가 까딱까딱) ---------- */
   var LOAD_ICON = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
-    '<g class="cl-steam"><path d="M26.4 20.6c-.4-2.6 2.8-3.4 2.8-6" stroke="#a7f3d0" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>' +
-    '<g class="cl-steam b"><path d="M35.6 19.8c-.4-2.8 2.6-3.6 2.6-6.2" stroke="#a7f3d0" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>' +
+    '<g class="cl-steam"><path d="M26 18.4c-.5-2.8 2.9-3.6 2.9-6.4" stroke="#a7f3d0" stroke-width="2.4" stroke-linecap="round" fill="none"/></g>' +
+    '<g class="cl-steam b"><path d="M35.4 17.8c-.5-3 2.7-3.8 2.7-6.6" stroke="#a7f3d0" stroke-width="2.4" stroke-linecap="round" fill="none"/></g>' +
     '<g class="cl-bowl">' +
-      '<path d="M14 30h36c0 12-8 18.6-18 18.6S14 42 14 30z" fill="#10b981"/>' +
-      '<path d="M16.8 30c2.2-5.4 8-8.8 15.2-8.8S45 24.6 47.2 30z" fill="#eafff4"/>' +
-      '<rect x="11.2" y="28.2" width="41.6" height="3.6" rx="1.8" fill="#34d399"/>' +
+      '<path d="M12 30h40c0 12.6-9 20.2-20 20.2S12 42.6 12 30z" fill="#10b981"/>' +
+      '<path d="M15.4 30c2.4-6.2 8.8-10 16.6-10S45.8 23.8 48.2 30z" fill="#f4fff9"/>' +
+      '<rect x="9.6" y="27.4" width="44.8" height="4.4" rx="2.2" fill="#6ee7b7"/>' +
+      '<circle cx="26.6" cy="38.6" r="1.9" fill="#04120d"/>' +
+      '<circle cx="37.4" cy="38.6" r="1.9" fill="#04120d"/>' +
+      '<path d="M28.4 43.4c1.9 1.8 5.3 1.8 7.2 0" stroke="#04120d" stroke-width="2" stroke-linecap="round" fill="none"/>' +
     '</g>' +
     '<g class="cl-spoon">' +
-      '<ellipse cx="54.2" cy="14.4" rx="3.2" ry="4" fill="#6ee7b7"/>' +
-      '<path d="M54.2 18.4 52.4 29.4" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<ellipse cx="55" cy="12.8" rx="3.4" ry="4.2" fill="#a7f3d0"/>' +
+      '<path d="M55 16.9 53.2 28.6" stroke="#a7f3d0" stroke-width="2.4" stroke-linecap="round"/>' +
     '</g>' +
-    '<g class="cl-spark"><path d="M13.6 19.6v4.2M11.5 21.7h4.2" stroke="#a7f3d0" stroke-width="1.9" stroke-linecap="round"/></g>' +
-    '<circle class="cl-dot" cx="44.8" cy="10.6" r="1.6" fill="#a7f3d0"/>' +
+    '<g class="cl-spark"><path d="M11.4 17.2v4.6M9.1 19.5h4.6" stroke="#bbf7e0" stroke-width="2.1" stroke-linecap="round"/></g>' +
+    '<circle class="cl-dot" cx="44.4" cy="9" r="1.8" fill="#bbf7e0"/>' +
   '</svg>';
 
   /* 로딩 박스: 아이콘 + 문구 + 에메랄드 쉬머 스켈레톤 (+ 선택: 카드 스켈레톤 n장) */
